@@ -6,12 +6,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pocket Kit">
-<meta name="theme-color" content="#323232">
+<meta name="theme-color" content="#e06a1a">
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <style>
 /* the look of File Kit: gray panel, lighter blocks with a thin light line on top, blue for what is on */
-:root{color-scheme:dark;--g:50;--bg:rgb(var(--g) var(--g) var(--g));--gb:color-mix(in srgb,var(--bg) 96%,#fff);--tk:rgba(255,255,255,.05);--hi:rgba(255,255,255,.07);--top:rgba(255,255,255,.025);--shade:rgba(0,0,0,.22);--ink:#e6e6e6;--dim:#adadad;--hov:rgba(255,255,255,.08);--fline:color-mix(in srgb,var(--bg) 80%,#fff);--edge:#888;--sw:color-mix(in srgb,var(--bg) 78%,#fff);--bar:rgba(128,128,128,.45);--blue:#1473e6;--strip:var(--bg)}
-:root.lt{color-scheme:light;--gb:color-mix(in srgb,var(--bg) 95%,#000);--tk:rgba(255,255,255,.25);--hi:rgba(255,255,255,.9);--top:rgba(255,255,255,.35);--shade:rgba(0,0,0,.14);--ink:#222;--dim:#5c5c5c;--hov:rgba(0,0,0,.06);--fline:#9a9a9a;--edge:#8e8e8e;--sw:#a0a0a0;--strip:#323232}
+:root{color-scheme:dark;--g:50;--bg:rgb(var(--g) var(--g) var(--g));--gb:color-mix(in srgb,var(--bg) 96%,#fff);--tk:rgba(255,255,255,.05);--hi:rgba(255,255,255,.07);--top:rgba(255,255,255,.025);--shade:rgba(0,0,0,.22);--ink:#e6e6e6;--dim:#adadad;--hov:rgba(255,255,255,.08);--fline:color-mix(in srgb,var(--bg) 80%,#fff);--edge:#888;--sw:color-mix(in srgb,var(--bg) 78%,#fff);--blue:#1473e6}
+:root.lt{color-scheme:light;--gb:color-mix(in srgb,var(--bg) 95%,#000);--tk:rgba(255,255,255,.25);--hi:rgba(255,255,255,.9);--top:rgba(255,255,255,.35);--shade:rgba(0,0,0,.14);--ink:#222;--dim:#5c5c5c;--hov:rgba(0,0,0,.06);--fline:#9a9a9a;--edge:#8e8e8e;--sw:#a0a0a0}
 :root.mid{--dim:#3f3f3f;--edge:#6e6e6e;--fline:#7c7c7c;--sw:#868686}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
@@ -21,17 +21,17 @@ button{font:inherit;color:inherit;margin:0;border:0;background:none;cursor:point
 svg{display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .blk{--r:11px;border-radius:var(--r);background:linear-gradient(var(--top),transparent 60px),var(--gb);box-shadow:inset 0 1px 0 var(--hi),1px 2px 3px var(--shade)}
 
-header{position:sticky;top:0;z-index:3;background:linear-gradient(var(--strip) env(safe-area-inset-top),var(--bg) 0);padding:env(safe-area-inset-top) max(10px,env(safe-area-inset-right)) 0 max(10px,env(safe-area-inset-left))}
-.bar{display:flex;align-items:center;height:52px;max-width:620px;margin:auto;padding:0 2px 0 8px;border-bottom:1px solid var(--bar)}
+header{position:sticky;top:0;z-index:3;background:linear-gradient(#e8721f,#cf530d);color:#fff;box-shadow:0 1px 3px var(--shade);padding:env(safe-area-inset-top) max(10px,env(safe-area-inset-right)) 0 max(10px,env(safe-area-inset-left))}
+.bar{display:flex;align-items:center;height:52px;max-width:620px;margin:auto;padding:0 2px 0 8px}
 h1{flex:1;margin:0;font-size:20px;font-weight:700}
-#gear{width:44px;height:44px;border-radius:8px;display:grid;place-items:center}#gear:hover{background:var(--hov)}#gear svg{width:23px;fill:currentColor;stroke:none}
+#gear{width:44px;height:44px;border-radius:8px;display:grid;place-items:center}#gear:hover{background:#fff3}header :focus-visible{outline-color:#fff}#gear svg{width:23px;fill:currentColor;stroke:none}
 
 main{max-width:640px;margin:auto;padding:10px max(10px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));display:grid;gap:10px}
 .block{scroll-margin:calc(62px + env(safe-area-inset-top)) 0 calc(14px + env(safe-area-inset-bottom))}
 .block h2{position:sticky;top:calc(52px + env(safe-area-inset-top));z-index:2;margin:0;padding:5px;font-size:18px;border-radius:var(--r);background:linear-gradient(var(--top),transparent 60px),var(--gb);box-shadow:inset 0 1px 0 var(--hi)}
 .head{width:100%;min-height:46px;display:flex;align-items:center;gap:12px;padding:0 11px 0 10px;border-radius:7px;text-align:left;font-weight:700}.head:hover{background:var(--hov)}
-.chev{flex:none;width:13px;stroke-width:2.6;opacity:.85;transition:transform .16s}.open .chev{transform:rotate(90deg)}
-.sym{flex:none;width:24px;margin-left:auto;color:var(--dim)}
+.chev{flex:none;width:13px;margin:0 3px 0 auto;stroke-width:2.6;opacity:.85;transition:transform .16s}.open .chev{transform:rotate(90deg)}
+.sym{flex:none;width:25px}
 .fold{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .18s,visibility .18s}.open .fold{grid-template-rows:1fr;visibility:visible}.fold>div{overflow:hidden}
 .task{background:var(--tk);border-radius:8px;padding:12px 14px;margin:1px 9px 10px}
 .hint{color:var(--dim);font-size:15px;margin:0}
@@ -58,7 +58,7 @@ dialog h2{margin:2px 8px 12px;font-size:18px}dialog .blk{padding:10px 9px 9px;ma
 <div class="blk"><h3>Color Theme</h3><div id="themes"><button data-t="auto">Auto</button><button data-t="50" aria-label="Darkest" style="background:#323232"></button><button data-t="83" aria-label="Dark" style="background:#535353"></button><button data-t="184" aria-label="Light" style="background:#b8b8b8"></button><button data-t="240" aria-label="Lightest" style="background:#f0f0f0"></button></div></div>
 <p id="ver"></p><div class="e"><button class="pill" id="cancel">Cancel</button><button class="pill cta" id="ok">OK</button></div></dialog>
 <script>
-const VERSION='0.3 beta',KEY='pocketkit-settings',$=id=>document.getElementById(id);
+const VERSION='0.4 beta',KEY='pocketkit-settings',$=id=>document.getElementById(id);
 // One entry per block. "body" is what shows when the block is unfolded.
 const BLOCKS={
  currency:{name:'Currency',icon:'<path d="M18.5 6.2A7.5 7.5 0 1 0 18.5 17.8M3 10h10M3 14h10"/>',body:'<p class="hint">Currency conversion will go here.</p>'},
@@ -76,12 +76,12 @@ const flip=(a,k,on)=>on?[...new Set([...a,k])]:a.filter(x=>x!==k);
 // Color Theme: the four grays of Photoshop; Auto follows the iPhone
 const dark=matchMedia('(prefers-color-scheme:dark)');
 function look(){const r=document.documentElement,g=S.theme==='auto'?(dark.matches?50:240):+S.theme;r.style.setProperty('--g',g);r.classList.toggle('lt',g>140);r.classList.toggle('mid',g===184);
- document.querySelector('meta[name=theme-color]').content=`rgb(${g},${g},${g})`;for(const b of $('themes').children)b.setAttribute('aria-pressed',b.dataset.t===S.theme)}
+ for(const b of $('themes').children)b.setAttribute('aria-pressed',b.dataset.t===S.theme)}
 dark.addEventListener('change',look);
 
 const els={};
 for(const k in BLOCKS){const b=BLOCKS[k],e=els[k]=document.createElement('section');e.className='block blk';
- e.innerHTML=`<h2><button class="head" aria-controls="f-${k}">${svg('<path d="M8 4l8 8-8 8"/>','chev')}${b.name}${svg(b.icon,'sym')}</button></h2><div class="fold" id="f-${k}"><div><div class="task">${b.body}</div></div></div>`;
+ e.innerHTML=`<h2><button class="head" aria-controls="f-${k}">${svg(b.icon,'sym')}${b.name}${svg('<path d="M8 4l8 8-8 8"/>','chev')}</button></h2><div class="fold" id="f-${k}"><div><div class="task">${b.body}</div></div></div>`;
  e.querySelector('.head').onclick=()=>{const on=!S.open.includes(k);S.open=flip(S.open,k,on);save();fold(k);
   if(on)setTimeout(()=>e.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}),200)}}
 function fold(k){const on=S.open.includes(k);els[k].classList.toggle('open',on);els[k].querySelector('.head').setAttribute('aria-expanded',on)}
