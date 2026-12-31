@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Pocket Kit</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pocket Kit">
+<meta name="theme-color" content="#2b5583">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#efe8db,#17191c);--block:light-dark(#fff,#26292e);--ink:light-dark(#1c2a39,#f0f2f4);--soft:light-dark(#5b6875,#a4adb7);--line:light-dark(#e4ddcf,#383c43);--btn:light-dark(#efe8db,#383c43);--key:#2f629a;--thread:#f3ad4e}
+:root[data-mode=light]{color-scheme:light}:root[data-mode=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;border:0;min-height:44px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:disabled{opacity:.25;cursor:default}
+:focus-visible{outline:3px solid var(--thread);outline-offset:-3px}
+@media(hover:hover){button:not(:disabled):hover,.show:hover{filter:brightness(.95)}:root.dark button:not(:disabled):hover,:root.dark .show:hover{filter:brightness(1.18)}}
+button:not(:disabled):active{filter:brightness(.9)}:root.dark button:not(:disabled):active{filter:brightness(1.25)}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+header{position:sticky;top:0;z-index:2;background:linear-gradient(#2b5583,#3b6a9c);color:#fff;padding:calc(8px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+header::after{content:"";display:block;height:2px;margin:8px 0 0;padding-bottom:8px;background:repeating-linear-gradient(90deg,var(--thread) 0 9px,#0000 9px 16px) 0 0/100% 2px no-repeat}
+.bar{display:flex;align-items:center;justify-content:space-between;max-width:608px;margin:auto}
+h1{margin:0;font-size:26px;font-weight:700;line-height:1.2}
+#gear{width:44px;margin-right:-10px;padding:0;background:#3b6a9c00;border-radius:12px;display:grid;place-items:center}
+#gear:hover{background:#fff3;filter:none!important}#gear svg{width:24px;fill:currentColor;stroke:none}
+
+main{max-width:640px;margin:auto;padding:16px max(16px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:grid;gap:12px}
+.block{background:var(--block);border-radius:18px;overflow:hidden;scroll-margin:calc(84px + env(safe-area-inset-top)) 0 calc(16px + env(safe-area-inset-bottom))}
+.block h2{margin:0;font-size:19px}
+.head{width:100%;display:flex;align-items:center;gap:14px;padding:12px;background:var(--block);text-align:left;font-weight:600}
+.tile{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;background:var(--c)}.tile svg{width:26px}
+.chev{width:22px;margin:0 6px 0 auto;color:var(--soft);transition:transform .22s}
+[aria-expanded=true] .chev{transform:rotate(90deg)}
+.fold{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .22s,visibility .22s}
+.open .fold{grid-template-rows:1fr;visibility:visible}
+.fold>div{overflow:hidden}
+.body{margin:0 16px;padding:14px 0 18px;border-top:1px solid var(--line);color:var(--soft)}
+#none{color:var(--soft);text-align:center;padding:32px 16px;margin:0}
+
+dialog{width:min(480px,100vw - 24px);max-height:min(720px,88dvh);margin:auto;border:0;border-radius:20px;padding:16px;background:var(--block);color:var(--ink);box-shadow:0 12px 50px #0007;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#0008}
+dialog h2{margin:0;font-size:21px}dialog h3{margin:18px 0 8px;font-size:15px;font-weight:600;color:var(--soft)}
+#done{background:var(--key);color:#fff;font-weight:600;border-radius:12px;padding:0 18px}
+.item{display:flex;align-items:center;gap:4px;border-top:1px solid var(--line);padding:4px 0}
+.show{flex:1;display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer;background:var(--block)}
+.show input{width:22px;height:22px;margin:0;accent-color:var(--key)}
+.move{width:44px;padding:0;border-radius:12px;background:var(--btn);display:grid;place-items:center}.move svg{width:20px}
+#modes{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:14px;background:var(--btn)}
+#modes button{border-radius:10px;background:var(--btn)}#modes button[aria-pressed=true]{background:var(--key);color:#fff;font-weight:600}
+#ver{margin:20px 0 4px;text-align:center;font-size:14px;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header><div class="bar"><h1>Pocket Kit</h1><button id="gear" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M10.0 4.7L10.0 1.8L14.0 1.8L14.0 4.7L15.7 5.4L17.8 3.4L20.6 6.2L18.6 8.3L19.3 10.0L22.2 10.0L22.2 14.0L19.3 14.0L18.6 15.7L20.6 17.8L17.8 20.6L15.7 18.6L14.0 19.3L14.0 22.2L10.0 22.2L10.0 19.3L8.3 18.6L6.2 20.6L3.4 17.8L5.4 15.7L4.7 14.0L1.8 14.0L1.8 10.0L4.7 10.0L5.4 8.3L3.4 6.2L6.2 3.4L8.3 5.4ZM12 8.4a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2Z"/></svg></button></div></header>
+<main id="blocks"></main>
+<dialog id="set" aria-labelledby="st"><div class="bar"><h2 id="st">Settings</h2><button id="done">Done</button></div>
+<h3>Blocks</h3><div id="items"></div>
+<h3>Appearance</h3><div id="modes"><button data-m="auto">Auto</button><button data-m="light">Light</button><button data-m="dark">Dark</button></div>
+<p id="ver"></p></dialog>
+<script>
+const VERSION='0.1 beta',KEY='pocketkit-settings',$=id=>document.getElementById(id);
+// One entry per block. "body" is what shows when the block is unfolded.
+const BLOCKS={
+ currency:{name:'Currency',color:'#1a8060',icon:'<path d="M18.5 6.2A7.5 7.5 0 1 0 18.5 17.8M3 10h10M3 14h10"/>',body:'Currency conversion will go here.'},
+ units:{name:'Units',color:'#2f629a',icon:'<path d="M2.5 8h19v8.5h-19ZM6.5 8v3.5M10.2 8v5M13.9 8v3.5M17.6 8v5"/>',body:'Unit conversion will go here.'},
+ price:{name:'Unit Price',color:'#c74a1e',icon:'<path d="M3 11.5V4.5A1.5 1.5 0 0 1 4.500 3h7L21 12.500l-8.500 8.500Z"/><circle cx="7.800" cy="7.800" r="1.300"/>',body:'Price comparison per kilo, liter or piece will go here.'},
+ percent:{name:'Percent',color:'#7a55c7',icon:'<path d="M18.500 5.500l-13 13"/><circle cx="7" cy="7" r="2.700"/><circle cx="17" cy="17" r="2.700"/>',body:'Percent calculation will go here.'}
+};
+const svg=(d,c='')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+let S={order:[],hidden:[],open:[],mode:'auto'};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o)for(const k in S)if(typeof o[k]===typeof S[k]&&Array.isArray(o[k])===Array.isArray(S[k]))S[k]=o[k]}catch{}
+S.order=[...new Set([...S.order.filter(k=>BLOCKS[k]),...Object.keys(BLOCKS)])]; // new blocks join at the end
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const flip=(a,k,on)=>on?[...new Set([...a,k])]:a.filter(x=>x!==k);
+
+const dark=matchMedia('(prefers-color-scheme:dark)');
+function look(){const r=document.documentElement;r.dataset.mode=S.mode;r.classList.toggle('dark',S.mode==='dark'||S.mode==='auto'&&dark.matches);
+ for(const b of $('modes').children)b.setAttribute('aria-pressed',b.dataset.m===S.mode)}
+dark.addEventListener('change',look);
+
+const els={};
+for(const k in BLOCKS){const b=BLOCKS[k],e=els[k]=document.createElement('section');e.className='block';
+ e.innerHTML=`<h2><button class="head" aria-controls="f-${k}"><span class="tile" style="--c:${b.color}">${svg(b.icon)}</span>${b.name}${svg('<path d="M9 5l7 7-7 7"/>','chev')}</button></h2><div class="fold" id="f-${k}"><div><div class="body">${b.body}</div></div></div>`;
+ e.querySelector('.head').onclick=()=>{const on=!S.open.includes(k);S.open=flip(S.open,k,on);save();fold(k);
+  if(on)setTimeout(()=>e.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}),240)}}
+function fold(k){const on=S.open.includes(k);els[k].classList.toggle('open',on);els[k].querySelector('.head').setAttribute('aria-expanded',on)}
+function draw(){const v=S.order.filter(k=>!S.hidden.includes(k));$('blocks').replaceChildren(...v.map(k=>(fold(k),els[k])));
+ if(!v.length)$('blocks').innerHTML='<p id="none">All blocks are hidden. Turn them on in Settings.</p>'}
+function items(){$('items').innerHTML=S.order.map((k,i)=>`<div class="item"><label class="show"><input type="checkbox" data-k="${k}" ${S.hidden.includes(k)?'':'checked'}>${BLOCKS[k].name}</label><button class="move" data-k="${k}" data-d="-1" aria-label="Move ${BLOCKS[k].name} up" ${i?'':'disabled'}>${svg('<path d="M12 19V5M6 11l6-6 6 6"/>')}</button><button class="move" data-k="${k}" data-d="1" aria-label="Move ${BLOCKS[k].name} down" ${i<S.order.length-1?'':'disabled'}>${svg('<path d="M12 5v14M6 13l6 6 6-6"/>')}</button></div>`).join('')}
+$('items').onchange=e=>{S.hidden=flip(S.hidden,e.target.dataset.k,!e.target.checked);draw()};
+$('items').onclick=e=>{const b=e.target.closest('.move');if(!b)return;const{k,d}=b.dataset,i=S.order.indexOf(k),j=i+ +d;[S.order[i],S.order[j]]=[S.order[j],S.order[i]];items();draw();
+ const same=$('items').querySelector(`[data-k=${k}][data-d="${d}"]`);(same.disabled?$('items').querySelector(`[data-k=${k}].move:not(:disabled)`):same).focus({focusVisible:false})};
+$('modes').onclick=e=>{const m=e.target.dataset.m;if(m){S.mode=m;look()}};
+let before; // Esc = Cancel: back to how it was when Settings opened
+$('gear').onclick=()=>{before=JSON.stringify(S);items();$('set').showModal();$('set').scrollTop=0};
+$('done').onclick=()=>{save();$('set').close()};
+$('set').onclick=e=>{if(e.target===$('set')){const r=$('set').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('done').click()}};
+$('set').addEventListener('cancel',()=>{S=JSON.parse(before);look();draw()});
+$('ver').textContent='Pocket Kit by Rob Tesselaar • Version '+VERSION;
+look();draw();
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
