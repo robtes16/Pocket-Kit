@@ -10,9 +10,9 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <style>
 /* the look of File Kit: gray panel, lighter blocks with a thin light line on top, blue for what is on */
-:root{color-scheme:dark;--g:50;--bg:rgb(var(--g) var(--g) var(--g));--gb:color-mix(in srgb,var(--bg) 96%,#fff);--tk:rgba(255,255,255,.05);--hi:rgba(255,255,255,.07);--top:rgba(255,255,255,.025);--shade:rgba(0,0,0,.22);--ink:#e6e6e6;--dim:#adadad;--hov:rgba(255,255,255,.08);--fline:color-mix(in srgb,var(--bg) 80%,#fff);--edge:#888;--sw:color-mix(in srgb,var(--bg) 78%,#fff);--blue:#1473e6}
-:root.lt{color-scheme:light;--gb:color-mix(in srgb,var(--bg) 95%,#000);--tk:rgba(255,255,255,.25);--hi:rgba(255,255,255,.9);--top:rgba(255,255,255,.35);--shade:rgba(0,0,0,.14);--ink:#222;--dim:#5c5c5c;--hov:rgba(0,0,0,.06);--fline:#9a9a9a;--edge:#8e8e8e;--sw:#a0a0a0}
-:root.mid{--dim:#3f3f3f;--edge:#6e6e6e;--fline:#7c7c7c;--sw:#868686}
+:root{color-scheme:dark;--orange:#f5b55c;--red:#ff9a94;--g:38;--bg:rgb(var(--g) var(--g) var(--g));--gb:color-mix(in srgb,var(--bg) 96%,#fff);--tk:rgba(255,255,255,.05);--hi:rgba(255,255,255,.07);--top:rgba(255,255,255,.025);--shade:rgba(0,0,0,.22);--ink:#e6e6e6;--dim:#adadad;--hov:rgba(255,255,255,.08);--fline:color-mix(in srgb,var(--bg) 80%,#fff);--edge:#888;--sw:color-mix(in srgb,var(--bg) 78%,#fff);--blue:#1473e6}
+:root.lt{color-scheme:light;--orange:#8f5200;--red:#b3261e;--gb:color-mix(in srgb,var(--bg) 95%,#000);--tk:rgba(255,255,255,.25);--hi:rgba(255,255,255,.9);--top:rgba(255,255,255,.35);--shade:rgba(0,0,0,.14);--ink:#222;--dim:#5c5c5c;--hov:rgba(0,0,0,.06);--fline:#9a9a9a;--edge:#8e8e8e;--sw:#a0a0a0}
+:root.mid{--orange:#5e3600;--red:#8c0f0a;--dim:#3f3f3f;--edge:#6e6e6e;--fline:#7c7c7c;--sw:#868686}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
 body{margin:0;color:var(--ink);font:16px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%;user-select:none;-webkit-user-select:none}
@@ -24,12 +24,12 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:
 header{position:sticky;top:0;z-index:3;background:linear-gradient(#e8721f,#cf530d);color:#fff;box-shadow:0 1px 3px var(--shade);padding:env(safe-area-inset-top) max(10px,env(safe-area-inset-right)) 0 max(10px,env(safe-area-inset-left))}
 .bar{display:flex;align-items:center;height:52px;max-width:620px;margin:auto;padding:0 2px 0 8px}
 h1{flex:1;margin:0;font-size:20px;font-weight:700}
-#gear{width:44px;height:44px;border-radius:8px;display:grid;place-items:center}#gear:hover{background:#fff3}header :focus-visible{outline-color:#fff}#gear svg{width:23px;fill:currentColor;stroke:none}
+#gear{width:44px;height:44px;border-radius:8px;display:grid;place-items:center}@media(hover:hover){#gear:hover{background:#fff3}}header :focus-visible{outline-color:#fff}#gear svg{width:23px;fill:currentColor;stroke:none}
 
 main{max-width:640px;margin:auto;padding:10px max(10px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));display:grid;gap:10px}
 .block{scroll-margin:calc(62px + env(safe-area-inset-top)) 0 calc(14px + env(safe-area-inset-bottom))}
 .block h2{position:sticky;top:calc(52px + env(safe-area-inset-top));z-index:2;margin:0;padding:5px;font-size:18px;border-radius:var(--r);background:linear-gradient(var(--top),transparent 60px),var(--gb);box-shadow:inset 0 1px 0 var(--hi)}
-.head{width:100%;min-height:46px;display:flex;align-items:center;gap:12px;padding:0 11px 0 10px;border-radius:7px;text-align:left;font-weight:700}.head:hover{background:var(--hov)}
+.head{width:100%;min-height:46px;display:flex;align-items:center;gap:12px;padding:0 11px 0 10px;border-radius:7px;text-align:left;font-weight:700}@media(hover:hover){.head:hover{background:var(--hov)}}
 .chev{flex:none;width:13px;margin:0 3px 0 auto;stroke-width:2.6;opacity:.85;transition:transform .16s}.open .chev{transform:rotate(90deg)}
 .sym{flex:none;width:25px}
 .fold{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .18s,visibility .18s}.open .fold{grid-template-rows:1fr;visibility:visible}.fold>div{overflow:hidden}
@@ -42,47 +42,74 @@ dialog::backdrop{background:#0007}
 dialog h2{margin:2px 8px 12px;font-size:18px}dialog .blk{padding:10px 9px 9px;margin-bottom:10px}dialog h3{margin:0 6px 9px;font-size:16px}
 #items{display:grid;gap:6px}
 .item{display:flex;align-items:center;background:var(--tk);border-radius:8px;font-weight:600}.item.drag{outline:2px solid var(--blue);outline-offset:-2px}
-.grip{flex:none;width:44px;height:46px;border-radius:8px;touch-action:none;cursor:ns-resize;color:var(--dim);background:linear-gradient(currentColor,currentColor) 50% 19px/18px 1.5px no-repeat,linear-gradient(currentColor,currentColor) 50% 25px/18px 1.5px no-repeat}.grip:hover{color:var(--ink)}
-.on{flex:1;display:flex;align-items:center;justify-content:space-between;height:46px;padding:0 12px 0 2px;border-radius:8px;text-align:left;font-weight:inherit}.on:hover{background:var(--hov)}
+.grip{flex:none;width:44px;height:46px;border-radius:8px;touch-action:none;cursor:ns-resize;color:var(--dim);background:linear-gradient(currentColor,currentColor) 50% 19px/18px 1.5px no-repeat,linear-gradient(currentColor,currentColor) 50% 25px/18px 1.5px no-repeat}@media(hover:hover){.grip:hover{color:var(--ink)}}
+.on{flex:1;display:flex;align-items:center;justify-content:space-between;height:46px;padding:0 12px 0 2px;border-radius:8px;text-align:left;font-weight:inherit}@media(hover:hover){.on:hover{background:var(--hov)}}
 .sw{flex:none;width:42px;height:23px;border-radius:12px;background:var(--sw);position:relative}.sw::after{content:"";position:absolute;left:3px;top:3px;width:17px;height:17px;border-radius:50%;background:#e2e2e2;transition:left .12s}[aria-checked=true]>.sw{background:var(--blue)}[aria-checked=true]>.sw::after{left:22px;background:#fff}
-#themes{display:grid;grid-template-columns:1.3fr repeat(4,1fr);gap:9px;padding:0 6px 4px}#themes button{height:40px;padding:0;border:1px solid var(--edge);border-radius:7px;color:var(--ink)}#themes button:hover{filter:brightness(1.12)}#themes button[aria-pressed=true]{outline:2px solid #378ef0;outline-offset:2px;font-weight:600}
+#themes{display:grid;grid-template-columns:1.3fr repeat(4,1fr);gap:9px;padding:0 6px 4px}#themes button{height:40px;padding:0;border:1px solid var(--edge);border-radius:7px;color:var(--ink)}@media(hover:hover){#themes button:hover{filter:brightness(1.12)}}#themes button[aria-pressed=true]{outline:2px solid #378ef0;outline-offset:2px;font-weight:600}
 #ver{margin:2px 8px 14px;font-size:14px;color:var(--dim)}
 .e{display:flex;justify-content:flex-end;gap:10px;padding:0 2px 2px}
-.pill{min-width:92px;height:44px;border:2px solid var(--edge);border-radius:22px;padding:0 20px;font-weight:600}.pill:hover{background:var(--hov)}.cta{background:var(--blue);border-color:var(--blue);color:#fff}.cta:hover{background:#2a86f5;border-color:#2a86f5}
+.pill{min-width:92px;height:44px;border:2px solid var(--edge);border-radius:22px;padding:0 20px;font-weight:600}@media(hover:hover){.pill:hover{background:var(--hov)}}.cta{background:var(--blue);border-color:var(--blue);color:#fff}@media(hover:hover){.cta:hover{background:#2a86f5;border-color:#2a86f5}}
+/* Currency */
+.btn{min-height:44px;border:1px solid var(--edge);border-radius:7px;padding:0 14px;font-weight:600;white-space:nowrap}@media(hover:hover){.btn:hover,.crow .val:hover{background:var(--hov)}}
+#cur{display:grid;gap:6px;margin:1px 9px 10px}
+#crows{display:grid;gap:6px}
+.crow{display:flex;align-items:center;background:var(--tk);border-radius:8px}.crow.drag{outline:2px solid var(--blue);outline-offset:-2px}
+.crow .grip{height:58px;background-position:50% 25px,50% 31px;width:40px}
+.val{flex:1;display:flex;align-items:center;gap:11px;height:58px;padding:0 14px 0 2px;border-radius:8px;text-align:left;touch-action:pan-y}
+.flag{flex:none;width:28px;font-size:25px;line-height:1;text-align:center}.flag.no{font-size:11px;font-weight:700;color:var(--dim)}
+.who{flex:0 1 auto;overflow:hidden}.who b{display:block;font-size:16px;line-height:1.25}.who small{display:block;font-size:12.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.num{flex:1 0 auto;max-width:68%;margin-left:auto;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;cursor:ew-resize}.num b{display:block;font-size:22px;font-weight:600;line-height:1.2}.num b.s{font-size:18px}.num b.xs{font-size:14px}.num small{display:block;font-size:13px;color:var(--dim)}
+.crow.act{box-shadow:inset 0 0 0 2px #378ef0}.crow.new .num b span{background:var(--blue);color:#fff;border-radius:4px;padding:0 5px;margin-right:-5px}.crow.scrub .num b{color:#5aa5ff}.lt .crow.scrub .num b{color:#0b5cc0}
+.cft{display:flex;align-items:center;gap:12px;padding-top:4px}.cft p{flex:1;margin:0;text-align:right;font-size:13px;color:var(--dim)}.cft a{color:inherit;padding:6px 0}.cft .o{color:var(--orange)}.cft .r{color:var(--red)}
+#chint{margin:2px 4px 0;font-size:13.5px;color:var(--dim)}
+#pad{position:fixed;z-index:5;left:0;right:0;bottom:0;background:var(--gb);border-top:1px solid var(--fline);box-shadow:0 -4px 18px #0005;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));transform:translateY(105%);visibility:hidden;transition:transform .2s,visibility .2s}
+.typing #pad{transform:none;visibility:visible}.typing main{padding-bottom:calc(330px + env(safe-area-inset-bottom))}
+#pad>div{max-width:480px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:52px;gap:7px}
+#pad button{border-radius:9px;background:var(--tk);box-shadow:inset 0 1px 0 var(--hi),0 1px 2px var(--shade);font-size:23px;font-weight:500}@media(hover:hover){#pad button:hover{background:color-mix(in srgb,var(--ink) 15%,transparent)}}#pad button:active{background:color-mix(in srgb,var(--ink) 30%,transparent)}
+#pad .op{color:var(--orange)}#pad .go{grid-area:4/4/6/5;background:var(--blue);color:#fff;font-size:18px;font-weight:600}#pad .go.eq{font-size:26px}@media(hover:hover){#pad .go:hover{background:#2a86f5}}#pad .z{grid-column:span 2}#pad svg{width:27px;margin:auto}
+#pick{height:min(640px,calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));overflow:hidden}#pick[open]{display:flex;flex-direction:column}
+#q{flex:none;width:100%;height:44px;font:inherit;color:inherit;border:1px solid var(--fline);border-radius:7px;background:color-mix(in srgb,var(--bg) 76%,#000);padding:0 12px;user-select:text;-webkit-user-select:text}.lt #q{background:#fff}
+#plist{flex:1;overflow-y:auto;overscroll-behavior:contain;margin:10px 0;border-radius:8px;background:rgba(0,0,0,.14);padding:4px}.lt #plist{background:rgba(0,0,0,.05)}
+.p{display:flex;align-items:center;gap:11px;width:100%;height:50px;padding:0 12px;border-radius:6px;text-align:left}@media(hover:hover){.p:hover{background:var(--hov)}}.p .who{flex:1}
+.ck{flex:none;width:21px;height:21px;border-radius:5px;border:1px solid var(--edge)}[aria-checked=true]>.ck{border-color:#e4e4e4;background:#e4e4e4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 11'%3E%3Cpath d='M2 5.6l2.4 2.5L9 2.8' fill='none' stroke='%23333' stroke-width='1.7'/%3E%3C/svg%3E") center/17px no-repeat}.lt [aria-checked=true]>.ck{border-color:#777}
+.pill:disabled{opacity:.4}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header><div class="bar"><h1>Pocket Kit</h1><button id="gear" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M10.0 4.7L10.0 1.8L14.0 1.8L14.0 4.7L15.7 5.4L17.8 3.4L20.6 6.2L18.6 8.3L19.3 10.0L22.2 10.0L22.2 14.0L19.3 14.0L18.6 15.7L20.6 17.8L17.8 20.6L15.7 18.6L14.0 19.3L14.0 22.2L10.0 22.2L10.0 19.3L8.3 18.6L6.2 20.6L3.4 17.8L5.4 15.7L4.7 14.0L1.8 14.0L1.8 10.0L4.7 10.0L5.4 8.3L3.4 6.2L6.2 3.4L8.3 5.4ZM12 8.4a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2Z"/></svg></button></div></header>
 <main id="blocks"></main>
 <dialog id="set" aria-labelledby="st"><h2 id="st">Settings</h2>
 <div class="blk"><h3>Blocks</h3><div id="items"></div></div>
-<div class="blk"><h3>Color Theme</h3><div id="themes"><button data-t="auto">Auto</button><button data-t="50" aria-label="Darkest" style="background:#323232"></button><button data-t="83" aria-label="Dark" style="background:#535353"></button><button data-t="184" aria-label="Light" style="background:#b8b8b8"></button><button data-t="240" aria-label="Lightest" style="background:#f0f0f0"></button></div></div>
+<div class="blk"><h3>Color Theme</h3><div id="themes"><button data-t="auto">Auto</button><button data-t="38" aria-label="Darkest" style="background:#262626"></button><button data-t="83" aria-label="Dark" style="background:#535353"></button><button data-t="184" aria-label="Light" style="background:#b8b8b8"></button><button data-t="240" aria-label="Lightest" style="background:#f0f0f0"></button></div></div>
 <p id="ver"></p><div class="e"><button class="pill" id="cancel">Cancel</button><button class="pill cta" id="ok">OK</button></div></dialog>
+<dialog id="pick" aria-labelledby="pt"><h2 id="pt">Currencies</h2><input id="q" type="text" placeholder="Search by country or currency" aria-label="Search" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><div id="plist"></div><div class="e"><button class="pill" id="pcancel">Cancel</button><button class="pill cta" id="pok">OK</button></div></dialog>
+<div id="pad" role="group" aria-label="Keypad"><div></div></div>
 <script>
-const VERSION='0.4 beta',KEY='pocketkit-settings',$=id=>document.getElementById(id);
+const VERSION='0.5 beta',KEY='pocketkit-settings',$=id=>document.getElementById(id);
 // One entry per block. "body" is what shows when the block is unfolded.
 const BLOCKS={
- currency:{name:'Currency',icon:'<path d="M18.5 6.2A7.5 7.5 0 1 0 18.5 17.8M3 10h10M3 14h10"/>',body:'<p class="hint">Currency conversion will go here.</p>'},
+ currency:{name:'Currency',icon:'<path d="M18.5 6.2A7.5 7.5 0 1 0 18.5 17.8M3 10h10M3 14h10"/>',body:''},
  units:{name:'Units',icon:'<path d="M2.5 8h19v8.5h-19ZM6.5 8v3.5M10.2 8v5M13.9 8v3.5M17.6 8v5"/>',body:'<p class="hint">Unit conversion will go here.</p>'},
  price:{name:'Unit Price',icon:'<path d="M3 11.5V4.5A1.5 1.5 0 0 1 4.500 3h7L21 12.500l-8.500 8.500Z"/><circle cx="7.800" cy="7.800" r="1.300"/>',body:'<p class="hint">Price comparison per kilo, liter or piece will go here.</p>'},
  percent:{name:'Percent',icon:'<path d="M18.500 5.500l-13 13"/><circle cx="7" cy="7" r="2.700"/><circle cx="17" cy="17" r="2.700"/>',body:'<p class="hint">Percent calculation will go here.</p>'}
 };
 const svg=(d,c)=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
-let S={order:[],hidden:[],open:[],theme:'50'};
+let S={order:[],hidden:[],open:[],theme:'38'};
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o)for(const k in S)if(typeof o[k]===typeof S[k]&&Array.isArray(o[k])===Array.isArray(S[k]))S[k]=o[k]}catch{}
+if(S.theme==='50')S.theme='38';
 S.order=[...new Set([...S.order.filter(k=>BLOCKS[k]),...Object.keys(BLOCKS)])]; // new blocks join at the end
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const flip=(a,k,on)=>on?[...new Set([...a,k])]:a.filter(x=>x!==k);
 
 // Color Theme: the four grays of Photoshop; Auto follows the iPhone
 const dark=matchMedia('(prefers-color-scheme:dark)');
-function look(){const r=document.documentElement,g=S.theme==='auto'?(dark.matches?50:240):+S.theme;r.style.setProperty('--g',g);r.classList.toggle('lt',g>140);r.classList.toggle('mid',g===184);
+function look(){const r=document.documentElement,g=S.theme==='auto'?(dark.matches?38:240):+S.theme;r.style.setProperty('--g',g);r.classList.toggle('lt',g>140);r.classList.toggle('mid',g===184);
  for(const b of $('themes').children)b.setAttribute('aria-pressed',b.dataset.t===S.theme)}
 dark.addEventListener('change',look);
 
 const els={};
 for(const k in BLOCKS){const b=BLOCKS[k],e=els[k]=document.createElement('section');e.className='block blk';
  e.innerHTML=`<h2><button class="head" aria-controls="f-${k}">${svg(b.icon,'sym')}${b.name}${svg('<path d="M8 4l8 8-8 8"/>','chev')}</button></h2><div class="fold" id="f-${k}"><div><div class="task">${b.body}</div></div></div>`;
- e.querySelector('.head').onclick=()=>{const on=!S.open.includes(k);S.open=flip(S.open,k,on);save();fold(k);
+ e.querySelector('.head').onclick=()=>{const on=!S.open.includes(k);S.open=flip(S.open,k,on);save();fold(k);if(k==='currency'&&!on)typing(false);
   if(on)setTimeout(()=>e.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}),200)}}
 function fold(k){const on=S.open.includes(k);els[k].classList.toggle('open',on);els[k].querySelector('.head').setAttribute('aria-expanded',on)}
 function draw(){const v=S.order.filter(k=>!S.hidden.includes(k));$('blocks').replaceChildren(...v.map(k=>(fold(k),els[k])));
@@ -92,21 +119,107 @@ function draw(){const v=S.order.filter(k=>!S.hidden.includes(k));$('blocks').rep
 function items(){$('items').innerHTML=S.order.map(k=>`<div class="item" data-k="${k}"><button class="grip" aria-label="Move ${BLOCKS[k].name}" title="Drag to change the order"></button><button class="on" role="switch" aria-checked="${!S.hidden.includes(k)}">${BLOCKS[k].name}<span class="sw"></span></button></div>`).join('')}
 const order=()=>{S.order=[...$('items').children].map(e=>e.dataset.k);draw()};
 $('items').onclick=e=>{const b=e.target.closest('.on');if(!b)return;const on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);S.hidden=flip(S.hidden,b.parentNode.dataset.k,!on);draw()};
-// the neighbors move around the dragged row; the row itself stays in place in the page, so the touch isn't lost
-$('items').onpointerdown=e=>{const g=e.target.closest('.grip');if(!g||e.button)return;const it=g.parentNode,id=e.pointerId;it.classList.add('drag');
- const move=m=>{if(m.pointerId!==id)return;const p=it.previousElementSibling,n=it.nextElementSibling,mid=x=>{const r=x.getBoundingClientRect();return r.top+r.height/2};
-  if(p&&m.clientY<mid(p))it.after(p);else if(n&&m.clientY>mid(n))it.before(n)};
- const end=m=>{if(m.pointerId!==id)return;it.classList.remove('drag');removeEventListener('pointermove',move);removeEventListener('pointerup',end);removeEventListener('pointercancel',end);if($('set').open)order()};
- addEventListener('pointermove',move);addEventListener('pointerup',end);addEventListener('pointercancel',end)};
-$('items').onkeydown=e=>{const g=e.target.closest('.grip'),up=e.key==='ArrowUp';if(!g||!up&&e.key!=='ArrowDown')return;e.preventDefault();const it=g.parentNode,o=up?it.previousElementSibling:it.nextElementSibling;if(o){up?it.after(o):it.before(o);order()}};
+// Dragging by the grip. The neighbors move around the dragged row; the row itself stays in place in the page, so the touch isn't lost.
+function sortable(box,done){
+ box.addEventListener('pointerdown',e=>{const g=e.target.closest('.grip');if(!g||e.button)return;const it=g.parentNode,id=e.pointerId;it.classList.add('drag');
+  const move=m=>{if(m.pointerId!==id)return;const p=it.previousElementSibling,n=it.nextElementSibling,mid=x=>{const r=x.getBoundingClientRect();return r.top+r.height/2};
+   if(p&&m.clientY<mid(p))it.after(p);else if(n&&m.clientY>mid(n))it.before(n)};
+  const end=m=>{if(m.pointerId!==id)return;it.classList.remove('drag');removeEventListener('pointermove',move);removeEventListener('pointerup',end);removeEventListener('pointercancel',end);done()};
+  addEventListener('pointermove',move);addEventListener('pointerup',end);addEventListener('pointercancel',end)});
+ box.addEventListener('keydown',e=>{const g=e.target.closest('.grip'),up=e.key==='ArrowUp';if(!g||!up&&e.key!=='ArrowDown')return;e.preventDefault();const it=g.parentNode,o=up?it.previousElementSibling:it.nextElementSibling;if(o){up?it.after(o):it.before(o);done()}})}
+sortable($('items'),()=>{if($('set').open)order()});
 $('themes').onclick=e=>{const t=e.target.dataset.t;if(t){S.theme=t;look()}};
 let before; // Cancel and Esc: back to how it was when Settings opened
 const undo=()=>{S=JSON.parse(before);look();draw()};
-$('gear').onclick=()=>{before=JSON.stringify(S);items();$('set').showModal();$('set').scrollTop=0;document.activeElement.blur()};
+$('gear').onclick=()=>{typing(false);before=JSON.stringify(S);items();$('set').showModal();$('set').scrollTop=0;document.activeElement.blur()};
 $('ok').onclick=()=>{save();$('set').close()};
 $('cancel').onclick=()=>{undo();$('set').close()};
 $('set').addEventListener('cancel',undo);
 $('ver').textContent='Pocket Kit by Rob Tesselaar • Version '+VERSION;
-look();draw();
+
+/* ---------- Currency ---------- */
+const CKEY='pocketkit-currency',RKEY='pocketkit-rates',read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const C=Object.assign({list:['EUR','USD','GBP','NZD','CRC'],on:'EUR',x:'1',used:false},read(CKEY));
+if(!Array.isArray(C.list)||!C.list.length)C.list=['EUR','USD'];if(!C.list.includes(C.on)){C.on=C.list[0];C.x='1'}C.x=String(C.x);
+let R=read(RKEY),fresh=true,busy=false,failed=false; // R: rates for 1 euro. fresh: the next digit replaces the amount
+const names=l=>{const d=new Intl.DisplayNames([l],{type:'currency',fallback:'none'}),g=new Intl.DisplayNames([l],{type:'region',fallback:'none'}),t=(f,x)=>{try{return f.of(x)||''}catch{return''}};return{cur:c=>t(d,c),reg:c=>t(g,c.slice(0,2))}},EN=names('en'),NL=names('nl');
+const REG={ANG:'CW',EUR:'EU'},NOFLAG=/^X/;
+const flag=c=>{if(NOFLAG.test(c))return`<span class="flag no">${c}</span>`;const r=REG[c]||c.slice(0,2);return`<span class="flag" aria-hidden="true">${String.fromCodePoint(...[...r].map(x=>127397+x.charCodeAt(0)))}</span>`};
+const DEC=(new Intl.NumberFormat(undefined).formatToParts(1.5).find(p=>p.type==='decimal')||{value:'.'}).value;
+const digits=(c,v)=>{const a=Math.abs(v);if(a&&a<.1)return Math.min(8,1-Math.floor(Math.log10(a)));return R&&R.r[c]>=100?0:2}; // no cents where 1 euro is over 100
+const fmt=(c,v)=>{if(!isFinite(v))return'–';const n=digits(c,v);return v.toLocaleString(undefined,{minimumFractionDigits:n,maximumFractionDigits:n})};
+const typed=x=>x.replace(/\d+(\.\d*)?/g,n=>{const[a,b]=n.split('.');return BigInt(a).toLocaleString()+(b===undefined?'':DEC+b)}).replace(/[+−×÷]/g,' $& ');
+const OPS=/[+−×÷]/;
+function calc(x){const t=x.replace(/[+−×÷.]+$/,'').match(/\d+\.?\d*(?:e[+-]?\d+)?|[+−×÷]/g)||['0'],a=[+t[0]];
+ for(let i=1;i<t.length;i+=2){const n=+t[i+1];if(t[i]==='×')a.push(a.pop()*n);else if(t[i]==='÷')a.push(a.pop()/n);else a.push(t[i]==='−'?-n:n)}return a.reduce((p,q)=>p+q,0)}
+const plain=v=>{if(!isFinite(v)||v<0)return'0';return v>=1e15?'999999999999999':v.toFixed(10).replace(/\.?0+$/,'')};
+const amount=c=>c===C.on?calc(C.x):R&&R.r[c]&&R.r[C.on]?calc(C.x)*R.r[c]/R.r[C.on]:NaN;
+const keep=()=>write(CKEY,C);
+
+els.currency.querySelector('.task').outerHTML=`<div id="cur"><div id="crows"></div><div class="cft"><button class="btn" id="cadd">+ Currency</button><p id="crate"></p></div><p id="chint">Tap an amount to type. Drag it sideways to change it.</p></div>`;
+const cur=els.currency,$c=id=>cur.querySelector('#'+id);
+function rows(){$c('crows').innerHTML=C.list.map(c=>`<div class="crow" data-c="${c}"><button class="grip" aria-label="Move ${EN.cur(c)}" title="Drag to change the order"></button><button class="val">${flag(c)}<span class="who"><b>${c}</b><small>${EN.cur(c)}</small></span><span class="num"><b></b><small></small></span></button></div>`).join('');show()}
+function show(){const pad=document.body.classList.contains('typing');
+ for(const e of $c('crows').children){const c=e.dataset.c,on=c===C.on,v=amount(c),b=e.querySelector('.num b'),ex=on&&!fresh,t=ex?typed(C.x):fmt(c,v);
+  b.innerHTML=`<span>${t}</span>`;b.className=t.length>17?'xs':t.length>12?'s':'';e.querySelector('.num small').textContent=ex&&OPS.test(C.x)?'= '+fmt(c,v):'';
+  e.classList.toggle('act',on&&pad);e.classList.toggle('new',on&&pad&&fresh)}
+ $c('chint').hidden=C.used;
+ const g=$('pad').querySelector('.go'),eq=!fresh&&OPS.test(C.x);g.textContent=eq?'=':'Done';g.classList.toggle('eq',eq);status()}
+function status(){const p=$c('crate');if(!R){p.innerHTML=failed?'<span class="r">Connect to the internet once to get the rates.</span>':'Getting the rates…';return}
+ const old=Date.now()-R.t>3*864e5,d=new Date(R.t).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+ p.innerHTML=`<span class="${old?'o':''}">Rates from ${d}${failed?' · offline':''}</span><br>${R.src==='er'?'<a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a>':''}`}
+function select(c){if(c!==C.on){const v=amount(c);if(isFinite(v)){C.x=plain(v);C.on=c}else{C.on=c;C.x='1'}}else if(!fresh)C.x=plain(calc(C.x));fresh=true;keep()}
+function typing(on){if(document.body.classList.contains('typing')===on)return;document.body.classList.toggle('typing',on);if(!on&&!fresh){C.x=plain(calc(C.x));fresh=true;keep()}show();
+ if(on)setTimeout(()=>{const e=cur.querySelector('.act');if(!e)return;const r=e.getBoundingClientRect(),top=$('pad').getBoundingClientRect().top-10,head=document.querySelector('header').offsetHeight+66,d=r.bottom>top?r.bottom-top:r.top<head?r.top-head:0;if(d)scrollBy({top:d,behavior:'smooth'})},230)}
+
+// The amounts: tap to type, or drag sideways like the values in Photoshop
+let moved=false;
+$c('crows').addEventListener('pointerdown',e=>{const v=e.target.closest('.val');moved=false;if(!v||e.button)return;const row=v.parentNode,c=row.dataset.c,id=e.pointerId,x0=e.clientX,y0=e.clientY;let from,step;
+ const move=m=>{if(m.pointerId!==id)return;const dx=m.clientX-x0;
+  if(!moved){if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(m.clientY-y0))return;const a=amount(c);if(!isFinite(a))return;moved=true;C.used=true;select(c);step=10**(Math.floor(Math.log10(Math.max(a,10)))-1);from=Math.round(a/step);row.classList.add('scrub')}
+  C.x=plain(Math.max(0,from+Math.trunc((dx-Math.sign(dx)*8)/7))*step);fresh=true;show()};
+ const end=m=>{if(m.pointerId!==id)return;removeEventListener('pointermove',move);removeEventListener('pointerup',end);removeEventListener('pointercancel',end);if(moved){row.classList.remove('scrub');keep();show()}};
+ addEventListener('pointermove',move);addEventListener('pointerup',end);addEventListener('pointercancel',end)});
+$c('crows').addEventListener('click',e=>{const v=e.target.closest('.val');if(!v)return;if(moved){moved=false;return}select(v.parentNode.dataset.c);if(document.body.classList.contains('typing'))show();else typing(true)});
+sortable($c('crows'),()=>{C.list=[...$c('crows').children].map(e=>e.dataset.c);keep()});
+
+// The keypad, with + − × ÷
+const DEL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 5.500H20.500v13H8.500L2.800 12ZM11.500 9.300l5.400 5.400M16.900 9.300l-5.400 5.400"/></svg>';
+$('pad').firstChild.innerHTML=[['C','C','op','Clear'],['÷','÷','op','Divide'],['×','×','op','Multiply'],['del',DEL,'op','Delete'],'7','8','9',['−','−','op','Minus'],'4','5','6',['+','+','op','Plus'],'1','2','3',['go','Done','go'],['0','0','z'],['.',DEC,'','Decimal']].map(k=>Array.isArray(k)?`<button data-k="${k[0]}" class="${k[2]}" ${k[3]?`aria-label="${k[3]}"`:''}>${k[1]}</button>`:`<button data-k="${k}">${k}</button>`).join('');
+function key(k){let x=C.x;const last=x.split(OPS).pop();
+ if(k==='go'){if(fresh||!OPS.test(x))return typing(false);C.x=plain(calc(x));fresh=true}
+ else if(k==='C'){C.x='0';fresh=true}
+ else if(k==='del'){C.x=fresh?'0':x.slice(0,-1)||'0';fresh=C.x==='0'}
+ else if(OPS.test(k)){if(fresh)x=plain(+calc(x).toFixed(digits(C.on,calc(x))));C.x=x.replace(/[+−×÷.]$/,'')+k;fresh=false}
+ else if(k==='.'){if(fresh)C.x='0.';else if(!last.includes('.'))C.x=x+(last?'.':'0.');fresh=false}
+ else{if(fresh)C.x=k;else if(last.replace('.','').length>=12)return;else C.x=last==='0'?x.slice(0,-1)+k:x+k;fresh=false}
+ keep();show()}
+$('pad').onclick=e=>{const b=e.target.closest('button');if(b)key(b.dataset.k)};
+addEventListener('keydown',e=>{if(!document.body.classList.contains('typing')||e.metaKey||e.ctrlKey||document.querySelector('dialog[open]'))return;
+ const k={Enter:'go','=':'go',Backspace:'del',Delete:'C','*':'×',x:'×','/':'÷','-':'−','+':'+',',':'.','.':'.'}[e.key]||(/^\d$/.test(e.key)?e.key:'');
+ if(e.key==='Escape')typing(false);else if(k){e.preventDefault();key(k)}});
+document.addEventListener('click',e=>{if(e.isTrusted!==false&&document.body.classList.contains('typing')&&!e.target.closest('#pad,.crow,dialog'))typing(false)});
+
+// Choosing currencies
+let P=[];
+const all=()=>[...new Set([...C.list,...Object.keys(R?R.r:{})])].filter(c=>EN.cur(c)).map(c=>({c,n:EN.cur(c),f:[c,EN.cur(c),NL.cur(c),NOFLAG.test(c)?'':EN.reg(REG[c]||c)+' '+NL.reg(REG[c]||c)].join(' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')})).sort((a,b)=>a.n.localeCompare(b.n));
+let A=[];
+function picks(){const q=$('q').value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),l=q?A.filter(a=>a.f.includes(q)):[...C.list.map(c=>A.find(a=>a.c===c)).filter(Boolean),...A.filter(a=>!C.list.includes(a.c))];
+ $('plist').innerHTML=l.map(a=>`<button class="p" role="checkbox" aria-checked="${P.includes(a.c)}" data-c="${a.c}">${flag(a.c)}<span class="who"><b>${a.c}</b><small>${a.n}</small></span><span class="ck"></span></button>`).join('')||'<p class="hint" style="padding:12px">Nothing found.</p>';$('plist').scrollTop=0;$('pok').disabled=!P.length}
+$c('cadd').onclick=()=>{typing(false);P=[...C.list];A=all();$('q').value='';picks();$('pick').showModal();document.activeElement.blur()};
+$('q').oninput=picks;$('q').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
+$('plist').onclick=e=>{const b=e.target.closest('.p');if(!b)return;const on=!P.includes(b.dataset.c);P=flip(P,b.dataset.c,on);b.setAttribute('aria-checked',on);$('pok').disabled=!P.length};
+$('pcancel').onclick=()=>$('pick').close();
+$('pok').onclick=()=>{if(!P.includes(C.on))select(P[0]);C.list=P;keep();rows();$('pick').close()};
+
+// The rates: once a day, kept on the phone for when there is no internet. A second source steps in if the first one fails.
+const get=async u=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);try{const a=await fetch(u,{signal:c.signal});if(!a.ok)throw 0;return await a.json()}finally{clearTimeout(t)}};
+async function rates(){if(busy||R&&Date.now()<R.next)return;busy=true;const now=Date.now();let n=null;
+ try{const j=await get('https://open.er-api.com/v6/latest/EUR');if(j.result!=='success'||!j.rates.USD)throw 0;n={r:j.rates,t:j.time_last_update_unix*1000,next:Math.max(j.time_next_update_unix*1000,now+36e5),src:'er'}}
+ catch{try{const j=await get('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/eur.min.json');if(!j.eur.usd)throw 0;n={r:Object.fromEntries(Object.entries(j.eur).map(([k,v])=>[k.toUpperCase(),v]).filter(([k,v])=>/^[A-Z]{3}$/.test(k)&&v>0&&EN.cur(k))),t:Date.parse(j.date),next:now+6*36e5,src:'fz'}}catch{}}
+ failed=!n;if(n&&(!R||n.t>=R.t||n.src==='er')){R=n;write(RKEY,R)}busy=false;show()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)rates()});addEventListener('online',rates);
+
+look();draw();rows();rates();
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
