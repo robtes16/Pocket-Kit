@@ -6,25 +6,24 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pocket Kit">
-<meta name="theme-color" content="#2b5583">
+<meta name="theme-color" content="#e06a1a">
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#efe8db,#17191c);--block:light-dark(#fff,#26292e);--ink:light-dark(#1c2a39,#f0f2f4);--soft:light-dark(#5b6875,#a4adb7);--line:light-dark(#e4ddcf,#383c43);--btn:light-dark(#efe8db,#383c43);--key:#2f629a;--thread:#f3ad4e}
+:root{color-scheme:light dark;--bg:light-dark(#f1eeea,#17191c);--block:light-dark(#fff,#26292e);--ink:light-dark(#1c2a39,#f0f2f4);--soft:light-dark(#5b6875,#a4adb7);--line:light-dark(#e5e0da,#383c43);--btn:light-dark(#f1eeea,#383c43);--key:#c9500f}
 :root[data-mode=light]{color-scheme:light}:root[data-mode=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
 button{font:inherit;color:inherit;border:0;min-height:44px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 button:disabled{opacity:.25;cursor:default}
-:focus-visible{outline:3px solid var(--thread);outline-offset:-3px}
+:focus-visible{outline:3px solid var(--key);outline-offset:-3px}header :focus-visible{outline-color:#fff}
 @media(hover:hover){button:not(:disabled):hover,.show:hover{filter:brightness(.95)}:root.dark button:not(:disabled):hover,:root.dark .show:hover{filter:brightness(1.18)}}
 button:not(:disabled):active{filter:brightness(.9)}:root.dark button:not(:disabled):active{filter:brightness(1.25)}
 svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-header{position:sticky;top:0;z-index:2;background:linear-gradient(#2b5583,#3b6a9c);color:#fff;padding:calc(8px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
-header::after{content:"";display:block;height:2px;margin:8px 0 0;padding-bottom:8px;background:repeating-linear-gradient(90deg,var(--thread) 0 9px,#0000 9px 16px) 0 0/100% 2px no-repeat}
+header{position:sticky;top:0;z-index:2;background:linear-gradient(#ec7a28,#d4570f);color:#fff;padding:calc(8px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left))}
 .bar{display:flex;align-items:center;justify-content:space-between;max-width:608px;margin:auto}
 h1{margin:0;font-size:26px;font-weight:700;line-height:1.2}
-#gear{width:44px;margin-right:-10px;padding:0;background:#3b6a9c00;border-radius:12px;display:grid;place-items:center}
+#gear{width:44px;margin-right:-10px;padding:0;background:none;border-radius:12px;display:grid;place-items:center}
 #gear:hover{background:#fff3;filter:none!important}#gear svg{width:24px;fill:currentColor;stroke:none}
 
 main{max-width:640px;margin:auto;padding:16px max(16px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:grid;gap:12px}
@@ -60,12 +59,12 @@ dialog h2{margin:0;font-size:21px}dialog h3{margin:18px 0 8px;font-size:15px;fon
 <h3>Appearance</h3><div id="modes"><button data-m="auto">Auto</button><button data-m="light">Light</button><button data-m="dark">Dark</button></div>
 <p id="ver"></p></dialog>
 <script>
-const VERSION='0.1 beta',KEY='pocketkit-settings',$=id=>document.getElementById(id);
+const VERSION='0.2 beta',KEY='pocketkit-settings',$=id=>document.getElementById(id);
 // One entry per block. "body" is what shows when the block is unfolded.
 const BLOCKS={
  currency:{name:'Currency',color:'#1a8060',icon:'<path d="M18.5 6.2A7.5 7.5 0 1 0 18.5 17.8M3 10h10M3 14h10"/>',body:'Currency conversion will go here.'},
  units:{name:'Units',color:'#2f629a',icon:'<path d="M2.5 8h19v8.5h-19ZM6.5 8v3.5M10.2 8v5M13.9 8v3.5M17.6 8v5"/>',body:'Unit conversion will go here.'},
- price:{name:'Unit Price',color:'#c74a1e',icon:'<path d="M3 11.5V4.5A1.5 1.5 0 0 1 4.500 3h7L21 12.500l-8.500 8.500Z"/><circle cx="7.800" cy="7.800" r="1.300"/>',body:'Price comparison per kilo, liter or piece will go here.'},
+ price:{name:'Unit Price',color:'#c2365b',icon:'<path d="M3 11.5V4.5A1.5 1.5 0 0 1 4.500 3h7L21 12.500l-8.500 8.500Z"/><circle cx="7.800" cy="7.800" r="1.300"/>',body:'Price comparison per kilo, liter or piece will go here.'},
  percent:{name:'Percent',color:'#7a55c7',icon:'<path d="M18.500 5.500l-13 13"/><circle cx="7" cy="7" r="2.700"/><circle cx="17" cy="17" r="2.700"/>',body:'Percent calculation will go here.'}
 };
 const svg=(d,c='')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
