@@ -82,7 +82,7 @@ dialog h3{line-height:1.2}.srow{display:flex;align-items:center;justify-content:
 .ugb{flex:1;display:flex;align-items:center;gap:12px;height:48px;padding:0 15px 0 2px;border-radius:8px;text-align:left}.ugb b{flex:none}.ugb .gi,.p .gi{flex:none;width:22px;stroke-width:1.7}.ugb small{flex:1;font-size:13px;color:var(--dim);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ugb .chev{margin:0}.ugb[aria-expanded=true] small{visibility:hidden}
 @media(hover:hover){.ugb:hover{background:var(--hov)}}
 .ug .rows{margin:0 6px 6px}.ug .crow .val,.ug .crow .grip{height:50px}.ug .crow .grip{width:36px;background-position:50% 21px,50% 27px}.ug .num b{font-size:20px}.ug .num b.s{font-size:17px}.ug .num b.xs{font-size:13px}
-.ug .btn{min-height:40px}.ugf{display:flex;align-items:center;justify-content:space-between;padding:2px 6px 8px}
+.ug .btn{min-height:40px;flex:none}.ugf{display:flex;align-items:center;justify-content:space-between;padding:2px 6px 8px}
 .rs{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 9px 0 12px;border-radius:8px;text-align:right;font-weight:600}.rs small{display:block;font-size:12.5px;font-weight:400;color:var(--dim)}
 @media(hover:hover){.rs:hover{background:var(--hov)}}
 /* Unit Price */
@@ -138,7 +138,7 @@ dialog h3{line-height:1.2}.srow{display:flex;align-items:center;justify-content:
 .dp{padding:0 9px 10px}.dt{display:flex;background:var(--tk);border:1px solid var(--fline);border-radius:8px;overflow:hidden}.dt button{flex:1 1 auto;height:40px;padding:0 5px;font-size:13.5px;font-weight:600;white-space:nowrap}.dt [aria-pressed=true]{background:var(--blue);color:#fff}@media(hover:hover){.dt button:not([aria-pressed=true]):hover{background:var(--hov)}}
 .df{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:8px;font-weight:600}.df .uf{width:78px;justify-content:center}.df .uf.y{width:112px}
 #clk{margin:1px 9px 10px;padding:16px 4px 15px;background:var(--tk);border-radius:8px;text-align:center}.ct{font-size:min(19vw,96px);line-height:1.1;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}.ct span{color:var(--orange)}.cd{margin-top:6px;color:var(--dim)}
-#ck{margin:1px 9px 10px;display:grid;gap:6px}#ck #cing{width:100%;height:46px;background-color:color-mix(in srgb,var(--bg) 76%,#000)}.lt #ck #cing{background-color:#fff}#cing option{color:#111;background:#fff}@media(hover:hover){#cing:hover{border-color:var(--edge)}}
+#cing{width:calc(100% - 18px);margin:0 9px 7px;height:46px;background-color:color-mix(in srgb,var(--bg) 76%,#000)}.lt #cing{background-color:#fff}#cing option{color:#111;background:#fff}@media(hover:hover){#cing:hover{border-color:var(--edge)}}
 .hold{outline:2px solid var(--blue);outline-offset:2px;border-radius:7px}#copyb{position:absolute;z-index:6;height:44px;padding:0 18px;border-radius:22px;background:var(--blue);color:#fff;font-weight:600;white-space:nowrap;box-shadow:0 4px 18px #0009}#copyb[hidden]{display:none}@media(hover:hover){#copyb:hover{background:#2a86f5}}#toast{position:absolute;z-index:6;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translate(-50%,-14px);padding:9px 18px;border-radius:20px;background:#f2f2f2;color:#222;font-weight:600;white-space:nowrap;box-shadow:0 4px 18px #0008;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}#toast.on{opacity:1;transform:translate(-50%,0)}
 </style></head><body>
 <div id="app"><header><div class="bar"><h1>Pocket Kit</h1><button id="find" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500l5 5"/></svg></button><button id="gear" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M10.0 4.7L10.0 1.8L14.0 1.8L14.0 4.7L15.7 5.4L17.8 3.4L20.6 6.2L18.6 8.3L19.3 10.0L22.2 10.0L22.2 14.0L19.3 14.0L18.6 15.7L20.6 17.8L17.8 20.6L15.7 18.6L14.0 19.3L14.0 22.2L10.0 22.2L10.0 19.3L8.3 18.6L6.2 20.6L3.4 17.8L5.4 15.7L4.7 14.0L1.8 14.0L1.8 10.0L4.7 10.0L5.4 8.3L3.4 6.2L6.2 3.4L8.3 5.4ZM12 8.4a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2Z"/></svg></button></div></header>
@@ -157,7 +157,7 @@ dialog h3{line-height:1.2}.srow{display:flex;align-items:center;justify-content:
 <dialog id="pick" aria-labelledby="pt"><h2 id="pt"></h2><input id="q" type="text" aria-label="Search" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><div id="plist"></div><div class="e"><button class="pill" id="pcancel">Cancel</button><button class="pill cta" id="pok">OK</button></div></dialog>
 <dialog id="fwin" aria-label="Search"><div id="fbar"><input id="fq" type="text" placeholder="Search, for example 1/3 cup" aria-label="Search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button class="btn" id="fx">Cancel</button></div><div id="flist"></div></dialog>
 <script>
-const VERSION='0.42 beta',KEY='pocketkit-settings',$=id=>document.getElementById(id);
+const VERSION='0.43 beta',KEY='pocketkit-settings',$=id=>document.getElementById(id);
 // One entry per block. "body" is what shows when the block is unfolded.
 const BLOCKS={
  currency:{name:'Currency',icon:'<path d="M18.5 6.2A7.5 7.5 0 1 0 18.5 17.8M3 10h10M3 14h10"/>',body:''},
@@ -167,7 +167,6 @@ const BLOCKS={
  tip:{name:'Tip',icon:'<path d="M5 3.500h14v17l-2.300-1.600-2.400 1.600-2.300-1.600-2.300 1.600-2.400-1.600L5 20.500ZM8.500 8.500h7M8.500 12.500h7"/>',body:''},
  trip:{name:'Trip',icon:'<path d="M3.500 16.500v-4l2-5.500a2 2 0 0 1 1.900-1.300h9.200A2 2 0 0 1 18.500 7l2 5.500v4ZM4 12.300h16M5 16.500v2.300M19 16.500v2.300M7 14.400h1.500M15.500 14.400H17"/>',body:''},
  energy:{name:'Energy Cost',icon:'<path d="M13 2.500L5 13.500h6l-1 8 8-11h-6Z"/>',body:''},
- cook:{name:'Cooking',icon:'<path d="M4.500 10h15v6.500a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3ZM2 12.500h2.500M19.500 12.500H22M3.500 7.500h17M10.500 7.500V5.500h3v2"/>',body:''},
  shapes:{name:'Shapes',icon:'<path d="M3 20h11.500V5.500ZM11.500 20v-3h3"/><circle cx="17.500" cy="7.500" r="3.700"/>',body:''},
  clock:{name:'Clock',icon:'<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.300 2"/>',body:''}
 };
@@ -180,7 +179,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const flip=(a,k,on)=>on?[...new Set([...a,k])]:a.filter(x=>x!==k);
 
 // The language. What is not in this list is the same in Dutch.
-const NLT={"Currency":"Valuta","Units":"Eenheden","Unit Price":"Prijs per eenheid","Percent":"Procent","Settings":"Instellingen","Blocks":"Blokken","Language":"Taal","Numbers":"Getallen","Decimals":"Decimalen","Color Theme":"Kleurthema","Cancel":"Annuleer","Search":"Zoeken","Search, for example 1/3 cup":"Zoek, bijv. 1/3 cup","Follow light and dark of the iPhone":"Volgt licht en donker van de iPhone","Keypad":"Toetsenbord","Hide keypad":"Toetsenbord verbergen","+ Currency":"+ Valuta","+ Group":"+ Groep","Clear":"Wissen","Price":"Prijs","Amount":"Hoeveelheid","piece":"stuk","Per unit":"Per eenheid","Done":"Gereed","Next":"Volgende","off":"uit","Move":"Verplaats","Remove":"Verwijder","Drag to change the order":"Sleep om de volgorde te wijzigen","Nothing found.":"Niets gevonden.","All blocks are off. Turn them on in Settings.":"Alle blokken staan uit. Zet ze aan bij Instellingen.","Tap an amount to type. Drag it sideways to change it. Hold it to copy it.":"Tik op een bedrag om te typen. Sleep het opzij om het te wijzigen. Houd het vast om het te kopiëren.","Connect to the internet once to get the rates.":"Maak één keer verbinding met internet om de koersen op te halen.","Getting the rates…":"Koersen ophalen…","Rates from":"Koersen van","Currencies":"Valuta","Groups":"Groepen","Search by country or currency":"Zoek op land of valuta","Search by group or unit":"Zoek op groep of eenheid","Version":"Versie","Pixels stay the same":"Pixels blijven gelijk","Pixels change":"Pixels veranderen","Divide":"Delen","Multiply":"Keer","Delete":"Wissen","Minus":"Min","Change the sign":"Plus of min wisselen","Decimal":"Komma","Length":"Lengte","Image Size":"Beeldgrootte","Temperature":"Temperatuur","Weight":"Gewicht","Volume":"Inhoud","Speed":"Snelheid","Area":"Oppervlakte","Time":"Tijd","Energy":"Energie","Power":"Vermogen","Pressure":"Druk","Fuel":"Verbruik","+ Length Unit":"+ Lengte-eenheid","+ Image Size Unit":"+ Beeldeenheid","+ Temperature Unit":"+ Temperatuureenheid","+ Weight Unit":"+ Gewichtseenheid","+ Volume Unit":"+ Inhoudseenheid","+ Speed Unit":"+ Snelheidseenheid","+ Area Unit":"+ Oppervlakte-eenheid","+ Time Unit":"+ Tijdseenheid","+ Data Unit":"+ Data-eenheid","+ Energy Unit":"+ Energie-eenheid","+ Power Unit":"+ Vermogenseenheid","+ Pressure Unit":"+ Drukeenheid","+ Fuel Unit":"+ Verbruikseenheid","Foot":"Voet","Mile":"Mijl","Point":"Punt","Nautical mile":"Zeemijl","Centimeters":"Centimeter","Millimeters":"Millimeter","Meters":"Meter","Feet":"Voet","Pounds":"Pond","Pound":"Pond (Engels)","Metric ton":"Ton (1000 kg)","US ton":"Amerikaanse ton","Carat":"Karaat","Dutch ons (100 g)":"Ons (100 g)","Kilowatt-hour":"Kilowattuur","Watt-hour":"Wattuur","Cubic meter":"Kubieke meter","US teaspoon":"Theelepel (VS)","US tablespoon":"Eetlepel (VS)","US cup":"Cup (VS)","US fluid ounce":"Fluid ounce (VS)","US pint":"Pint (VS)","US quart":"Quart (VS)","US gallon":"Gallon (VS)","UK fluid ounce":"Fluid ounce (VK)","UK pint":"Pint (VK)","UK gallon":"Gallon (VK)","Cubic inch":"Kubieke inch","Cubic foot":"Kubieke voet","Kilometers per hour":"Kilometer per uur","Miles per hour":"Mijl per uur","Meters per second":"Meter per seconde","Knot":"Knoop","Feet per second":"Voet per seconde","Square millimeter":"Vierkante millimeter","Square centimeter":"Vierkante centimeter","Square decimeter":"Vierkante decimeter","Square meter":"Vierkante meter","Square kilometer":"Vierkante kilometer","Square inch":"Vierkante inch","Square foot":"Vierkante voet","Square yard":"Vierkante yard","Square mile":"Vierkante mijl","Millisecond":"Milliseconde","Second":"Seconde","Minute":"Minuut","Hour":"Uur","Day":"Dag","Year of 365 days":"Jaar van 365 dagen","Metric horsepower (pk)":"Paardenkracht (pk)","US horsepower":"Paardenkracht (VS)","Pounds per square inch":"Pond per vierkante inch","Atmosphere":"Atmosfeer","Millimeter of mercury":"Millimeter kwik","Liters per 100 km":"Liter per 100 km","Kilometers per liter":"Kilometer per liter","US miles per gallon":"Mijl per gallon (VS)","UK miles per gallon":"Mijl per gallon (VK)","Tip":"Fooi","Trip":"Reis","Energy Cost":"Energiekosten","Shoe Size":"Schoenmaat","Circle":"Cirkel","Data Transfer":"Gegevensoverdracht","+ Shoe Size Unit":"+ Maat","+ Circle Unit":"+ Cirkelwaarde","+ Data Transfer Unit":"+ Overdrachtseenheid","+ Shoe Size":"+ Maat","European size":"Europese maat","British size":"Britse maat","US men":"Amerikaanse maat heren","US women":"Amerikaanse maat dames","Foot length":"Voetlengte","Sizes differ per brand":"Maten verschillen per merk","Radius":"Straal","Circumference":"Omtrek","Area (squared)":"Oppervlakte (in het kwadraat)","Megabit per second":"Megabit per seconde","Megabyte per second":"Megabyte per seconde","Gigabit per second":"Gigabit per seconde","Seconds":"Seconden","Minutes":"Minuten","Hours":"Uren","Percentage of an amount":"Percentage van een bedrag","What percentage is":"Hoeveel procent is","Increase or decrease":"Stijging of daling","Add or take off":"Erbij of eraf","How much is 100%":"Hoeveel is 100%","Before adding or taking off":"Bedrag vóór erbij of eraf","VAT":"Btw","of":"van","Part":"Deel","Whole":"Geheel","From":"Van","To":"Naar","Bill":"Rekening","People":"Personen","Per person":"Per persoon","Total":"Totaal","Fuel car":"Brandstof","Electric":"Elektrisch","Distance":"Afstand","Round trip":"Heen en terug","Average speed":"Gemiddelde snelheid","Consumption":"Verbruik","Cost":"Kosten","Fuel needed":"Brandstof nodig","Electricity":"Stroom","Travel time":"Reistijd","Cost per km":"Kosten per km","Cost per mile":"Kosten per mijl","miles":"mijl","Use per day":"Gebruik per dag","hours":"uur","minutes":"minuten","Per year":"Per jaar","Per month":"Per maand","Per day":"Per dag","Electricity per year":"Stroom per jaar","Own currency":"Eigen valuta","Cooking":"Koken","Averages: it depends on how you fill the cup.":"Gemiddelden: het hangt af van hoe je de cup vult.","+ Unit":"+ Eenheid","Copy":"Kopieer","Copied":"Gekopieerd","Copying did not work.":"Kopiëren is niet gelukt.","Clock":"Klok","None":"Geen","2nd half price":"2e halve prijs","% off":"% korting","off ":"korting","3 for":"3 voor","for":"voor","free":"gratis","2nd":"2e","2nd free":"2e gratis","pieces for":"stuks voor","each":"per stuk","+ Deal":"+ Aanbieding","Other Blocks":"Andere blokken","Backup":"Back-up","Save…":"Bewaar…","Restore…":"Zet terug…","No backup yet":"Nog geen back-up","Last backup":"Laatste back-up","Restore Backup":"Back-up terugzetten","Everything in the app goes back to this backup. What you have now is replaced.":"Alles in de app gaat terug naar deze back-up. Wat je nu hebt, wordt vervangen.","Backup of":"Back-up van","This is not a backup of Pocket Kit.":"Dit is geen back-up van Pocket Kit.","Shapes":"Vormen","Right Triangle":"Rechthoekige driehoek","Triangle":"Driehoek","Rectangle":"Rechthoek","Arc":"Cirkelboog","Ellipse":"Ellips","Box":"Balk","Cylinder":"Cilinder","Slanted Cylinder":"Schuin afgesneden cilinder","Cone":"Kegel","Pyramid":"Piramide","Prism":"Prisma","Sphere":"Bol","Angle":"Hoek","Angle A":"Hoek A","Angle B":"Hoek B","Angle C":"Hoek C","Width":"Breedte","Depth":"Diepte","Height":"Hoogte","Height 1":"Hoogte 1","Height 2":"Hoogte 2","Diagonal":"Diagonaal","Perimeter":"Omtrek","Chord":"Koorde","Arc Height":"Booghoogte","Arc Length":"Booglengte","Long Radius":"Lange straal","Short Radius":"Korte straal","Base Area":"Grondvlak","Surface":"Oppervlak","Side surface":"Mantel","Slope":"Helling","Slanted side":"Schuine zijde","Area of the sector":"Hele taartpunt","Area above the chord":"Alleen boven de koorde","Enter 1 size, the rest follows.":"Vul 1 maat in, de rest volgt.","Enter 2 sizes, the rest follows.":"Vul 2 maten in, de rest volgt.","Enter 3 sizes, the rest follows.":"Vul 3 maten in, de rest volgt.","This is not possible with these sizes.":"Dit kan niet met deze maten.","Other Solution":"Andere oplossing"};
+const NLT={"Currency":"Valuta","Units":"Eenheden","Unit Price":"Prijs per eenheid","Percent":"Procent","Settings":"Instellingen","Blocks":"Blokken","Language":"Taal","Numbers":"Getallen","Decimals":"Decimalen","Color Theme":"Kleurthema","Cancel":"Annuleer","Search":"Zoeken","Search, for example 1/3 cup":"Zoek, bijv. 1/3 cup","Follow light and dark of the iPhone":"Volgt licht en donker van de iPhone","Keypad":"Toetsenbord","Hide keypad":"Toetsenbord verbergen","+ Currency":"+ Valuta","+ Group":"+ Groep","Clear":"Wissen","Price":"Prijs","Amount":"Hoeveelheid","piece":"stuk","Per unit":"Per eenheid","Done":"Gereed","Next":"Volgende","off":"uit","Move":"Verplaats","Remove":"Verwijder","Drag to change the order":"Sleep om de volgorde te wijzigen","Nothing found.":"Niets gevonden.","All blocks are off. Turn them on in Settings.":"Alle blokken staan uit. Zet ze aan bij Instellingen.","Tap an amount to type. Drag it sideways to change it. Hold it to copy it.":"Tik op een bedrag om te typen. Sleep het opzij om het te wijzigen. Houd het vast om het te kopiëren.","Connect to the internet once to get the rates.":"Maak één keer verbinding met internet om de koersen op te halen.","Getting the rates…":"Koersen ophalen…","Rates from":"Koersen van","Currencies":"Valuta","Groups":"Groepen","Search by country or currency":"Zoek op land of valuta","Search by group or unit":"Zoek op groep of eenheid","Version":"Versie","Pixels stay the same":"Pixels blijven gelijk","Pixels change":"Pixels veranderen","Divide":"Delen","Multiply":"Keer","Delete":"Wissen","Minus":"Min","Change the sign":"Plus of min wisselen","Decimal":"Komma","Length":"Lengte","Image Size":"Beeldgrootte","Temperature":"Temperatuur","Weight":"Gewicht","Volume":"Inhoud","Speed":"Snelheid","Area":"Oppervlakte","Time":"Tijd","Energy":"Energie","Power":"Vermogen","Pressure":"Druk","Fuel":"Verbruik","+ Length Unit":"+ Lengte-eenheid","+ Image Size Unit":"+ Beeldeenheid","+ Temperature Unit":"+ Temperatuureenheid","+ Weight Unit":"+ Gewichtseenheid","+ Volume Unit":"+ Inhoudseenheid","+ Speed Unit":"+ Snelheidseenheid","+ Area Unit":"+ Oppervlakte-eenheid","+ Time Unit":"+ Tijdseenheid","+ Data Unit":"+ Data-eenheid","+ Energy Unit":"+ Energie-eenheid","+ Power Unit":"+ Vermogenseenheid","+ Pressure Unit":"+ Drukeenheid","+ Fuel Unit":"+ Verbruikseenheid","Foot":"Voet","Mile":"Mijl","Point":"Punt","Nautical mile":"Zeemijl","Centimeters":"Centimeter","Millimeters":"Millimeter","Meters":"Meter","Feet":"Voet","Pounds":"Pond","Pound":"Pond (Engels)","Metric ton":"Ton (1000 kg)","US ton":"Amerikaanse ton","Carat":"Karaat","Dutch ons (100 g)":"Ons (100 g)","Kilowatt-hour":"Kilowattuur","Watt-hour":"Wattuur","Cubic meter":"Kubieke meter","US teaspoon":"Theelepel (VS)","US tablespoon":"Eetlepel (VS)","US cup":"Cup (VS)","US fluid ounce":"Fluid ounce (VS)","US pint":"Pint (VS)","US quart":"Quart (VS)","US gallon":"Gallon (VS)","UK fluid ounce":"Fluid ounce (VK)","UK pint":"Pint (VK)","UK gallon":"Gallon (VK)","Cubic inch":"Kubieke inch","Cubic foot":"Kubieke voet","Kilometers per hour":"Kilometer per uur","Miles per hour":"Mijl per uur","Meters per second":"Meter per seconde","Knot":"Knoop","Feet per second":"Voet per seconde","Square millimeter":"Vierkante millimeter","Square centimeter":"Vierkante centimeter","Square decimeter":"Vierkante decimeter","Square meter":"Vierkante meter","Square kilometer":"Vierkante kilometer","Square inch":"Vierkante inch","Square foot":"Vierkante voet","Square yard":"Vierkante yard","Square mile":"Vierkante mijl","Millisecond":"Milliseconde","Second":"Seconde","Minute":"Minuut","Hour":"Uur","Day":"Dag","Year of 365 days":"Jaar van 365 dagen","Metric horsepower (pk)":"Paardenkracht (pk)","US horsepower":"Paardenkracht (VS)","Pounds per square inch":"Pond per vierkante inch","Atmosphere":"Atmosfeer","Millimeter of mercury":"Millimeter kwik","Liters per 100 km":"Liter per 100 km","Kilometers per liter":"Kilometer per liter","US miles per gallon":"Mijl per gallon (VS)","UK miles per gallon":"Mijl per gallon (VK)","Tip":"Fooi","Trip":"Reis","Energy Cost":"Energiekosten","Shoe Size":"Schoenmaat","Circle":"Cirkel","Data Transfer":"Gegevensoverdracht","+ Shoe Size Unit":"+ Maat","+ Circle Unit":"+ Cirkelwaarde","+ Data Transfer Unit":"+ Overdrachtseenheid","+ Shoe Size":"+ Maat","European size":"Europese maat","British size":"Britse maat","US men":"Amerikaanse maat heren","US women":"Amerikaanse maat dames","Foot length":"Voetlengte","Sizes differ per brand":"Maten verschillen per merk","Radius":"Straal","Circumference":"Omtrek","Area (squared)":"Oppervlakte (in het kwadraat)","Megabit per second":"Megabit per seconde","Megabyte per second":"Megabyte per seconde","Gigabit per second":"Gigabit per seconde","Seconds":"Seconden","Minutes":"Minuten","Hours":"Uren","Percentage of an amount":"Percentage van een bedrag","What percentage is":"Hoeveel procent is","Increase or decrease":"Stijging of daling","Add or take off":"Erbij of eraf","How much is 100%":"Hoeveel is 100%","Before adding or taking off":"Bedrag vóór erbij of eraf","VAT":"Btw","of":"van","Part":"Deel","Whole":"Geheel","From":"Van","To":"Naar","Bill":"Rekening","People":"Personen","Per person":"Per persoon","Total":"Totaal","Fuel car":"Brandstof","Electric":"Elektrisch","Distance":"Afstand","Round trip":"Heen en terug","Average speed":"Gemiddelde snelheid","Consumption":"Verbruik","Cost":"Kosten","Fuel needed":"Brandstof nodig","Electricity":"Stroom","Travel time":"Reistijd","Cost per km":"Kosten per km","Cost per mile":"Kosten per mijl","miles":"mijl","Use per day":"Gebruik per dag","hours":"uur","minutes":"minuten","Per year":"Per jaar","Per month":"Per maand","Per day":"Per dag","Electricity per year":"Stroom per jaar","Own currency":"Eigen valuta","Cooking":"Koken","Averages: it depends on how you fill the cup.":"Gemiddelden: het hangt af van hoe je de cup vult.","+ Cooking Unit":"+ Kookmaat","Ingredient":"Ingrediënt","Copy":"Kopieer","Copied":"Gekopieerd","Copying did not work.":"Kopiëren is niet gelukt.","Clock":"Klok","None":"Geen","2nd half price":"2e halve prijs","% off":"% korting","off ":"korting","3 for":"3 voor","for":"voor","free":"gratis","2nd":"2e","2nd free":"2e gratis","pieces for":"stuks voor","each":"per stuk","+ Deal":"+ Aanbieding","Other Blocks":"Andere blokken","Backup":"Back-up","Save…":"Bewaar…","Restore…":"Zet terug…","No backup yet":"Nog geen back-up","Last backup":"Laatste back-up","Restore Backup":"Back-up terugzetten","Everything in the app goes back to this backup. What you have now is replaced.":"Alles in de app gaat terug naar deze back-up. Wat je nu hebt, wordt vervangen.","Backup of":"Back-up van","This is not a backup of Pocket Kit.":"Dit is geen back-up van Pocket Kit.","Shapes":"Vormen","Right Triangle":"Rechthoekige driehoek","Triangle":"Driehoek","Rectangle":"Rechthoek","Arc":"Cirkelboog","Ellipse":"Ellips","Box":"Balk","Cylinder":"Cilinder","Slanted Cylinder":"Schuin afgesneden cilinder","Cone":"Kegel","Pyramid":"Piramide","Prism":"Prisma","Sphere":"Bol","Angle":"Hoek","Angle A":"Hoek A","Angle B":"Hoek B","Angle C":"Hoek C","Width":"Breedte","Depth":"Diepte","Height":"Hoogte","Height 1":"Hoogte 1","Height 2":"Hoogte 2","Diagonal":"Diagonaal","Perimeter":"Omtrek","Chord":"Koorde","Arc Height":"Booghoogte","Arc Length":"Booglengte","Long Radius":"Lange straal","Short Radius":"Korte straal","Base Area":"Grondvlak","Surface":"Oppervlak","Side surface":"Mantel","Slope":"Helling","Slanted side":"Schuine zijde","Area of the sector":"Hele taartpunt","Area above the chord":"Alleen boven de koorde","Enter 1 size, the rest follows.":"Vul 1 maat in, de rest volgt.","Enter 2 sizes, the rest follows.":"Vul 2 maten in, de rest volgt.","Enter 3 sizes, the rest follows.":"Vul 3 maten in, de rest volgt.","This is not possible with these sizes.":"Dit kan niet met deze maten.","Other Solution":"Andere oplossing"};
 let LANG='en';const tr=t=>LANG==='nl'&&NLT[t]||t;
 // The page is built in English. learn() remembers every fixed text in it, language() writes them all in the chosen language, at any moment.
 const TX=[];
@@ -403,6 +402,7 @@ const IN=.0254,LB=.45359237,GAL=3.785411784,UKG=4.54609,GROUPS={
  temp:['Temperature','°C °F','20','°C|Celsius|1 °F|Fahrenheit|'+5/9+'|'+-160/9+' K|Kelvin|1|-273.15'],
  weight:['Weight','g kg oz lb','1000',`g|Gram|1e-3 kg|Kilogram|1 oz|Ounce|${LB/16} lb|Pound|${LB} mg|Milligram|1e-6 t|Metric_ton|1000 st|Stone|${LB*14} ton|US_ton|${LB*2000} ct|Carat|2e-4 ons|Dutch_ons_(100_g)|.1`],
  volume:['Volume','ml L tsp tbsp cup fl_oz gal','1000',`ml|Milliliter|1e-3 cl|Centiliter|.01 dl|Deciliter|.1 L|Liter|1 m³|Cubic_meter|1000 tsp|US_teaspoon|${GAL/768} tbsp|US_tablespoon|${GAL/256} cup|US_cup|${GAL/16} fl_oz|US_fluid_ounce|${GAL/128} pt|US_pint|${GAL/8} qt|US_quart|${GAL/4} gal|US_gallon|${GAL} UK_fl_oz|UK_fluid_ounce|${UKG/160} UK_pt|UK_pint|${UKG/8} UK_gal|UK_gallon|${UKG} in³|Cubic_inch|.016387064 ft³|Cubic_foot|28.316846592`],
+ cook:['Cooking','cup tbsp tsp ml g','1','cup|US_cup|1 tbsp|US_tablespoon|1 tsp|US_teaspoon|1 fl_oz|US_fluid_ounce|1 ml|Milliliter|1 dl|Deciliter|1 g|Gram|1 kg|Kilogram|1 oz|Ounce|1 lb|Pound|1'],
  speed:['Speed','km/h mph m/s kn','100',`km/h|Kilometers_per_hour|${1/3.6} mph|Miles_per_hour|.44704 m/s|Meters_per_second|1 kn|Knot|${1852/3600} ft/s|Feet_per_second|.3048`],
  area:['Area','cm² dm² m² km² ha ft² ac','10000',`mm²|Square_millimeter|1e-6 cm²|Square_centimeter|1e-4 dm²|Square_decimeter|.01 m²|Square_meter|1 ha|Hectare|1e4 km²|Square_kilometer|1e6 in²|Square_inch|${IN*IN} ft²|Square_foot|${.3048**2} yd²|Square_yard|${.9144**2} ac|Acre|4046.8564224 mi²|Square_mile|${1609.344**2}`],
  time:['Time','s min h d wk','1','ms|Millisecond|1e-3 s|Second|1 min|Minute|60 h|Hour|3600 d|Day|86400 wk|Week|604800 yr|Year_of_365_days|31536000'],
@@ -421,6 +421,7 @@ const GI={
  temp:'<path d="M9.500 13.700V5a2.500 2.500 0 0 1 5 0v8.700a4.300 4.300 0 1 1-5 0ZM12 9v8"/>',
  weight:'<path d="M7.500 8.500h9l3 11.500H4.500Z"/><circle cx="12" cy="5.800" r="2.700"/>',
  volume:'<path d="M5 4h12.500v14a2.500 2.500 0 0 1-2.500 2.500H7.500A2.500 2.500 0 0 1 5 18ZM17.500 7.500H19a2 2 0 0 1 2 2V13a2 2 0 0 1-2 2h-1.500M5 9h3.500M5 13h3.500"/>',
+ cook:'<path d="M4.500 10h15v6.500a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3ZM2 12.500h2.500M19.500 12.500H22M3.500 7.500h17M10.500 7.500V5.500h3v2"/>',
  speed:'<path d="M4.800 18.500a9 9 0 1 1 14.400 0M12 14l4-5"/><circle cx="12" cy="14" r="1.300"/>',
  area:'<path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><path d="M9 9h6v6H9Z"/>',
  time:'<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.300 2"/>',
@@ -430,8 +431,57 @@ const GI={
  pressure:'<path d="M12 2.500v6M9.500 6l2.500 2.500L14.500 6M12 21.500v-6M9.500 18l2.500-2.500 2.500 2.500M4 12h16"/>',
  fuel:'<path d="M4.500 20.500V5a1.500 1.500 0 0 1 1.500-1.500h6.500A1.500 1.500 0 0 1 14 5v15.500M3 20.500h12.500M7 7h4.500v3.500H7ZM14 12.500h1.500a1.500 1.500 0 0 1 1.500 1.500v3a1.700 1.700 0 0 0 3.400 0V9L17.500 6"/>'};
 // Dutch names, only to search with
-const DUTCH={length:'lengte afstand',image:'afbeelding beeld foto resolutie ppi',temp:'temperatuur graden',weight:'gewicht massa',volume:'inhoud',speed:'snelheid',area:'oppervlakte vierkante',time:'tijd duur',data:'opslag bestandsgrootte',energy:'energie',power:'vermogen',pressure:'druk bandenspanning',fuel:'brandstof verbruik benzine',shoe:'schoenmaat schoenen',circle:'cirkel rond omtrek',transfer:'downloaden uploaden overzetten downloadtijd',EU:'europese maat',UK:'britse maat engelse',r:'straal',C:'omtrek',
+const DUTCH={length:'lengte afstand',image:'afbeelding beeld foto resolutie ppi',temp:'temperatuur graden',weight:'gewicht massa',volume:'inhoud',cook:'koken keuken bakken recept recipe kitchen cups kopjes ingredient ingrediënt',speed:'snelheid',area:'oppervlakte vierkante',time:'tijd duur',data:'opslag bestandsgrootte',energy:'energie',power:'vermogen',pressure:'druk bandenspanning',fuel:'brandstof verbruik benzine',shoe:'schoenmaat schoenen',circle:'cirkel rond omtrek',transfer:'downloaden uploaden overzetten downloadtijd',EU:'europese maat',UK:'britse maat engelse',r:'straal',C:'omtrek',
  'in':'duim inches','ft':'voet feet',mi:'mijl miles',nmi:'zeemijl',yd:'yards',lb:'pond pounds',oz:'ounces',t:'ton',ct:'karaat',tsp:'theelepel tl teaspoons',tbsp:'eetlepel el tablespoons',cup:'kop kopje cups','fl oz':'vloeibare ounce',mph:'mijl per uur','km/h':'kilometer per uur kmh','m/s':'meter per seconde',kn:'knoop knopen','m²':'vierkante meter','cm²':'vierkante centimeter','dm²':'vierkante decimeter','mm²':'vierkante millimeter','km²':'vierkante kilometer','ft²':'vierkante voet','m³':'kubieke meter kuub',s:'seconde seconden',min:'minuut minuten',h:'uur uren',d:'dag dagen',wk:'weken',yr:'jaar',kcal:'kilocalorie',hp:'paardenkracht pk','°C':'graden',dpi:'ppi resolutie','L/100km':'liter per 100','km/L':'1 op'};
+// The group Cooking: cups and spoons to grams, per ingredient.
+// id|English|Dutch|grams in one US cup. Mostly from the Ingredient Weight Chart of King Arthur Baking; water, milk, buttermilk, yogurt, creams and oil by their own density.
+const ING=Object.fromEntries(`apf|All-purpose flour|Bloem|120
+bread|Bread flour|Broodbloem|120
+whole|Whole wheat flour|Volkorenmeel|113
+self|Self-rising flour|Zelfrijzend bakmeel|113
+almf|Almond flour|Amandelmeel|96
+starch|Cornstarch|Maizena|112
+cocoa|Cocoa powder|Cacaopoeder|84
+oats|Rolled oats|Havermout|113
+crumb|Breadcrumbs|Paneermeel|112
+panko|Panko|Panko|50
+rice|Rice, uncooked|Rijst, ongekookt|198
+sugar|Sugar|Suiker|198
+brown|Brown sugar, packed|Bruine suiker, aangedrukt|213
+icing|Powdered sugar|Poedersuiker|113
+honey|Honey|Honing|336
+maple|Maple syrup|Ahornsiroop|312
+molas|Molasses|Melasse|340
+jam|Jam|Jam|340
+butter|Butter|Boter|226
+oil|Oil|Olie|218
+pbut|Peanut butter|Pindakaas|270
+mayo|Mayonnaise|Mayonaise|226
+water|Water|Water|236.6
+milk|Milk|Melk|244
+bmilk|Buttermilk|Karnemelk|245
+cream|Heavy cream|Slagroom|238
+yog|Yogurt|Yoghurt|245
+sour|Sour cream|Zure room|230
+ccheese|Cream cheese|Roomkaas|227
+cheese|Grated cheese|Geraspte kaas|113
+parm|Parmesan, grated|Parmezaanse kaas, geraspt|100
+choc|Chocolate chips|Chocoladestukjes|170
+coco|Shredded coconut|Geraspte kokos|85
+raisin|Raisins|Rozijnen|149
+blue|Blueberries|Blauwe bessen|155
+walnut|Walnuts, chopped|Walnoten, gehakt|113
+pecan|Pecans|Pecannoten|105
+alm|Almonds|Amandelen|142
+almsl|Sliced almonds|Amandelschaafsel|86
+hazel|Hazelnuts|Hazelnoten|142
+peanut|Peanuts|Pinda's|142
+bpow|Baking powder|Bakpoeder|192
+bsoda|Baking soda|Zuiveringszout|288
+yeast|Instant yeast|Gedroogde gist|144
+salt|Table salt|Keukenzout|288`.split('\n').map(l=>{const[i,e,n,g]=l.split('|');return[i,{e,n,g:+g}]})),KN=i=>LANG==='nl'?ING[i].n:ING[i].e;
+const KU={cup:['v',236.588],tbsp:['v',14.7868],tsp:['v',4.92892],'fl oz':['v',29.5735],ml:['v',1],dl:['v',100],g:['w',1],kg:['w',1000],oz:['w',28.3495],lb:['w',453.592]}; // size in ml (v) or grams (w)
+const spoon=u=>u==='cup'||u==='tbsp'||u==='tsp',FRQ=[[.25,'¼'],[1/3,'⅓'],[.5,'½'],[2/3,'⅔'],[.75,'¾'],[1,'1'],[2,'2']];
 const G={};for(const k in GROUPS){const[n,on,x,u]=GROUPS[k],sp=t=>t.replace(/_/g,' ');G[k]={n:tr(n),e:n,x,on:on.split(' ').map(sp),u:{}};for(const d of u.split(' ')){const[a,b,f,o]=d.split('|');G[k].u[sp(a)]={n:tr(sp(b)),e:sp(b),inv:f[0]==='/',f:+f.replace('/',''),o:+(o||0)}}}
 const convert=(g,v,a,b)=>{const p=G[g].u[a],q=G[g].u[b],z=p.inv?p.f/v:v*p.f+p.o;return q.inv?q.f/z:(z-q.o)/q.f};
 // Settings > Decimals: that many digits after the point. Below 0.1 that many digits after the zeros: 0.0000012
@@ -439,8 +489,8 @@ const rndU=v=>{const a=Math.abs(v);return !a||!isFinite(v)?v:a<(S.dec?.1:1)?+v.t
 const fmtU=v=>{if(!isFinite(v))return'–';const a=Math.abs(v);if(a&&(a<1e-10||a>=1e13)){const[m,e]=v.toExponential(Math.max(1,S.dec)).split('e');return(+m).toLocaleString(LOC())+' × 10'+[...String(+e)].map(c=>c==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('')}
  return rndU(v).toLocaleString(LOC(),{maximumFractionDigits:16})};
 const exact=x=>/^-?\d+(\.\d{1,5})?$/.test(x)?typed(x):null; // an amount typed by hand stays as it was typed
-const UKEY='pocketkit-units',U=Object.assign({groups:['length','image','temp','weight','volume','speed','area','shoe','transfer'],open:['length'],g:{},im:{px:3000,m:1.5,dpi:50.8,last:'m',resample:false},tr:{b:4e9,s:12.5e6,t:320},v:1},read(UKEY)),keepU=()=>write(UKEY,U),LU={};
-const UV=(read(UKEY)||{v:4}).v||1;if(UV<2&&!U.groups.includes('image'))U.groups.splice(U.groups.indexOf('length')+1,0,'image');if(UV<4)for(const k of['shoe','transfer'])if(!U.groups.includes(k))U.groups.push(k);U.v=4; // new groups in 0.8 and 0.16
+const UKEY='pocketkit-units',U=Object.assign({groups:['length','image','temp','weight','volume','cook','speed','area','shoe','transfer'],open:['length'],g:{},im:{px:3000,m:1.5,dpi:50.8,last:'m',resample:false},tr:{b:4e9,s:12.5e6,t:320},v:1},read(UKEY)),keepU=()=>write(UKEY,U),LU={};
+const UV=(read(UKEY)||{v:5}).v||1;if(UV<2&&!U.groups.includes('image'))U.groups.splice(U.groups.indexOf('length')+1,0,'image');if(UV<4)for(const k of['shoe','transfer'])if(!U.groups.includes(k))U.groups.push(k);if(UV<5){if(!U.groups.includes('cook'))U.groups.splice(U.groups.indexOf('volume')+1||U.groups.length,0,'cook');const o=read('pocketkit-cook');if(o&&!U.g.cook){U.g.cook={list:o.list,on:o.on,x:o.x};U.ing=o.i}try{localStorage.removeItem('pocketkit-cook')}catch{}}U.v=5;if(!ING[U.ing])U.ing='apf'; // new groups in 0.8 and 0.16
 U.groups=U.groups.filter(k=>G[k]);U.open=U.open.slice(-1);
 // Image Size works like the window in Photoshop. Resample off: the pixels stay, size and resolution change each other. Resample on: the pixels change.
 const im=(v,on)=>{const o=U.im;let{px,m,dpi}=o;
@@ -457,7 +507,10 @@ const SHOE={EU:[v=>(v-2)/1.5,f=>f*1.5+2],UK:[v=>(v+23)/3*2.54,f=>f/2.54*3-23],'U
 // Data Transfer: size and speed give the time; a new time asks for a new speed
 const tk=u=>/B$/.test(u)?'b':/\/s$/.test(u)?'s':'t',trf=(v,on)=>{let{b,s,t}=U.tr;const k=tk(on);v*=G.transfer.u[on].f;if(k==='t'){t=v;s=b/t}else{if(k==='b')b=v;else s=v;t=b/s}return{b,s,t}};
 const dur=t=>{if(!isFinite(t))return'–';if(t<60)return fmtU(t)+' s';t=Math.round(t);if(t<3600)return Math.floor(t/60)+' min '+t%60+' s';t=Math.round(t/60);const d=Math.floor(t/1440),h=Math.floor(t/60)%24;return(d?d.toLocaleString(LOC())+' d ':'')+h+' h '+t%60+' min'};
-const SPECIAL={image:IMG,shoe:{conv:(v,a,b)=>SHOE[b][1](SHOE[a][0](v)),round:half,fmt:(c,v)=>!isFinite(v)||v<(c==='cm'?0:.75)?'–':half(c,v).toLocaleString(LOC()),note:()=>tr('Sizes differ per brand')},
+const SPECIAL={image:IMG,cook:{conv:(v,a,b)=>{const d=ING[U.ing].g/236.588,A=KU[a],B=KU[b],g=v*A[1]*(A[0]==='v'?d:1);return g/(B[0]==='v'?d:1)/B[1]},
+  round:(u,v)=>u==='g'||u==='ml'?+v.toFixed(v<10?1:0):rndU(v),fmt:(u,v)=>!isFinite(v)?'–':u==='g'||u==='ml'?(+v.toFixed(v<10?1:0)).toLocaleString(LOC()):fmtU(v),
+  own:(u,x)=>{if(!spoon(u))return exact(x);const v=+x,n=Math.floor(v+1e-6),f=FRQ.slice(0,5).find(q=>Math.abs(v-n-q[0])<.002);return f?(n||'')+f[1]:exact(x)},note:()=>tr('Averages: it depends on how you fill the cup.')},
+ shoe:{conv:(v,a,b)=>SHOE[b][1](SHOE[a][0](v)),round:half,fmt:(c,v)=>!isFinite(v)||v<(c==='cm'?0:.75)?'–':half(c,v).toLocaleString(LOC()),note:()=>tr('Sizes differ per brand')},
  transfer:{conv:(v,a,b)=>trf(v,a)[tk(b)]/G.transfer.u[b].f,commit:()=>{const S=U.g.transfer,n=trf(calc(S.x),S.on);if([n.b,n.s,n.t].every(x=>isFinite(x)&&x>0))U.tr=n},note:()=>{const S=U.g.transfer;return dur(trf(calc(S.x),S.on).t)}}};
 if(UV<3&&!U.g.area.list.includes('dm²'))U.g.area.list.splice(U.g.area.list.indexOf('cm²')+1,0,'dm²'); // new in 0.11
 els.units.querySelector('.task').outerHTML='<div id="uni"><div id="ugroups"></div><div class="cft"><button class="btn" id="gadd">'+tr('+ Group')+'</button></div></div>';
@@ -470,6 +523,8 @@ function groups(){UB.innerHTML=U.groups.map(k=>`<div class="ug" data-g="${k}"><d
   if(k==='image'){const b=document.createElement('button');b.className='rs';b.setAttribute('role','switch');e.querySelector('.ugf').append(b);
    const t=()=>{b.setAttribute('aria-checked',U.im.resample);b.innerHTML=`<span>Resample<small>${tr(U.im.resample?'Pixels change':'Pixels stay the same')}</small></span><span class="sw"></span>`};t();
    b.onclick=()=>{imCommit();U.im.resample=!U.im.resample;keepU();t();L.show()}}
+  if(k==='cook'){const s=document.createElement('select');s.id='cing';s.setAttribute('aria-label',tr('Ingredient'));s.innerHTML=Object.keys(ING).sort((a,b)=>KN(a).localeCompare(KN(b))).map(i=>`<option value="${i}">${KN(i)}</option>`).join('');s.value=U.ing;s.onchange=()=>{U.ing=s.value;keepU();L.show()};e.querySelector('.rows').before(s);
+   L.unit=()=>{const v=calc(S.x),f=FRQ.find(q=>Math.abs(q[0]-v)<1e-4);return f?String(f[0]):''};L.opts=()=>spoon(S.on)?FRQ.map(q=>[String(q[0]),q[1]]):[];L.setUnit=v=>{S.x=plain(+v);L.fresh=true;keepU();L.show()}}
   L.rows();const f=()=>{const on=U.open.includes(k);e.classList.toggle('open',on);e.querySelector('.ugb').setAttribute('aria-expanded',on)};f();L.fold=f;L.open=(on=true)=>{U.open=on?[k]:[];keepU();for(const i in LU)LU[i].fold()};
   e.querySelector('.ugb').onclick=()=>{const on=!U.open.includes(k);typing(false);L.open(on);slide(e,on?56:null,66,UB)};
   e.querySelector('.btn').onclick=()=>choose({title:G[k].n,icon:GI[k],list:S.list,all:Object.keys(u).map(c=>({id:c,html:who(c,u[c].n),f:c+' '+u[c].n+' '+u[c].e})),ok:l=>{if(!l.includes(S.on))L.select(l[0]);S.list=l;keepU();L.rows()}})}}
@@ -674,68 +729,6 @@ form('energy',{w:'1000',h:'1',price:'0.25',_w:'W',_h:'h',_c:''},()=>fr('w','Powe
   if(s){typing(false);if(Fs.includes(T))T=null;D.s=s.dataset.s;keep();layout()}else if(f){const L=Fs.find(x=>x.id===f.dataset.f);if(L)edit(L)}else if(a){q().alt=!q().alt;keep();draw()}});
  FORMS.shapes=draw;draw.list=Object.keys(SH).map(k=>({id:k,n:SH[k].n,icon:I[k]}));draw.pick=k=>{D.s=k;keep();layout()};draw.all=layout;layout()}
 
-/* ---------- Cooking: cups and spoons to grams, per ingredient ---------- */
-// id|English|Dutch|grams in one US cup. Mostly from the Ingredient Weight Chart of King Arthur Baking; water, milk, buttermilk, yogurt, creams and oil by their own density.
-const ING=Object.fromEntries(`apf|All-purpose flour|Bloem|120
-bread|Bread flour|Broodbloem|120
-whole|Whole wheat flour|Volkorenmeel|113
-self|Self-rising flour|Zelfrijzend bakmeel|113
-almf|Almond flour|Amandelmeel|96
-starch|Cornstarch|Maizena|112
-cocoa|Cocoa powder|Cacaopoeder|84
-oats|Rolled oats|Havermout|113
-crumb|Breadcrumbs|Paneermeel|112
-panko|Panko|Panko|50
-rice|Rice, uncooked|Rijst, ongekookt|198
-sugar|Sugar|Suiker|198
-brown|Brown sugar, packed|Bruine suiker, aangedrukt|213
-icing|Powdered sugar|Poedersuiker|113
-honey|Honey|Honing|336
-maple|Maple syrup|Ahornsiroop|312
-molas|Molasses|Melasse|340
-jam|Jam|Jam|340
-butter|Butter|Boter|226
-oil|Oil|Olie|218
-pbut|Peanut butter|Pindakaas|270
-mayo|Mayonnaise|Mayonaise|226
-water|Water|Water|236.6
-milk|Milk|Melk|244
-bmilk|Buttermilk|Karnemelk|245
-cream|Heavy cream|Slagroom|238
-yog|Yogurt|Yoghurt|245
-sour|Sour cream|Zure room|230
-ccheese|Cream cheese|Roomkaas|227
-cheese|Grated cheese|Geraspte kaas|113
-parm|Parmesan, grated|Parmezaanse kaas, geraspt|100
-choc|Chocolate chips|Chocoladestukjes|170
-coco|Shredded coconut|Geraspte kokos|85
-raisin|Raisins|Rozijnen|149
-blue|Blueberries|Blauwe bessen|155
-walnut|Walnuts, chopped|Walnoten, gehakt|113
-pecan|Pecans|Pecannoten|105
-alm|Almonds|Amandelen|142
-almsl|Sliced almonds|Amandelschaafsel|86
-hazel|Hazelnuts|Hazelnoten|142
-peanut|Peanuts|Pinda's|142
-bpow|Baking powder|Bakpoeder|192
-bsoda|Baking soda|Zuiveringszout|288
-yeast|Instant yeast|Gedroogde gist|144
-salt|Table salt|Keukenzout|288`.split('\n').map(l=>{const[i,e,n,g]=l.split('|');return[i,{e,n,g:+g}]})),KN=i=>LANG==='nl'?ING[i].n:ING[i].e;
-// size in ml (v) or grams (w)
-const KU={cup:['US cup','v',236.588],tbsp:['US tablespoon','v',14.7868],tsp:['US teaspoon','v',4.92892],'fl oz':['US fluid ounce','v',29.5735],ml:['Milliliter','v',1],dl:['Deciliter','v',100],g:['Gram','w',1],kg:['Kilogram','w',1000],oz:['Ounce','w',28.3495],lb:['Pound','w',453.592]};
-const KC=Object.assign({i:'apf',list:['cup','tbsp','tsp','ml','g'],on:'cup',x:'1'},read('pocketkit-cook')),keepK=()=>write('pocketkit-cook',KC);if(!ING[KC.i])KC.i='apf';KC.list=(Array.isArray(KC.list)?KC.list:[]).filter(u=>KU[u]);if(!KC.list.length)KC.list=['cup','g'];if(!KC.list.includes(KC.on)){KC.on=KC.list[0];KC.x='1'}KC.x=plain(calc(String(KC.x)));
-els.cook.querySelector('.task').outerHTML=`<div id="ck"><select id="cing" aria-label="Ingredient"></select><div id="krows" class="rows"></div><div class="cft"><button class="btn" id="kadd">${tr('+ Unit')}</button><p>${tr('Averages: it depends on how you fill the cup.')}</p></div></div>`;
-const $k=id=>els.cook.querySelector('#'+id),spoon=u=>u==='cup'||u==='tbsp'||u==='tsp',FRQ=[[.25,'¼'],[1/3,'⅓'],[.5,'½'],[2/3,'⅔'],[.75,'¾'],[1,'1'],[2,'2']];
-const KL=converter({S:KC,box:$k('krows'),name:u=>tr(KU[u][0]),row:u=>who(u,tr(KU[u][0])),keep:keepK,
- conv:(v,a,b)=>{const d=ING[KC.i].g/236.588,A=KU[a],B=KU[b],g=v*A[2]*(A[1]==='v'?d:1);return g/(B[1]==='v'?d:1)/B[2]},
- round:(u,v)=>u==='g'||u==='ml'?+v.toFixed(v<10?1:0):rndU(v),fmt:(u,v)=>!isFinite(v)?'–':u==='g'||u==='ml'?(+v.toFixed(v<10?1:0)).toLocaleString(LOC()):fmtU(v),
- own:(u,x)=>{if(!spoon(u))return exact(x);const v=+x,n=Math.floor(v+1e-6),f=FRQ.slice(0,5).find(q=>Math.abs(v-n-q[0])<.002);return f?(n||'')+f[1]:exact(x)}});
-KL.unit=()=>{const v=calc(KC.x),f=FRQ.find(q=>Math.abs(q[0]-v)<1e-4);return f?String(f[0]):''};KL.opts=()=>spoon(KC.on)?FRQ.map(q=>[String(q[0]),q[1]]):[];KL.setUnit=v=>{KC.x=plain(+v);KL.fresh=true;keepK();KL.show()};
-const cook=()=>{$k('cing').innerHTML=Object.keys(ING).sort((a,b)=>KN(a).localeCompare(KN(b))).map(i=>`<option value="${i}">${KN(i)}</option>`).join('');$k('cing').value=KC.i;KL.rows()};
-$k('cing').onchange=e=>{KC.i=e.target.value;keepK();KL.show()};
-$k('kadd').onclick=()=>choose({title:'Cooking',icon:BLOCKS.cook.icon,list:KC.list,all:Object.keys(KU).map(u=>({id:u,html:who(u,tr(KU[u][0])),f:u})),ok:l=>{if(!l.includes(KC.on))KL.select(l[0]);KC.list=l;keepK();KL.rows()}});
-FORMS.cook=KL.show;KL.show.all=cook;
-
 /* ---------- Hold a result to copy it ---------- */
 // Holding shows a Copy button, and the tap on it copies: the iPhone only allows copying on a real tap, not when a held finger lifts.
 {let el=null,tm=0,x0=0,y0=0,ready=false,skip=false;const B=$('copyb');
@@ -771,13 +764,13 @@ document.addEventListener('visibilitychange',()=>setTimeout(clock));
 /* ---------- Search in the whole app ---------- */
 // A number in front fills in the amount: "25 cm". What is off gets switched on when it is chosen.
 function findAll(){const on=S.order.filter(k=>!S.hidden.includes(k)),L=[];
- for(const k of [...on,...S.hidden.filter(k=>BLOCKS[k])])L.push({k:'block',id:k,a:BLOCKS[k].name,b:'',icon:BLOCKS[k].icon,off:S.hidden.includes(k),w:BLOCKS[k].name+' '+{currency:'currency valuta geld koers',units:'units eenheden',price:'unit price prijs vergelijken',percent:'percent procent btw vat korting discount',tip:'tip fooi restaurant',trip:'trip reis auto car benzine fuel elektrisch electric',energy:'energy cost energiekosten stroom kwh verbruik',cook:'cooking koken keuken bakken recept recipe cups kopjes ingredient',clock:'clock klok tijd time seconds seconden datum date weeknummer week',shapes:'shapes vormen klussen hoek hoeken angle schuin pythagoras diagonaal inhoud oppervlakte helling'}[k]});
+ for(const k of [...on,...S.hidden.filter(k=>BLOCKS[k])])L.push({k:'block',id:k,a:BLOCKS[k].name,b:'',icon:BLOCKS[k].icon,off:S.hidden.includes(k),w:BLOCKS[k].name+' '+{currency:'currency valuta geld koers',units:'units eenheden',price:'unit price prijs vergelijken',percent:'percent procent btw vat korting discount',tip:'tip fooi restaurant',trip:'trip reis auto car benzine fuel elektrisch electric',energy:'energy cost energiekosten stroom kwh verbruik',clock:'clock klok tijd time seconds seconden datum date weeknummer week',shapes:'shapes vormen klussen hoek hoeken angle schuin pythagoras diagonaal inhoud oppervlakte helling'}[k]});
  const gs=[...U.groups,...Object.keys(G).filter(k=>!U.groups.includes(k))];
  for(const g of gs)L.push({k:'group',g,a:G[g].n,b:tr('Units'),icon:GI[g],off:!U.groups.includes(g),w:G[g].n+' '+G[g].e+' '+(NLT[G[g].e]||'')+' '+DUTCH[g]});
  for(const g of gs){const l=U.g[g].list;for(const id of [...l,...Object.keys(G[g].u).filter(c=>!l.includes(c))])L.push({k:'unit',g,id,a:id,b:G[g].u[id].n+' · '+G[g].n,icon:GI[g],sym:id,off:!U.groups.includes(g)||!l.includes(id),w:G[g].u[id].n+' '+G[g].u[id].e+' '+(NLT[G[g].u[id].e]||'')+' '+(DUTCH[id]||'')})}
  for(const id of new Set([...C.list,...Object.keys(R?R.r:{}).filter(EN.cur)]))L.push({k:'cur',id,a:id,b:CN(id),sym:id,off:!C.list.includes(id),w:[EN.cur(id),NL.cur(id),NOFLAG.test(id)?'':EN.reg(REG[id]||id)+' '+NL.reg(REG[id]||id),{EUR:'€',USD:'$',GBP:'£',JPY:'¥'}[id]||''].join(' ')});
  for(const q of FORMS.shapes.list)L.push({k:'shape',id:q.id,a:tr(q.n),b:tr('Shapes'),icon:q.icon,off:S.hidden.includes('shapes'),w:tr(q.n)+' '+q.n});
- for(const n in ING)L.push({k:'cook',ing:n,a:KN(n),b:tr('Cooking'),icon:BLOCKS.cook.icon,off:S.hidden.includes('cook'),w:ING[n].n+' '+ING[n].e});
+ for(const n in ING)L.push({k:'cook',g:'cook',ing:n,a:KN(n),b:tr('Cooking'),icon:GI.cook,off:!U.groups.includes('cook'),w:ING[n].n+' '+ING[n].e});
  return L}
 // "1/3 cup flour", "2 el suiker": straight to that ingredient
 const KW={cup:/^(cups?|kop(je)?s?|kopjes?)$/,tbsp:/^(tbsp|el|eetlepels?|tablespoons?)$/,tsp:/^(tsp|tl|theelepels?|teaspoons?)$/,ml:/^ml$/,g:/^(g|gr|gram|grams)$/,oz:/^(oz|ounces?)$/};
@@ -794,9 +787,9 @@ function find(){const a=amountIn($('fq').value);FN=a[0];FT=/[/ ×+]/.test(a[1])?
   const qs=[q0,...(q0.length>3?[/s$/,/en$/,/es$/].filter(e=>e.test(q0)).map(e=>q0.replace(e,'')):[])]; // plurals: cups, liters, mijlen
   FR=FA.filter(i=>!FN||i.sym).map(i=>[Math.min(...qs.map((q,n)=>score(i,q)+(n?.1:0))),i]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).slice(0,40);if(FN)FR=[...recipe(q0),...FR]}
  $('flist').innerHTML=FR.map((i,n)=>`<button class="p" data-n="${n}">${i.k==='cur'?flag(i.id):`<span class="gi">${svg(i.icon,'')}</span>`}<span class="who"><b>${FN&&i.sym?FT+' ':''}${i.a}</b>${i.b||i.off?`<small>${i.b}${i.off?(i.b?' · ':'')+tr('off'):''}</small>`:''}</span></button>`).join('')||'<p class="hint" style="padding:12px">'+tr('Nothing found.')+'</p>';$('flist').scrollTop=0}
-function go(i){$('fq').blur();$('fwin').close();document.activeElement.blur();const k={block:i.id,cur:'currency',cook:'cook',shape:'shapes'}[i.k]||'units';if(i.ing){KC.i=i.ing;keepK();cook()}if(i.k==='shape')FORMS.shapes.pick(i.id);
+function go(i){$('fq').blur();$('fwin').close();document.activeElement.blur();const k={block:i.id,cur:'currency',shape:'shapes'}[i.k]||'units';if(i.ing){U.ing=i.ing;keepU();const s=$('cing');if(s)s.value=i.ing;if(LU.cook)LU.cook.show()}if(i.k==='shape')FORMS.shapes.pick(i.id);
  if(S.hidden.includes(k)){S.hidden=flip(S.hidden,k,false);draw()}S.open=[k];save();for(const i in els)fold(i);let L=null;
- if(i.g){if(!U.groups.includes(i.g)){U.groups.push(i.g);keepU();T=null;groups()}L=LU[i.g];L.open()}else if(i.k==='cur')L=LC;else if(i.k==='cook')L=KL;
+ if(i.g){if(!U.groups.includes(i.g)){U.groups.push(i.g);keepU();T=null;groups()}L=LU[i.g];L.open()}else if(i.k==='cur')L=LC;
  veil();room();
  if(i.sym){if(!L.S.list.includes(i.id)){L.S.list.push(i.id);L.keep();L.rows()}if(T&&T!==L)T.settle();T=L;L.select(i.id);if(FN){L.S.x=FN;L.keep()}typing(true);L.show();setTimeout(reveal,520)}
  else i.g?slide(UB.querySelector(`[data-g="${i.g}"]`),56):slide(els[k],10)}
