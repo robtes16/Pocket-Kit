@@ -32,7 +32,7 @@ main{max-width:640px;margin:auto;padding:10px max(10px,env(safe-area-inset-right
 .head{width:100%;min-height:46px;display:flex;align-items:center;gap:12px;padding:0 11px 0 10px;border-radius:7px;text-align:left;font-weight:700}@media(hover:hover){.head:hover{background:var(--hov)}}
 .chev{flex:none;width:13px;margin:0 3px 0 auto;stroke-width:2.6;opacity:.85;transition:transform .16s}[aria-expanded=true]>.chev{transform:rotate(90deg)}
 .sym{flex:none;width:25px}
-.fold{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .18s,visibility .18s}.open>.fold{grid-template-rows:1fr;visibility:inherit}.fold>div{overflow:hidden}
+.fold{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .18s,visibility .18s}.open>.fold{grid-template-rows:1fr;visibility:inherit}.fold>div{overflow:hidden;overflow:clip;min-height:0}
 .task{background:var(--tk);border-radius:8px;padding:12px 14px;margin:1px 9px 10px}
 .hint{color:var(--dim);font-size:15px;margin:0}
 #none{color:var(--dim);text-align:center;padding:40px 16px;margin:0}
@@ -68,11 +68,13 @@ dialog h2{margin:2px 8px 12px;font-size:18px}dialog .blk{padding:10px 9px 9px;ma
 #chint{margin:2px 4px 0;font-size:13.5px;color:var(--dim)}
 /* Units */
 .ug{background:var(--tk);border-radius:8px}.ug.drag{outline:2px solid var(--blue);outline-offset:-2px}
-.ugh{display:flex;align-items:center}.ugh .grip{width:40px}
+.ugh{display:flex;align-items:center;position:sticky;top:calc(108px + env(safe-area-inset-top));z-index:1;background:var(--gb)}.ugh::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--tk);border-radius:8px}.open>.ugh::before{border-radius:8px 8px 0 0}.ugh .grip{width:40px}
 .ugb{flex:1;display:flex;align-items:center;gap:12px;height:48px;padding:0 15px 0 2px;border-radius:8px;text-align:left}.ugb b{flex:none}.ugb small{flex:1;font-size:13px;color:var(--dim);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ugb .chev{margin:0}.ugb[aria-expanded=true] small{visibility:hidden}
 @media(hover:hover){.ugb:hover{background:var(--hov)}}
 .ug .rows{margin:0 6px 6px}.ug .crow .val,.ug .crow .grip{height:50px}.ug .crow .grip{width:36px;background-position:50% 21px,50% 27px}.ug .num b{font-size:20px}.ug .num b.s{font-size:17px}.ug .num b.xs{font-size:13px}
-.ug .btn{margin:2px 6px 8px;min-height:40px}
+.ug .btn{min-height:40px}.ugf{display:flex;align-items:center;justify-content:space-between;padding:2px 6px 8px}
+.rs{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 9px 0 12px;border-radius:8px;text-align:right;font-weight:600}.rs small{display:block;font-size:12.5px;font-weight:400;color:var(--dim)}
+@media(hover:hover){.rs:hover{background:var(--hov)}}
 #pad{position:fixed;z-index:5;left:0;right:0;bottom:0;background:var(--gb);border-top:1px solid var(--fline);box-shadow:0 -4px 18px #0005;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));transform:translateY(105%);visibility:hidden;transition:transform .2s,visibility .2s}
 .typing #pad{transform:none;visibility:visible}.typing main{padding-bottom:calc(330px + env(safe-area-inset-bottom))}
 #pad>div{max-width:480px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:52px;gap:7px}
@@ -95,7 +97,7 @@ dialog h2{margin:2px 8px 12px;font-size:18px}dialog .blk{padding:10px 9px 9px;ma
 <dialog id="pick" aria-labelledby="pt"><h2 id="pt"></h2><input id="q" type="text" aria-label="Search" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><div id="plist"></div><div class="e"><button class="pill" id="pcancel">Cancel</button><button class="pill cta" id="pok">OK</button></div></dialog>
 <div id="pad" role="group" aria-label="Keypad"><div></div></div>
 <script>
-const VERSION='0.7 beta',KEY='pocketkit-settings',$=id=>document.getElementById(id);
+const VERSION='0.8 beta',KEY='pocketkit-settings',$=id=>document.getElementById(id);
 // One entry per block. "body" is what shows when the block is unfolded.
 const BLOCKS={
  currency:{name:'Currency',icon:'<path d="M18.5 6.2A7.5 7.5 0 1 0 18.5 17.8M3 10h10M3 14h10"/>',body:''},
@@ -164,7 +166,7 @@ const plain=v=>{if(!isFinite(v)||!v)return'0';const a=Math.abs(v);return a>=1e15
 const isTyping=()=>document.body.classList.contains('typing');
 let T=null; // the list the keypad is typing in
 // S: {list,on,x} = the rows, the row that was changed last, and its amount (or sum) as typed
-function converter({S,box,name,row,conv,fmt,round,keep,neg,after}){
+function converter({S,box,name,row,conv,fmt,round,keep,neg,after,commit}){
  const L={S,box,neg,fresh:true},amount=id=>id===S.on?calc(S.x):conv(calc(S.x),S.on,id); // fresh: the next digit replaces the amount
  L.rows=()=>{box.innerHTML=S.list.map(id=>`<div class="crow" data-c="${id}"><button class="grip" aria-label="Move ${name(id)}" title="Drag to change the order"></button><button class="val">${row(id)}<span class="num"><b></b><small></small></span></button></div>`).join('');L.show()};
  L.show=()=>{const pad=isTyping()&&T===L;
@@ -174,7 +176,7 @@ function converter({S,box,name,row,conv,fmt,round,keep,neg,after}){
   if(pad){const g=$('pad').querySelector('.go'),eq=!L.fresh&&OPS.test(S.x);g.textContent=eq?'=':'Done';g.classList.toggle('eq',eq);$('pad').classList.toggle('neg',!!neg)}
   if(after)after()};
  L.settle=()=>{if(!L.fresh){S.x=plain(calc(S.x));L.fresh=true;keep()}};
- L.select=c=>{if(c!==S.on){const v=amount(c);S.on=c;S.x=isFinite(v)?plain(v):'1'}else L.settle();L.fresh=true;keep()};
+ L.select=c=>{if(c!==S.on){const v=amount(c);if(commit)commit();S.on=c;S.x=isFinite(v)?plain(v):'1'}else L.settle();L.fresh=true;keep()};
  L.key=k=>{let x=S.x;const last=x.split(OPS).pop();
   if(k==='go'){if(L.fresh||!OPS.test(x))return typing(false);S.x=plain(calc(x));L.fresh=true}
   else if(k==='C'){S.x='0';L.fresh=true}
@@ -201,7 +203,7 @@ const DEL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 5.500H20.
 $('pad').firstChild.innerHTML=[['C','C','op','Clear'],['÷','÷','op','Divide'],['×','×','op','Multiply'],['del',DEL,'op','Delete'],'7','8','9',['−','−','op','Minus'],'4','5','6',['+','+','op','Plus'],'1','2','3',['go','Done','go'],['±','±','pm','Plus or minus'],['0','0','z'],['.',DEC,'','Decimal']].map(k=>Array.isArray(k)?`<button data-k="${k[0]}" class="${k[2]}" ${k[3]?`aria-label="${k[3]}"`:''}>${k[1]}</button>`:`<button data-k="${k}">${k}</button>`).join('');
 $('pad').onclick=e=>{const b=e.target.closest('button');if(b&&T)T.key(b.dataset.k)};
 function typing(on){if(isTyping()===on)return;document.body.classList.toggle('typing',on);if(!T)return;if(!on)T.settle();T.show();
- if(on)setTimeout(()=>{const e=document.querySelector('.act');if(!e)return;const r=e.getBoundingClientRect(),top=$('pad').getBoundingClientRect().top-10,head=document.querySelector('header').offsetHeight+66,d=r.bottom>top?r.bottom-top:r.top<head?r.top-head:0;if(d)scrollBy({top:d,behavior:'smooth'})},230)}
+ if(on)setTimeout(()=>{const e=document.querySelector('.act');if(!e)return;const r=e.getBoundingClientRect(),top=$('pad').getBoundingClientRect().top-10,head=document.querySelector('header').offsetHeight+(e.closest('.ug')?114:66),d=r.bottom>top?r.bottom-top:r.top<head?r.top-head:0;if(d)scrollBy({top:d,behavior:'smooth'})},230)}
 addEventListener('keydown',e=>{if(!isTyping()||!T||e.metaKey||e.ctrlKey||document.querySelector('dialog[open]'))return;
  const k={Enter:'go','=':'go',Backspace:'del',Delete:'C','*':'×',x:'×','/':'÷','-':'−','+':'+',',':'.','.':'.'}[e.key]||(/^\d$/.test(e.key)?e.key:'');
  if(e.key==='Escape')typing(false);else if(k){e.preventDefault();T.key(k)}});
@@ -252,7 +254,8 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)rates()});
 // Per group: name, the units that are on at first, the starting amount, and all units as symbol|name|size|offset.
 // Size is in the group's own base unit; "/" in front means the other way around (more km per liter = fewer liters per km).
 const IN=.0254,LB=.45359237,GAL=3.785411784,UKG=4.54609,GROUPS={
- length:['Length','mm cm m km in ft mi px','100',`mm|Millimeter|1e-3 cm|Centimeter|.01 m|Meter|1 km|Kilometer|1000 in|Inch|${IN} ft|Foot|.3048 yd|Yard|.9144 mi|Mile|1609.344 px|Pixel_at_300_ppi|${IN/300} pt|Point|${IN/72} dm|Decimeter|.1 µm|Micrometer|1e-6 nm|Nanometer|1e-9 nmi|Nautical_mile|1852`],
+ length:['Length','mm cm m km in ft mi','100',`mm|Millimeter|1e-3 cm|Centimeter|.01 m|Meter|1 km|Kilometer|1000 in|Inch|${IN} ft|Foot|.3048 yd|Yard|.9144 mi|Mile|1609.344 pt|Point|${IN/72} dm|Decimeter|.1 µm|Micrometer|1e-6 nm|Nanometer|1e-9 nmi|Nautical_mile|1852`],
+ image:['Image Size','px cm in dpi','3000',`px|Pixels|1 mm|Millimeters|1e-3 cm|Centimeters|.01 m|Meters|1 in|Inches|${IN} ft|Feet|.3048 dpi|Pixels/Inch|1`],
  temp:['Temperature','°C °F','20','°C|Celsius|1 °F|Fahrenheit|'+5/9+'|'+-160/9+' K|Kelvin|1|-273.15'],
  weight:['Weight','g kg oz lb','1000',`g|Gram|1e-3 kg|Kilogram|1 oz|Ounce|${LB/16} lb|Pound|${LB} mg|Milligram|1e-6 t|Metric_ton|1000 st|Stone|${LB*14} ton|US_ton|${LB*2000} ct|Carat|2e-4`],
  volume:['Volume','ml L tsp tbsp cup fl_oz gal','1000',`ml|Milliliter|1e-3 cl|Centiliter|.01 dl|Deciliter|.1 L|Liter|1 m³|Cubic_meter|1000 tsp|US_teaspoon|${GAL/768} tbsp|US_tablespoon|${GAL/256} cup|US_cup|${GAL/16} fl_oz|US_fluid_ounce|${GAL/128} pt|US_pint|${GAL/8} qt|US_quart|${GAL/4} gal|US_gallon|${GAL} UK_fl_oz|UK_fluid_ounce|${UKG/160} UK_pt|UK_pint|${UKG/8} UK_gal|UK_gallon|${UKG} in³|Cubic_inch|.016387064 ft³|Cubic_foot|28.316846592`],
@@ -268,15 +271,28 @@ const G={};for(const k in GROUPS){const[n,on,x,u]=GROUPS[k],sp=t=>t.replace(/_/g
 const convert=(g,v,a,b)=>{const p=G[g].u[a],q=G[g].u[b],z=p.inv?p.f/v:v*p.f+p.o;return q.inv?q.f/z:(z-q.o)/q.f};
 const fmtU=v=>{if(!isFinite(v))return'–';const a=Math.abs(v);if(a&&(a<1e-6||a>=1e13)){const[m,e]=v.toExponential(3).split('e');return(+m).toLocaleString()+' × 10'+[...String(+e)].map(c=>c==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('')}
  return(a<1e-9?0:v).toLocaleString(undefined,a>=1e6?{maximumFractionDigits:0}:{maximumSignificantDigits:6})};
-const UKEY='pocketkit-units',U=Object.assign({groups:['length','temp','weight','volume','speed','area'],open:['length'],g:{}},read(UKEY)),keepU=()=>write(UKEY,U),LU={};
+const UKEY='pocketkit-units',U=Object.assign({groups:['length','image','temp','weight','volume','speed','area'],open:['length'],g:{},im:{px:3000,m:1.5,dpi:50.8,last:'m',resample:false},v:1},read(UKEY)),keepU=()=>write(UKEY,U),LU={};
+if((read(UKEY)||{v:2}).v!==2&&!U.groups.includes('image'))U.groups.splice(U.groups.indexOf('length')+1,0,'image');U.v=2; // new group in 0.8
 U.groups=U.groups.filter(k=>G[k]);
+// Image Size works like the window in Photoshop. Resample off: the pixels stay, size and resolution change each other. Resample on: the pixels change.
+const im=(v,on)=>{const o=U.im;let{px,m,dpi}=o;
+ if(on==='px'){px=v;if(!o.resample&&o.last==='m')dpi=px*IN/m;else m=px*IN/dpi}
+ else{if(on==='dpi')dpi=v;else m=v*G.image.u[on].f;if(o.resample)px=m/IN*dpi;else if(on==='dpi')m=px*IN/dpi;else dpi=px*IN/m}
+ return{px,m,dpi}};
+const imCommit=()=>{const S=U.g.image,o=U.im,n=im(calc(S.x),S.on),ok=x=>isFinite(x)&&x>0;if(!ok(n.px)||!ok(n.m)||!ok(n.dpi))return;
+ if(S.on!=='px'){const k=S.on==='dpi'?'dpi':'m';if(Math.abs(n[k]/o[k]-1)>1e-9)o.last=k}Object.assign(o,n)};
+const IMG={neg:false,commit:imCommit,conv:(v,a,b)=>{const n=im(v,a);return b==='px'?n.px:b==='dpi'?n.dpi:n.m/G.image.u[b].f},
+ round:(c,v)=>c==='px'?Math.round(v):+v.toFixed(c==='dpi'?1:3),fmt:(c,v)=>isFinite(v)?v.toLocaleString(undefined,{maximumFractionDigits:c==='px'?0:c==='dpi'?1:v<10?3:2}):'–'};
 for(const k in G){const o=U.g[k]||{},l=(o.list||[]).filter(u=>G[k].u[u]),S=U.g[k]={list:l.length?l:[...G[k].on],on:o.on,x:String(o.x)};if(!S.list.includes(S.on)){S.on=S.list[0];S.x=G[k].x}S.x=plain(calc(S.x))}
 els.units.querySelector('.task').outerHTML='<div id="uni"><div id="ugroups"></div><div class="cft"><button class="btn" id="gadd">+ Group</button></div></div>';
 const UB=els.units.querySelector('#ugroups');
-function groups(){UB.innerHTML=U.groups.map(k=>`<div class="ug" data-g="${k}"><div class="ugh"><button class="grip" aria-label="Move ${G[k].n}" title="Drag to change the order"></button><button class="ugb"><b>${G[k].n}</b><small></small>${svg('<path d="M8 4l8 8-8 8"/>','chev')}</button></div><div class="fold"><div><div class="rows"></div><button class="btn">+ Unit</button></div></div></div>`).join('');
+function groups(){UB.innerHTML=U.groups.map(k=>`<div class="ug" data-g="${k}"><div class="ugh"><button class="grip" aria-label="Move ${G[k].n}" title="Drag to change the order"></button><button class="ugb"><b>${G[k].n}</b><small></small>${svg('<path d="M8 4l8 8-8 8"/>','chev')}</button></div><div class="fold"><div><div class="rows"></div><div class="ugf"><button class="btn">+ Unit</button></div></div></div></div>`).join('');
  for(const e of UB.children){const k=e.dataset.g,S=U.g[k],u=G[k].u,sm=e.querySelector('small');
   const L=LU[k]=converter({S,box:e.querySelector('.rows'),name:c=>u[c].n,row:c=>who(c,u[c].n),keep:keepU,neg:k==='temp',after:()=>{sm.textContent=S.list.join(', ')},
-   conv:(v,a,b)=>convert(k,v,a,b),round:(c,v)=>+v.toPrecision(6),fmt:(c,v)=>k==='temp'?(Math.round(v*100)/100||0).toLocaleString(undefined,{maximumFractionDigits:2}):fmtU(v)});
+   conv:(v,a,b)=>convert(k,v,a,b),round:(c,v)=>+v.toPrecision(6),fmt:(c,v)=>k==='temp'?(Math.round(v*100)/100||0).toLocaleString(undefined,{maximumFractionDigits:2}):fmtU(v),...(k==='image'?IMG:{})});
+  if(k==='image'){const b=document.createElement('button');b.className='rs';b.setAttribute('role','switch');e.querySelector('.ugf').append(b);
+   const t=()=>{b.setAttribute('aria-checked',U.im.resample);b.innerHTML=`<span>Resample<small>${U.im.resample?'Pixels change':'Pixels stay the same'}</small></span><span class="sw"></span>`};t();
+   b.onclick=()=>{imCommit();U.im.resample=!U.im.resample;keepU();t();L.show()}}
   L.rows();const f=()=>{const on=U.open.includes(k);e.classList.toggle('open',on);e.querySelector('.ugb').setAttribute('aria-expanded',on)};f();
   e.querySelector('.ugb').onclick=()=>{const on=!U.open.includes(k);U.open=flip(U.open,k,on);keepU();f();if(on)setTimeout(()=>{const r=e.getBoundingClientRect(),h=document.querySelector('header').offsetHeight+66,d=Math.min(r.bottom-innerHeight+14,r.top-h);if(d>0)scrollBy({top:d,behavior:'smooth'})},200)};
   e.querySelector('.btn').onclick=()=>choose({title:G[k].n,list:S.list,all:Object.keys(u).map(c=>({id:c,html:who(c,u[c].n),f:c+' '+u[c].n})),ok:l=>{if(!l.includes(S.on))L.select(l[0]);S.list=l;keepU();L.rows()}})}}
