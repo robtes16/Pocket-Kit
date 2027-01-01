@@ -24,7 +24,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:
 header{position:sticky;top:0;z-index:3;background:linear-gradient(#e8721f,#cf530d);color:#fff;box-shadow:0 1px 3px var(--shade);padding:env(safe-area-inset-top) max(10px,env(safe-area-inset-right)) 0 max(10px,env(safe-area-inset-left))}
 .bar{display:flex;align-items:center;height:52px;max-width:620px;margin:auto;padding:0 2px 0 8px}
 h1{flex:1;margin:0;font-size:20px;font-weight:700}
-#gear{width:44px;height:44px;border-radius:8px;display:grid;place-items:center}@media(hover:hover){#gear:hover{background:#fff3}}header :focus-visible{outline-color:#fff}#gear svg{width:23px;fill:currentColor;stroke:none}
+#gear,#find{width:44px;height:44px;border-radius:8px;display:grid;place-items:center}@media(hover:hover){#gear:hover,#find:hover{background:#fff3}}header :focus-visible{outline-color:#fff}#find svg{width:23px;stroke-width:2.6}#gear svg{width:23px;fill:currentColor;stroke:none}
 
 main{max-width:640px;margin:auto;padding:10px max(10px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));display:grid;gap:10px}
 .block{scroll-margin:calc(62px + env(safe-area-inset-top)) 0 calc(14px + env(safe-area-inset-bottom))}
@@ -95,24 +95,27 @@ dialog h2{margin:2px 8px 12px;font-size:18px}dialog .blk{padding:10px 9px 9px;ma
 #pad .op{color:var(--orange)}#pad .go{grid-area:4/4/6/5;background:var(--blue);color:#fff;font-size:18px;font-weight:600}#pad .go.eq{font-size:26px}@media(hover:hover){#pad .go:hover{background:#2a86f5}}#pad .z{grid-column:span 2}#pad .pm{display:none}#pad.neg .pm{display:block}#pad.neg .z{grid-column:auto}#pad svg{width:27px;margin:auto}
 #pick{height:min(640px,calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));overflow:hidden}#pick[open]{display:flex;flex-direction:column}
 #pt{display:flex;align-items:center;gap:10px}#pt .gi{flex:none;width:25px;stroke-width:1.7}
-#q{flex:none;width:100%;height:44px;font:inherit;color:inherit;border:1px solid var(--fline);border-radius:7px;background:color-mix(in srgb,var(--bg) 76%,#000);padding:0 12px;user-select:text;-webkit-user-select:text}.lt #q{background:#fff}
-#plist{flex:1;overflow-y:auto;overscroll-behavior:contain;margin:10px 0;border-radius:8px;background:rgba(0,0,0,.14);padding:4px}.lt #plist{background:rgba(0,0,0,.05)}
+#fwin{margin-top:calc(8px + env(safe-area-inset-top));max-height:min(560px,calc(100dvh - 16px - env(safe-area-inset-top)));overflow:hidden}#fwin[open]{display:flex;flex-direction:column}#fbar{flex:none;display:flex;gap:8px}#fbar input{flex:1}
+#q,#fq{flex:none;width:100%;height:44px;font:inherit;color:inherit;border:1px solid var(--fline);border-radius:7px;background:color-mix(in srgb,var(--bg) 76%,#000);padding:0 12px;user-select:text;-webkit-user-select:text}.lt #q,.lt #fq{background:#fff}
+#flist .off{color:var(--dim)}#flist .p{width:100%}#flist .gi{width:28px}#flist .gi svg{width:23px}
+#plist,#flist{flex:1;overflow-y:auto;overscroll-behavior:contain;margin:10px 0;border-radius:8px;background:rgba(0,0,0,.14);padding:4px}.lt #plist,.lt #flist{background:rgba(0,0,0,.05)}
 .pi{display:flex;align-items:center;border-radius:6px}.pi.drag{background:var(--tk);outline:2px solid var(--blue);outline-offset:-2px}.pi .grip{width:38px;height:50px;background-position:50% 21px,50% 27px}.pi .grip+.p{padding-left:4px}
 .p{display:flex;align-items:center;gap:11px;flex:1;height:50px;padding:0 12px;border-radius:6px;text-align:left}@media(hover:hover){.p:hover{background:var(--hov)}}.p .who{flex:1}
 .ck{flex:none;width:21px;height:21px;border-radius:5px;border:1px solid var(--edge)}[aria-checked=true]>.ck{border-color:#e4e4e4;background:#e4e4e4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 11'%3E%3Cpath d='M2 5.6l2.4 2.5L9 2.8' fill='none' stroke='%23333' stroke-width='1.7'/%3E%3C/svg%3E") center/17px no-repeat}.lt [aria-checked=true]>.ck{border-color:#777}
 .pill:disabled{opacity:.4}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><div class="bar"><h1>Pocket Kit</h1><button id="gear" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M10.0 4.7L10.0 1.8L14.0 1.8L14.0 4.7L15.7 5.4L17.8 3.4L20.6 6.2L18.6 8.3L19.3 10.0L22.2 10.0L22.2 14.0L19.3 14.0L18.6 15.7L20.6 17.8L17.8 20.6L15.7 18.6L14.0 19.3L14.0 22.2L10.0 22.2L10.0 19.3L8.3 18.6L6.2 20.6L3.4 17.8L5.4 15.7L4.7 14.0L1.8 14.0L1.8 10.0L4.7 10.0L5.4 8.3L3.4 6.2L6.2 3.4L8.3 5.4ZM12 8.4a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2Z"/></svg></button></div></header>
+<header><div class="bar"><h1>Pocket Kit</h1><button id="find" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500l5 5"/></svg></button><button id="gear" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M10.0 4.7L10.0 1.8L14.0 1.8L14.0 4.7L15.7 5.4L17.8 3.4L20.6 6.2L18.6 8.3L19.3 10.0L22.2 10.0L22.2 14.0L19.3 14.0L18.6 15.7L20.6 17.8L17.8 20.6L15.7 18.6L14.0 19.3L14.0 22.2L10.0 22.2L10.0 19.3L8.3 18.6L6.2 20.6L3.4 17.8L5.4 15.7L4.7 14.0L1.8 14.0L1.8 10.0L4.7 10.0L5.4 8.3L3.4 6.2L6.2 3.4L8.3 5.4ZM12 8.4a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2Z"/></svg></button></div></header>
 <main id="blocks"></main>
 <dialog id="set" aria-labelledby="st"><h2 id="st">Settings</h2>
 <div class="blk"><h3>Blocks</h3><div id="items"></div></div>
 <div class="blk"><h3>Color Theme</h3><div id="theme"><button class="btn" id="auto" title="Follow light and dark of the iPhone">Auto</button><input type="range" id="tint" min="0" max="240" step="1" aria-label="Tint"><span id="tval"></span></div></div>
 <p id="ver"></p><div class="e"><button class="pill" id="cancel">Cancel</button><button class="pill cta" id="ok">OK</button></div></dialog>
 <dialog id="pick" aria-labelledby="pt"><h2 id="pt"></h2><input id="q" type="text" aria-label="Search" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><div id="plist"></div><div class="e"><button class="pill" id="pcancel">Cancel</button><button class="pill cta" id="pok">OK</button></div></dialog>
+<dialog id="fwin" aria-label="Search"><div id="fbar"><input id="fq" type="text" placeholder="Search, for example 25 cm" aria-label="Search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button class="btn" id="fx">Cancel</button></div><div id="flist"></div></dialog>
 <div id="pad" role="group" aria-label="Keypad"><div id="pu" hidden></div><div id="pk"></div></div>
 <script>
-const VERSION='0.11 beta',KEY='pocketkit-settings',$=id=>document.getElementById(id);
+const VERSION='0.12 beta',KEY='pocketkit-settings',$=id=>document.getElementById(id);
 // One entry per block. "body" is what shows when the block is unfolded.
 const BLOCKS={
  currency:{name:'Currency',icon:'<path d="M18.5 6.2A7.5 7.5 0 1 0 18.5 17.8M3 10h10M3 14h10"/>',body:''},
@@ -198,7 +201,7 @@ const isTyping=()=>document.body.classList.contains('typing');
 let T=null; // the list the keypad is typing in
 // S: {list,on,x} = the rows, the row that was changed last, and its amount (or sum) as typed
 function converter({S,box,name,row,conv,fmt,round,keep,neg,after,commit}){
- const L=typer({S,box,neg},S,keep,v=>round(S.on,v)),amount=id=>id===S.on?calc(S.x):conv(calc(S.x),S.on,id); // fresh: the next digit replaces the amount
+ const L=typer({S,box,neg,keep},S,keep,v=>round(S.on,v)),amount=id=>id===S.on?calc(S.x):conv(calc(S.x),S.on,id); // fresh: the next digit replaces the amount
  L.rows=()=>{box.innerHTML=S.list.map(id=>`<div class="crow" data-c="${id}"><button class="grip" aria-label="Move ${name(id)}" title="Drag to change the order"></button><button class="val">${row(id)}<span class="num"><b></b><small></small></span></button></div>`).join('');L.show()};
  L.show=()=>{const pad=isTyping()&&T===L;
   for(const e of box.children){const c=e.dataset.c,on=c===S.on,v=amount(c),b=e.querySelector('.num b'),ex=on&&!L.fresh,t=ex?typed(S.x):fmt(c,v);
@@ -234,7 +237,7 @@ document.addEventListener('click',e=>{if(isTyping()&&!e.composedPath().some(n=>n
 
 // The window to switch items on and off. all: [{id,html,f}], f is the text to search in
 let P=[],W=null,PO=[]; // P: what is on, PO: the order of all items
-const bare=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const bare=t=>t.toLowerCase().replace(/[µμ]/g,'u').replace(/°/g,'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'');
 function choose(w){typing(false);W=w;P=[...w.list];PO=[...w.list.filter(id=>w.all.some(a=>a.id===id)),...w.all.map(a=>a.id).filter(id=>!w.list.includes(id))];$('pt').innerHTML=svg(w.icon,'gi')+w.title;$('q').value='';$('q').hidden=w.all.length<13;$('q').placeholder=w.hint||'Search';picks();$('pick').showModal();document.activeElement.blur()}
 function picks(){const q=bare($('q').value.trim()),l=q?W.all.filter(a=>bare(a.f).includes(q)):PO.map(id=>W.all.find(a=>a.id===id));
  $('plist').innerHTML=l.map(a=>`<div class="pi" data-c="${a.id}">${q?'':'<button class="grip" aria-label="Move" title="Drag to change the order"></button>'}<button class="p" role="checkbox" aria-checked="${P.includes(a.id)}" data-c="${a.id}">${a.html}<span class="ck"></span></button></div>`).join('')||'<p class="hint" style="padding:12px">Nothing found.</p>';$('plist').scrollTop=0;$('pok').disabled=!P.length}
@@ -305,6 +308,9 @@ const GI={
  power:'<path d="M9 2.500V8M15 2.500V8M6.500 8h11v3.500a5.500 5.500 0 0 1-11 0ZM12 17v4.500"/>',
  pressure:'<path d="M12 2.500v6M9.500 6l2.500 2.500L14.500 6M12 21.500v-6M9.500 18l2.500-2.500 2.500 2.500M4 12h16"/>',
  fuel:'<path d="M4.500 20.500V5a1.500 1.500 0 0 1 1.500-1.500h6.500A1.500 1.500 0 0 1 14 5v15.500M3 20.500h12.500M7 7h4.500v3.500H7ZM14 12.500h1.500a1.500 1.500 0 0 1 1.500 1.500v3a1.700 1.700 0 0 0 3.400 0V9L17.500 6"/>'};
+// Dutch names, only to search with
+const DUTCH={length:'lengte afstand',image:'afbeelding beeld foto resolutie ppi',temp:'temperatuur graden',weight:'gewicht massa',volume:'inhoud',speed:'snelheid',area:'oppervlakte vierkante',time:'tijd duur',data:'opslag bestandsgrootte',energy:'energie',power:'vermogen',pressure:'druk bandenspanning',fuel:'brandstof verbruik benzine',
+ 'in':'duim inches','ft':'voet feet',mi:'mijl miles',nmi:'zeemijl',yd:'yards',lb:'pond pounds',oz:'ons ounces',t:'ton',ct:'karaat',tsp:'theelepel',tbsp:'eetlepel',cup:'kop kopje cups','fl oz':'vloeibare ounce',mph:'mijl per uur','km/h':'kilometer per uur kmh','m/s':'meter per seconde',kn:'knoop knopen','m²':'vierkante meter','cm²':'vierkante centimeter','dm²':'vierkante decimeter','mm²':'vierkante millimeter','km²':'vierkante kilometer','ft²':'vierkante voet','m³':'kubieke meter kuub',s:'seconde seconden',min:'minuut minuten',h:'uur uren',d:'dag dagen',wk:'weken',yr:'jaar',kcal:'kilocalorie',hp:'paardenkracht pk','°C':'graden',dpi:'ppi resolutie','L/100km':'liter per 100','km/L':'1 op'};
 const G={};for(const k in GROUPS){const[n,on,x,u]=GROUPS[k],sp=t=>t.replace(/_/g,' ');G[k]={n,x,on:on.split(' ').map(sp),u:{}};for(const d of u.split(' ')){const[a,b,f,o]=d.split('|');G[k].u[sp(a)]={n:sp(b),inv:f[0]==='/',f:+f.replace('/',''),o:+(o||0)}}}
 const convert=(g,v,a,b)=>{const p=G[g].u[a],q=G[g].u[b],z=p.inv?p.f/v:v*p.f+p.o;return q.inv?q.f/z:(z-q.o)/q.f};
 const fmtU=v=>{if(!isFinite(v))return'–';const a=Math.abs(v);if(a&&(a<1e-6||a>=1e13)){const[m,e]=v.toExponential(3).split('e');return(+m).toLocaleString()+' × 10'+[...String(+e)].map(c=>c==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('')}
@@ -332,11 +338,11 @@ function groups(){UB.innerHTML=U.groups.map(k=>`<div class="ug" data-g="${k}"><d
   if(k==='image'){const b=document.createElement('button');b.className='rs';b.setAttribute('role','switch');e.querySelector('.ugf').append(b);
    const t=()=>{b.setAttribute('aria-checked',U.im.resample);b.innerHTML=`<span>Resample<small>${U.im.resample?'Pixels change':'Pixels stay the same'}</small></span><span class="sw"></span>`};t();
    b.onclick=()=>{imCommit();U.im.resample=!U.im.resample;keepU();t();L.show()}}
-  L.rows();const f=()=>{const on=U.open.includes(k);e.classList.toggle('open',on);e.querySelector('.ugb').setAttribute('aria-expanded',on)};f();
+  L.rows();const f=()=>{const on=U.open.includes(k);e.classList.toggle('open',on);e.querySelector('.ugb').setAttribute('aria-expanded',on)};f();L.open=()=>{if(!U.open.includes(k)){U.open=flip(U.open,k,true);keepU()}f()};
   e.querySelector('.ugb').onclick=()=>{const on=!U.open.includes(k);U.open=flip(U.open,k,on);keepU();f();if(on)setTimeout(()=>{const r=e.getBoundingClientRect(),h=document.querySelector('header').offsetHeight+66,d=Math.min(r.bottom-innerHeight+14,r.top-h);if(d>0)scrollBy({top:d,behavior:'smooth'})},200)};
   e.querySelector('.btn').onclick=()=>choose({title:G[k].n,icon:GI[k],list:S.list,all:Object.keys(u).map(c=>({id:c,html:who(c,u[c].n),f:c+' '+u[c].n})),ok:l=>{if(!l.includes(S.on))L.select(l[0]);S.list=l;keepU();L.rows()}})}}
 sortable(UB,()=>{U.groups=[...UB.children].map(e=>e.dataset.g);keepU()});
-els.units.querySelector('#gadd').onclick=()=>choose({title:'Groups',icon:BLOCKS.units.icon,list:U.groups,all:Object.keys(G).map(k=>({id:k,html:svg(GI[k],'gi')+who(G[k].n,Object.keys(G[k].u).join(', ')),f:G[k].n})),ok:l=>{U.groups=l;keepU();T=null;groups()}});
+els.units.querySelector('#gadd').onclick=()=>choose({title:'Groups',icon:BLOCKS.units.icon,list:U.groups,hint:'Search by group or unit',all:Object.keys(G).map(k=>({id:k,html:svg(GI[k],'gi')+who(G[k].n,Object.keys(G[k].u).join(', ')),f:[G[k].n,DUTCH[k],...Object.keys(G[k].u).flatMap(c=>[c,G[k].u[c].n,DUTCH[c]||''])].join(' ')})),ok:l=>{U.groups=l;keepU();T=null;groups()}});
 
 /* ---------- Unit Price ---------- */
 // Each product: p = price, a = amount, u = unit. Products of the same kind (weight, volume, length, pieces) are compared.
@@ -362,6 +368,32 @@ function prices(){const on=isTyping();
  if(on&&F.includes(T))padState(T)}
 $u('uadd').onclick=()=>{if(T)T.settle();Q.push({p:'0',a:'0',u:Q[Q.length-1].u});keepQ();T=null;products();edit(F[F.length-2])};
 $u('uclr').onclick=()=>{typing(false);Q=[0,1].map(()=>({p:'0',a:'0',u:Q[0].u}));keepQ();T=null;products()};
+
+/* ---------- Search in the whole app ---------- */
+// A number in front fills in the amount: "25 cm". What is off gets switched on when it is chosen.
+function findAll(){const on=S.order.filter(k=>!S.hidden.includes(k)),L=[];
+ for(const k of [...on,...S.hidden.filter(k=>BLOCKS[k])])L.push({k:'block',id:k,a:BLOCKS[k].name,b:'',icon:BLOCKS[k].icon,off:S.hidden.includes(k),w:BLOCKS[k].name});
+ const gs=[...U.groups,...Object.keys(G).filter(k=>!U.groups.includes(k))];
+ for(const g of gs)L.push({k:'group',g,a:G[g].n,b:'Units',icon:GI[g],off:!U.groups.includes(g),w:G[g].n+' '+DUTCH[g]});
+ for(const g of gs){const l=U.g[g].list;for(const id of [...l,...Object.keys(G[g].u).filter(c=>!l.includes(c))])L.push({k:'unit',g,id,a:id,b:G[g].u[id].n+' · '+G[g].n,icon:GI[g],sym:id,off:!U.groups.includes(g)||!l.includes(id),w:G[g].u[id].n+' '+(DUTCH[id]||'')})}
+ for(const id of new Set([...C.list,...Object.keys(R?R.r:{}).filter(EN.cur)]))L.push({k:'cur',id,a:id,b:EN.cur(id),sym:id,off:!C.list.includes(id),w:[EN.cur(id),NL.cur(id),NOFLAG.test(id)?'':EN.reg(REG[id]||id)+' '+NL.reg(REG[id]||id),{EUR:'€',USD:'$',GBP:'£',JPY:'¥'}[id]||''].join(' ')});
+ return L}
+let FA=[],FR=[],FN=null;
+function find(){const t=$('fq').value.trim(),m=t.match(/^(\d+(?:[.,]\d+)?)\s*(?!\d)(.*)$/);FN=m?m[1].replace(',','.'):null;const raw=m?m[2].trim():t,q=bare(raw);
+ if(!q)FR=FA.filter(i=>FN?i.k==='unit'&&!i.off||i.k==='cur'&&!i.off:i.k==='block'||i.k==='group'&&!i.off);
+ else{const score=i=>{const w=bare(i.w),y=i.sym?bare(i.sym):'';return(i.sym===raw?0:y===q?1:w===q?1.5:y&&y.startsWith(q)?2:w.split(/[\s(]+/).some(x=>x.startsWith(q))||w.startsWith(q)?3:q.length>1&&(w.includes(q)||y.includes(q))?4:9)+(i.off?.4:0)};
+  FR=FA.filter(i=>!FN||i.sym).map(i=>[score(i),i]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).slice(0,40)}
+ $('flist').innerHTML=FR.map((i,n)=>`<button class="p" data-n="${n}">${i.k==='cur'?flag(i.id):`<span class="gi">${svg(i.icon,'')}</span>`}<span class="who"><b>${FN&&i.sym?typed(FN)+' ':''}${i.a}</b>${i.b||i.off?`<small>${i.b}${i.off?(i.b?' · ':'')+'off':''}</small>`:''}</span></button>`).join('')||'<p class="hint" style="padding:12px">Nothing found.</p>';$('flist').scrollTop=0}
+function go(i){$('fq').blur();$('fwin').close();const k=i.k==='block'?i.id:i.k==='cur'?'currency':'units';
+ if(S.hidden.includes(k)){S.hidden=flip(S.hidden,k,false);draw()}S.open=flip(S.open,k,true);save();fold(k);let L=null;
+ if(i.g){if(!U.groups.includes(i.g)){U.groups.push(i.g);keepU();T=null;groups()}L=LU[i.g];L.open()}else if(i.k==='cur')L=LC;
+ if(i.sym){if(!L.S.list.includes(i.id)){L.S.list.push(i.id);L.keep();L.rows()}if(T&&T!==L)T.settle();T=L;L.select(i.id);if(FN){L.S.x=plain(+FN);L.keep()}typing(true);L.show();setTimeout(reveal,520)}
+ else setTimeout(()=>{const e=i.g?UB.querySelector(`[data-g="${i.g}"]`):els[k],h=document.querySelector('header').offsetHeight+(i.g?56:10);scrollBy({top:e.getBoundingClientRect().top-h,behavior:'smooth'})},240)}
+$('find').onclick=()=>{typing(false);FA=findAll();$('fq').value='';find();$('fwin').showModal();$('fq').focus()};
+$('fq').oninput=find;$('fq').onkeydown=e=>{if(e.key==='Enter'&&FR[0]&&$('fq').value.trim()){e.preventDefault();e.stopPropagation();go(FR[0])}};
+$('flist').onclick=e=>{const b=e.target.closest('.p');if(b)go(FR[+b.dataset.n])};
+$('fx').onclick=()=>$('fwin').close();
+$('fwin').addEventListener('click',e=>{if(e.target===$('fwin')){const r=$('fwin').getBoundingClientRect();if(e.clientY>r.bottom||e.clientY<r.top||e.clientX<r.left||e.clientX>r.right)$('fwin').close()}});
 
 look();draw();LC.rows();groups();products();rates();
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
