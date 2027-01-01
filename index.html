@@ -6,6 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pocket Kit">
+<script>{const e=document.documentElement,fit=()=>e.style.setProperty('--full',innerHeight>innerWidth&&Math.abs(innerWidth-screen.width)<2?screen.height+'px':'100%');if(navigator.standalone===true){e.classList.add('app');fit();addEventListener('resize',fit);addEventListener('pageshow',fit)}}</script>
 <meta name="theme-color" content="#e06a1a">
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <style>
@@ -16,7 +17,10 @@
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
 /* the bar stands still, only what is below it scrolls: on the iPhone it disappeared while dragging past the end */
-body{position:fixed;inset:0;display:flex;flex-direction:column;overflow:hidden}#sc{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
+html,body{height:100%}body{overflow:hidden;overscroll-behavior:none}#app{position:relative;height:100%;display:flex;flex-direction:column;overflow:hidden}
+/* iOS bug: an installed app gets a page that is one status bar too short. --full is the real height */
+.app,.app body{height:var(--full,100%)}.app #app{height:max(var(--full,100%),100vh)}
+#sc{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
 body{margin:0;color:var(--ink);font:16px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%;user-select:none;-webkit-user-select:none}
 button{font:inherit;color:inherit;margin:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 :focus-visible{outline:2px solid #378ef0;outline-offset:1px}
@@ -101,12 +105,12 @@ dialog h3{line-height:1.2}.srow{display:flex;align-items:center;justify-content:
 .form .seg{width:100%}
 .res{border-radius:8px;background:var(--tk);padding:8px 14px}.res div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:3px 0;color:var(--dim)}.res b{color:var(--ink);font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}.res .m{color:var(--ink);font-weight:600}.res .m b{font-size:24px;color:var(--green)}
 .pc{background:var(--tk);border-radius:8px;padding:7px 14px 9px 9px}.pc>small{display:block;padding:0 0 5px 3px;font-size:13px;color:var(--dim)}.pc>div{display:flex;align-items:center;gap:7px}.pc .uf{width:88px}.pc .uf.pp{width:68px}.pc em{font-style:normal;color:var(--dim)}.pc .pr{flex:1;text-align:right;white-space:nowrap;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}.pc .pr.two{font-size:15.500px;line-height:1.4}.pc .pr i{font-style:normal;font-weight:400;font-size:13px;color:var(--dim)}
-#pad{position:fixed;z-index:5;left:0;right:0;bottom:0;background:var(--gb);border-top:1px solid var(--fline);box-shadow:0 -4px 18px #0005;touch-action:none;padding:6px max(6px,env(safe-area-inset-right)) max(8px,calc(env(safe-area-inset-bottom) - 8px)) max(6px,env(safe-area-inset-left));transform:translateY(105%);visibility:hidden;transition:transform .2s,visibility .2s}
+#pad{position:absolute;z-index:5;left:0;right:0;bottom:0;background:var(--gb);border-top:1px solid var(--fline);box-shadow:0 -4px 18px #0005;touch-action:none;padding:6px max(6px,env(safe-area-inset-right)) max(8px,calc(env(safe-area-inset-bottom) - 8px)) max(6px,env(safe-area-inset-left));transform:translateY(105%);visibility:hidden;transition:transform .2s,visibility .2s}
 .typing #pad{transform:none;visibility:visible}.typing main{padding-bottom:calc(290px + env(safe-area-inset-bottom))}
 #pu:not([hidden]){max-width:480px;margin:0 auto 6px;display:grid;grid-template-columns:repeat(8,1fr);gap:5px}#pad #pu button{height:36px;padding:0;font-size:16px;font-weight:600}#pad #pu button[aria-pressed=true]{background:var(--blue);color:#fff}
 #pk{max-width:480px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:46px;gap:6px}
 #pad button{border-radius:9px;background:var(--tk);box-shadow:inset 0 1px 0 var(--hi),0 1px 2px var(--shade);font-size:23px;font-weight:500}@media(hover:hover){#pad button:hover{background:color-mix(in srgb,var(--ink) 15%,transparent)}}#pad button:active{background:color-mix(in srgb,var(--ink) 30%,transparent)}
-#pad .op{color:var(--orange)}html[lang=nl] #pad .go:not(.eq){font-size:15px}#pad .go{padding:0;background:var(--blue);color:#fff;font-size:18px;font-weight:600}#pad .go.eq{font-size:26px}@media(hover:hover){#pad .go:hover{background:#2a86f5}}#pad .z{grid-column:span 2}#pad .pm{display:none}#pad.neg .pm{display:block}#pad.neg .z{grid-column:auto}#pad svg{width:27px;margin:auto}
+#pad .op{color:var(--orange)}html[lang=nl] #pad .go:not(.eq){font-size:14px}#pad .go{padding:0;background:var(--blue);color:#fff;font-size:18px;font-weight:600}#pad .go.eq{font-size:26px}@media(hover:hover){#pad .go:hover{background:#2a86f5}}#pad .z{grid-column:span 2}#pad .pm{display:none}#pad.neg .pm{display:block}#pad.neg .z{grid-column:auto}#pad svg{width:27px;margin:auto}
 #set,#pick{top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom)}
 #set{overflow:hidden;padding-bottom:0}#set[open]{display:flex;flex-direction:column}#set h2,#sfoot{flex:none}#sbody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0 -10px;padding:1px 10px 0}#sfoot{margin:0 -10px;padding:9px 12px 12px;border-top:1px solid var(--fline)}#sfoot #ver{margin:0 6px 9px}#sfoot .e{padding:0}
 #pick{height:min(640px,calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));overflow:hidden}#pick[open]{display:flex;flex-direction:column}
@@ -128,8 +132,9 @@ dialog h3{line-height:1.2}.srow{display:flex;align-items:center;justify-content:
 .shn{text-align:center;font-weight:700;margin:12px 0 2px}.shd svg{display:block;width:100%;max-width:430px;margin:auto;font-size:14px;font-weight:600}.typing .shd svg{max-width:310px;font-size:15px}.shd .no{opacity:.35}.shd [data-f]{cursor:pointer}.shd .bd{fill:color-mix(in srgb,var(--ink) 8%,transparent)}.shd .ln{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.shd .th{stroke-width:1.4;stroke:var(--dim)}.shd .ds{fill:none;stroke:var(--dim);stroke-width:1.2;stroke-dasharray:5 4}.shd .hit{fill:none;stroke:transparent;stroke-width:26}.shd .hit2{fill:transparent;stroke:none}.shd .an{fill:color-mix(in srgb,var(--ink) 13%,transparent);stroke:var(--dim);stroke-width:1.2}.shd .ar{fill:color-mix(in srgb,var(--ink) 12%,transparent)}.shd text{fill:var(--ink);paint-order:stroke;stroke:var(--gb);stroke-width:3px;stroke-linejoin:round}.shd text.by{fill:var(--green)}.shd .on .ln{stroke:var(--blue);stroke-width:3}.shd .on .an,.shd .on .ar{stroke:var(--blue);fill:color-mix(in srgb,var(--blue) 35%,transparent)}@media(hover:hover){.shd g[data-f]:hover .ln{stroke:var(--blue)}}
 .shh{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:22px;margin:2px 6px 8px;font-size:14px;color:var(--dim)}.shh .r{color:var(--red)}.shh .btn{min-height:38px;color:var(--ink)}.shf{display:grid;gap:8px 7px;margin-bottom:8px}.sf>span{display:block;margin:0 0 3px 4px;font-size:13.5px;color:var(--dim);white-space:nowrap}.sf .uf{width:100%}.uf.by span{color:var(--green)}.sf .uf small{font-size:13px}
 </style></head><body>
-<header><div class="bar"><h1>Pocket Kit</h1><button id="find" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500l5 5"/></svg></button><button id="gear" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M10.0 4.7L10.0 1.8L14.0 1.8L14.0 4.7L15.7 5.4L17.8 3.4L20.6 6.2L18.6 8.3L19.3 10.0L22.2 10.0L22.2 14.0L19.3 14.0L18.6 15.7L20.6 17.8L17.8 20.6L15.7 18.6L14.0 19.3L14.0 22.2L10.0 22.2L10.0 19.3L8.3 18.6L6.2 20.6L3.4 17.8L5.4 15.7L4.7 14.0L1.8 14.0L1.8 10.0L4.7 10.0L5.4 8.3L3.4 6.2L6.2 3.4L8.3 5.4ZM12 8.4a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2Z"/></svg></button></div></header>
+<div id="app"><header><div class="bar"><h1>Pocket Kit</h1><button id="find" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500l5 5"/></svg></button><button id="gear" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M10.0 4.7L10.0 1.8L14.0 1.8L14.0 4.7L15.7 5.4L17.8 3.4L20.6 6.2L18.6 8.3L19.3 10.0L22.2 10.0L22.2 14.0L19.3 14.0L18.6 15.7L20.6 17.8L17.8 20.6L15.7 18.6L14.0 19.3L14.0 22.2L10.0 22.2L10.0 19.3L8.3 18.6L6.2 20.6L3.4 17.8L5.4 15.7L4.7 14.0L1.8 14.0L1.8 10.0L4.7 10.0L5.4 8.3L3.4 6.2L6.2 3.4L8.3 5.4ZM12 8.4a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2Z"/></svg></button></div></header>
 <div id="sc"><main id="blocks"></main></div>
+<div id="pad" role="group" aria-label="Keypad"><div id="pu" hidden></div><div id="pk"></div></div></div>
 <dialog id="set" aria-labelledby="st"><h2 id="st">Settings</h2><div id="sbody">
 <div class="blk" id="sblk"><h3><button class="head" id="sbt" aria-controls="sbf">Blocks<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg></button></h3><div class="fold" id="sbf"><div><div id="items"></div></div></div></div>
 <div class="blk"><h3>Language</h3><div class="srow"><span>App</span><div class="seg" id="lang" role="group" aria-label="App"><button data-v="en">English</button><button data-v="nl">Nederlands</button></div></div><div class="srow"><span>Numbers</span><div class="seg" id="num" role="group" aria-label="Numbers"><button data-v="eu">1.234,56</button><button data-v="us">1,234.56</button></div></div></div>
@@ -141,9 +146,8 @@ dialog h3{line-height:1.2}.srow{display:flex;align-items:center;justify-content:
 <dialog id="ask" aria-labelledby="askt"><h2 id="askt">Restore Backup</h2><p id="askp"></p><div class="e"><button class="pill" id="askc">Cancel</button><button class="pill cta" id="asko">OK</button></div></dialog>
 <dialog id="pick" aria-labelledby="pt"><h2 id="pt"></h2><input id="q" type="text" aria-label="Search" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><div id="plist"></div><div class="e"><button class="pill" id="pcancel">Cancel</button><button class="pill cta" id="pok">OK</button></div></dialog>
 <dialog id="fwin" aria-label="Search"><div id="fbar"><input id="fq" type="text" placeholder="Search, for example 1/3 cup" aria-label="Search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button class="btn" id="fx">Cancel</button></div><div id="flist"></div></dialog>
-<div id="pad" role="group" aria-label="Keypad"><div id="pu" hidden></div><div id="pk"></div></div>
 <script>
-const VERSION='0.29 beta',KEY='pocketkit-settings',$=id=>document.getElementById(id);
+const VERSION='0.30 beta',KEY='pocketkit-settings',$=id=>document.getElementById(id);
 // One entry per block. "body" is what shows when the block is unfolded.
 const BLOCKS={
  currency:{name:'Currency',icon:'<path d="M18.5 6.2A7.5 7.5 0 1 0 18.5 17.8M3 10h10M3 14h10"/>',body:''},
