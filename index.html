@@ -746,10 +746,10 @@ FORMS.cook=KL.show;KL.show.all=cook;
  sc.addEventListener('pointermove',e=>{if(el&&!ready&&Math.hypot(e.clientX-x0,e.clientY-y0)>8)off()});sc.addEventListener('pointercancel',off);
  // once the blue line is there a finger that moves a little must not drag the amount or the page
  addEventListener('pointermove',e=>{if(ready)e.stopImmediatePropagation()},true);sc.addEventListener('touchmove',e=>{if(ready&&e.cancelable)e.preventDefault()},{passive:false});
- const done=async()=>{if(!el||!ready)return off();const v=text(el,y0);off();skip=true;setTimeout(()=>skip=false,400);if(!v||v==='–')return;
+ const done=async stopped=>{if(!el||!ready)return off();const v=text(el,y0);off();if(!stopped){skip=true;setTimeout(()=>skip=false,300)}if(!v||v==='–')return;
   let ok=true;try{await navigator.clipboard.writeText(v)}catch{const a=document.createElement('textarea');a.value=v;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch{ok=false}a.remove()}
   const t=$('toast');t.textContent=ok?tr('Copied')+': '+v:tr('Copying did not work.');t.classList.add('on');clearTimeout(t.t);t.t=setTimeout(()=>t.classList.remove('on'),1500)};
- sc.addEventListener('pointerup',e=>{if(e.pointerType!=='touch')done()});sc.addEventListener('touchend',e=>{if(ready&&e.cancelable)e.preventDefault();done()},{passive:false});sc.addEventListener('contextmenu',e=>{if(el)e.preventDefault()});
+ sc.addEventListener('pointerup',e=>{if(e.pointerType!=='touch')done()});sc.addEventListener('touchend',e=>{const stop=ready&&e.cancelable;if(stop)e.preventDefault();done(stop)},{passive:false});sc.addEventListener('contextmenu',e=>{if(el)e.preventDefault()});
  document.addEventListener('click',e=>{if(skip){skip=false;e.stopPropagation();e.preventDefault()}},true)}
 
 /* ---------- Clock ---------- */
