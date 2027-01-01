@@ -30,9 +30,9 @@ main{max-width:640px;margin:auto;padding:10px max(10px,env(safe-area-inset-right
 .block{scroll-margin:calc(62px + env(safe-area-inset-top)) 0 calc(14px + env(safe-area-inset-bottom))}
 .block h2{position:sticky;top:calc(52px + env(safe-area-inset-top));z-index:2;margin:0;padding:5px;font-size:18px;border-radius:var(--r);background:linear-gradient(var(--top),transparent 60px),var(--gb);box-shadow:inset 0 1px 0 var(--hi)}
 .head{width:100%;min-height:46px;display:flex;align-items:center;gap:12px;padding:0 11px 0 10px;border-radius:7px;text-align:left;font-weight:700}@media(hover:hover){.head:hover{background:var(--hov)}}
-.chev{flex:none;width:13px;margin:0 3px 0 auto;stroke-width:2.6;opacity:.85;transition:transform .16s}.open .chev{transform:rotate(90deg)}
+.chev{flex:none;width:13px;margin:0 3px 0 auto;stroke-width:2.6;opacity:.85;transition:transform .16s}[aria-expanded=true]>.chev{transform:rotate(90deg)}
 .sym{flex:none;width:25px}
-.fold{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .18s,visibility .18s}.open .fold{grid-template-rows:1fr;visibility:visible}.fold>div{overflow:hidden}
+.fold{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .18s,visibility .18s}.open>.fold{grid-template-rows:1fr;visibility:inherit}.fold>div{overflow:hidden}
 .task{background:var(--tk);border-radius:8px;padding:12px 14px;margin:1px 9px 10px}
 .hint{color:var(--dim);font-size:15px;margin:0}
 #none{color:var(--dim);text-align:center;padding:40px 16px;margin:0}
@@ -55,8 +55,8 @@ dialog h2{margin:2px 8px 12px;font-size:18px}dialog .blk{padding:10px 9px 9px;ma
 .pill{min-width:92px;height:44px;border:2px solid var(--edge);border-radius:22px;padding:0 20px;font-weight:600}@media(hover:hover){.pill:hover{background:var(--hov)}}.cta{background:var(--blue);border-color:var(--blue);color:#fff}@media(hover:hover){.cta:hover{background:#2a86f5;border-color:#2a86f5}}
 /* Currency */
 .btn{min-height:44px;border:1px solid var(--edge);border-radius:7px;padding:0 14px;font-weight:600;white-space:nowrap}@media(hover:hover){.btn:hover,.crow .val:hover{background:var(--hov)}}
-#cur{display:grid;gap:6px;margin:1px 9px 10px}
-#crows{display:grid;gap:6px}
+#cur,#uni{display:grid;gap:6px;margin:1px 9px 10px}
+.rows,#ugroups{display:grid;gap:6px}
 .crow{display:flex;align-items:center;background:var(--tk);border-radius:8px}.crow.drag{outline:2px solid var(--blue);outline-offset:-2px}
 .crow .grip{height:58px;background-position:50% 25px,50% 31px;width:40px}
 .val{flex:1;display:flex;align-items:center;gap:11px;height:58px;padding:0 14px 0 2px;border-radius:8px;text-align:left;touch-action:pan-y}
@@ -66,11 +66,18 @@ dialog h2{margin:2px 8px 12px;font-size:18px}dialog .blk{padding:10px 9px 9px;ma
 .crow.act{box-shadow:inset 0 0 0 2px #378ef0}.crow.new .num b span{background:var(--blue);color:#fff;border-radius:4px;padding:0 5px;margin-right:-5px}.crow.scrub .num b{color:#5aa5ff}.lt .crow.scrub .num b{color:#0b5cc0}
 .cft{display:flex;align-items:center;gap:12px;padding-top:4px}.cft p{flex:1;margin:0;text-align:right;font-size:13px;color:var(--dim)}.cft a{color:inherit;padding:6px 0}.cft a{opacity:.5}.cft .o{color:var(--orange)}.cft .r{color:var(--red)}
 #chint{margin:2px 4px 0;font-size:13.5px;color:var(--dim)}
+/* Units */
+.ug{background:var(--tk);border-radius:8px}.ug.drag{outline:2px solid var(--blue);outline-offset:-2px}
+.ugh{display:flex;align-items:center}.ugh .grip{width:40px}
+.ugb{flex:1;display:flex;align-items:center;gap:12px;height:48px;padding:0 15px 0 2px;border-radius:8px;text-align:left}.ugb b{flex:none}.ugb small{flex:1;font-size:13px;color:var(--dim);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ugb .chev{margin:0}.ugb[aria-expanded=true] small{visibility:hidden}
+@media(hover:hover){.ugb:hover{background:var(--hov)}}
+.ug .rows{margin:0 6px 6px}.ug .crow .val,.ug .crow .grip{height:50px}.ug .crow .grip{width:36px;background-position:50% 21px,50% 27px}.ug .num b{font-size:20px}.ug .num b.s{font-size:17px}.ug .num b.xs{font-size:13px}
+.ug .btn{margin:2px 6px 8px;min-height:40px}
 #pad{position:fixed;z-index:5;left:0;right:0;bottom:0;background:var(--gb);border-top:1px solid var(--fline);box-shadow:0 -4px 18px #0005;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));transform:translateY(105%);visibility:hidden;transition:transform .2s,visibility .2s}
 .typing #pad{transform:none;visibility:visible}.typing main{padding-bottom:calc(330px + env(safe-area-inset-bottom))}
 #pad>div{max-width:480px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:52px;gap:7px}
 #pad button{border-radius:9px;background:var(--tk);box-shadow:inset 0 1px 0 var(--hi),0 1px 2px var(--shade);font-size:23px;font-weight:500}@media(hover:hover){#pad button:hover{background:color-mix(in srgb,var(--ink) 15%,transparent)}}#pad button:active{background:color-mix(in srgb,var(--ink) 30%,transparent)}
-#pad .op{color:var(--orange)}#pad .go{grid-area:4/4/6/5;background:var(--blue);color:#fff;font-size:18px;font-weight:600}#pad .go.eq{font-size:26px}@media(hover:hover){#pad .go:hover{background:#2a86f5}}#pad .z{grid-column:span 2}#pad svg{width:27px;margin:auto}
+#pad .op{color:var(--orange)}#pad .go{grid-area:4/4/6/5;background:var(--blue);color:#fff;font-size:18px;font-weight:600}#pad .go.eq{font-size:26px}@media(hover:hover){#pad .go:hover{background:#2a86f5}}#pad .z{grid-column:span 2}#pad .pm{display:none}#pad.neg .pm{display:block}#pad.neg .z{grid-column:auto}#pad svg{width:27px;margin:auto}
 #pick{height:min(640px,calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));overflow:hidden}#pick[open]{display:flex;flex-direction:column}
 #q{flex:none;width:100%;height:44px;font:inherit;color:inherit;border:1px solid var(--fline);border-radius:7px;background:color-mix(in srgb,var(--bg) 76%,#000);padding:0 12px;user-select:text;-webkit-user-select:text}.lt #q{background:#fff}
 #plist{flex:1;overflow-y:auto;overscroll-behavior:contain;margin:10px 0;border-radius:8px;background:rgba(0,0,0,.14);padding:4px}.lt #plist{background:rgba(0,0,0,.05)}
@@ -85,14 +92,14 @@ dialog h2{margin:2px 8px 12px;font-size:18px}dialog .blk{padding:10px 9px 9px;ma
 <div class="blk"><h3>Blocks</h3><div id="items"></div></div>
 <div class="blk"><h3>Color Theme</h3><div id="theme"><button class="btn" id="auto" title="Follow light and dark of the iPhone">Auto</button><input type="range" id="tint" min="0" max="240" step="1" aria-label="Tint"><span id="tval"></span></div></div>
 <p id="ver"></p><div class="e"><button class="pill" id="cancel">Cancel</button><button class="pill cta" id="ok">OK</button></div></dialog>
-<dialog id="pick" aria-labelledby="pt"><h2 id="pt">Currencies</h2><input id="q" type="text" placeholder="Search by country or currency" aria-label="Search" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><div id="plist"></div><div class="e"><button class="pill" id="pcancel">Cancel</button><button class="pill cta" id="pok">OK</button></div></dialog>
+<dialog id="pick" aria-labelledby="pt"><h2 id="pt"></h2><input id="q" type="text" aria-label="Search" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><div id="plist"></div><div class="e"><button class="pill" id="pcancel">Cancel</button><button class="pill cta" id="pok">OK</button></div></dialog>
 <div id="pad" role="group" aria-label="Keypad"><div></div></div>
 <script>
-const VERSION='0.6 beta',KEY='pocketkit-settings',$=id=>document.getElementById(id);
+const VERSION='0.7 beta',KEY='pocketkit-settings',$=id=>document.getElementById(id);
 // One entry per block. "body" is what shows when the block is unfolded.
 const BLOCKS={
  currency:{name:'Currency',icon:'<path d="M18.5 6.2A7.5 7.5 0 1 0 18.5 17.8M3 10h10M3 14h10"/>',body:''},
- units:{name:'Units',icon:'<path d="M2.5 8h19v8.5h-19ZM6.5 8v3.5M10.2 8v5M13.9 8v3.5M17.6 8v5"/>',body:'<p class="hint">Unit conversion will go here.</p>'},
+ units:{name:'Units',icon:'<path d="M2.5 8h19v8.5h-19ZM6.5 8v3.5M10.2 8v5M13.9 8v3.5M17.6 8v5"/>',body:''},
  price:{name:'Unit Price',icon:'<path d="M3 11.5V4.5A1.5 1.5 0 0 1 4.500 3h7L21 12.500l-8.500 8.500Z"/><circle cx="7.800" cy="7.800" r="1.300"/>',body:'<p class="hint">Price comparison per kilo, liter or piece will go here.</p>'},
  percent:{name:'Percent',icon:'<path d="M18.500 5.500l-13 13"/><circle cx="7" cy="7" r="2.700"/><circle cx="17" cy="17" r="2.700"/>',body:'<p class="hint">Percent calculation will go here.</p>'}
 };
@@ -116,7 +123,7 @@ dark.addEventListener('change',look);
 const els={};
 for(const k in BLOCKS){const b=BLOCKS[k],e=els[k]=document.createElement('section');e.className='block blk';
  e.innerHTML=`<h2><button class="head" aria-controls="f-${k}">${svg(b.icon,'sym')}${b.name}${svg('<path d="M8 4l8 8-8 8"/>','chev')}</button></h2><div class="fold" id="f-${k}"><div><div class="task">${b.body}</div></div></div>`;
- e.querySelector('.head').onclick=()=>{const on=!S.open.includes(k);S.open=flip(S.open,k,on);save();fold(k);if(k==='currency'&&!on)typing(false);
+ e.querySelector('.head').onclick=()=>{const on=!S.open.includes(k);S.open=flip(S.open,k,on);save();fold(k);if(!on)typing(false);
   if(on)setTimeout(()=>e.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}),200)}}
 function fold(k){const on=S.open.includes(k);els[k].classList.toggle('open',on);els[k].querySelector('.head').setAttribute('aria-expanded',on)}
 function draw(){const v=S.order.filter(k=>!S.hidden.includes(k));$('blocks').replaceChildren(...v.map(k=>(fold(k),els[k])));
@@ -127,13 +134,14 @@ function items(){$('items').innerHTML=S.order.map(k=>`<div class="item" data-k="
 const order=()=>{S.order=[...$('items').children].map(e=>e.dataset.k);draw()};
 $('items').onclick=e=>{const b=e.target.closest('.on');if(!b)return;const on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);S.hidden=flip(S.hidden,b.parentNode.dataset.k,!on);draw()};
 // Dragging by the grip. The neighbors move around the dragged row; the row itself stays in place in the page, so the touch isn't lost.
+const child=(box,e)=>{while(e.parentNode!==box)e=e.parentNode;return e};
 function sortable(box,done){
- box.addEventListener('pointerdown',e=>{const g=e.target.closest('.grip');if(!g||e.button)return;const it=g.parentNode,id=e.pointerId;it.classList.add('drag');
+ box.addEventListener('pointerdown',e=>{const g=e.target.closest('.grip');if(!g||e.button||e.sorted)return;e.sorted=true;const it=child(box,g),id=e.pointerId;it.classList.add('drag');
   const move=m=>{if(m.pointerId!==id)return;const p=it.previousElementSibling,n=it.nextElementSibling,mid=x=>{const r=x.getBoundingClientRect();return r.top+r.height/2};
    if(p&&m.clientY<mid(p))it.after(p);else if(n&&m.clientY>mid(n))it.before(n)};
   const end=m=>{if(m.pointerId!==id)return;it.classList.remove('drag');removeEventListener('pointermove',move);removeEventListener('pointerup',end);removeEventListener('pointercancel',end);done()};
   addEventListener('pointermove',move);addEventListener('pointerup',end);addEventListener('pointercancel',end)});
- box.addEventListener('keydown',e=>{const g=e.target.closest('.grip'),up=e.key==='ArrowUp';if(!g||!up&&e.key!=='ArrowDown')return;e.preventDefault();const it=g.parentNode,o=up?it.previousElementSibling:it.nextElementSibling;if(o){up?it.after(o):it.before(o);done()}})}
+ box.addEventListener('keydown',e=>{const g=e.target.closest('.grip'),up=e.key==='ArrowUp';if(!g||e.sorted||!up&&e.key!=='ArrowDown')return;e.sorted=true;e.preventDefault();const it=child(box,g),o=up?it.previousElementSibling:it.nextElementSibling;if(o){up?it.after(o):it.before(o);done()}})}
 sortable($('items'),()=>{if($('set').open)order()});
 $('tint').oninput=e=>{S.auto=false;S.g=+e.target.value;if(S.g<=LIGHT)S.dk=S.g;look()};
 $('auto').onclick=()=>{if(S.auto)S.g=tint();S.auto=!S.auto;look()};
@@ -145,89 +153,136 @@ $('cancel').onclick=()=>{undo();$('set').close()};
 $('set').addEventListener('cancel',undo);
 $('ver').textContent='Pocket Kit by Rob Tesselaar • Version '+VERSION;
 
-/* ---------- Currency ---------- */
-const CKEY='pocketkit-currency',RKEY='pocketkit-rates',read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-const C=Object.assign({list:['EUR','USD','GBP','NZD','CRC'],on:'EUR',x:'1',used:false},read(CKEY));
-if(!Array.isArray(C.list)||!C.list.length)C.list=['EUR','USD'];if(!C.list.includes(C.on)){C.on=C.list[0];C.x='1'}C.x=String(C.x);
-let R=read(RKEY),fresh=true,busy=false,failed=false; // R: rates for 1 euro. fresh: the next digit replaces the amount
-const names=l=>{const d=new Intl.DisplayNames([l],{type:'currency',fallback:'none'}),g=new Intl.DisplayNames([l],{type:'region',fallback:'none'}),t=(f,x)=>{try{return f.of(x)||''}catch{return''}};return{cur:c=>t(d,c),reg:c=>t(g,c.slice(0,2))}},EN=names('en'),NL=names('nl');
-const REG={ANG:'CW',EUR:'EU'},NOFLAG=/^X/;
-const flag=c=>{if(NOFLAG.test(c))return`<span class="flag no">${c}</span>`;const r=REG[c]||c.slice(0,2);return`<span class="flag" aria-hidden="true">${String.fromCodePoint(...[...r].map(x=>127397+x.charCodeAt(0)))}</span>`};
+/* ---------- Lists of amounts that convert into each other: used by Currency and Units ---------- */
+const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const DEC=(new Intl.NumberFormat(undefined).formatToParts(1.5).find(p=>p.type==='decimal')||{value:'.'}).value;
-const digits=(c,v)=>{const a=Math.abs(v);if(a&&a<.1)return Math.min(8,1-Math.floor(Math.log10(a)));return R&&R.r[c]>=100?0:2}; // no cents where 1 euro is over 100
-const fmt=(c,v)=>{if(!isFinite(v))return'–';const n=digits(c,v);return v.toLocaleString(undefined,{minimumFractionDigits:n,maximumFractionDigits:n})};
+const OPS=/[+−×÷]/; // these are the keys; a plain - is the sign of a number
 const typed=x=>x.replace(/\d+(\.\d*)?/g,n=>{const[a,b]=n.split('.');return BigInt(a).toLocaleString()+(b===undefined?'':DEC+b)}).replace(/[+−×÷]/g,' $& ');
-const OPS=/[+−×÷]/;
-function calc(x){const t=x.replace(/[+−×÷.]+$/,'').match(/\d+\.?\d*(?:e[+-]?\d+)?|[+−×÷]/g)||['0'],a=[+t[0]];
+function calc(x){const t=x.replace(/[+−×÷.]+$/,'').match(/-?\d+\.?\d*(?:e-?\d+)?|[+−×÷]/g)||['0'],a=[+t[0]];
  for(let i=1;i<t.length;i+=2){const n=+t[i+1];if(t[i]==='×')a.push(a.pop()*n);else if(t[i]==='÷')a.push(a.pop()/n);else a.push(t[i]==='−'?-n:n)}return a.reduce((p,q)=>p+q,0)}
-const plain=v=>{if(!isFinite(v)||v<0)return'0';return v>=1e15?'999999999999999':v.toFixed(10).replace(/\.?0+$/,'')};
-const amount=c=>c===C.on?calc(C.x):R&&R.r[c]&&R.r[C.on]?calc(C.x)*R.r[c]/R.r[C.on]:NaN;
-const keep=()=>write(CKEY,C);
-
-els.currency.querySelector('.task').outerHTML=`<div id="cur"><div id="crows"></div><div class="cft"><button class="btn" id="cadd">+ Currency</button><p id="crate"></p></div><p id="chint">Tap an amount to type. Drag it sideways to change it.</p></div>`;
-const cur=els.currency,$c=id=>cur.querySelector('#'+id);
-function rows(){$c('crows').innerHTML=C.list.map(c=>`<div class="crow" data-c="${c}"><button class="grip" aria-label="Move ${EN.cur(c)}" title="Drag to change the order"></button><button class="val">${flag(c)}<span class="who"><b>${c}</b><small>${EN.cur(c)}</small></span><span class="num"><b></b><small></small></span></button></div>`).join('');show()}
-function show(){const pad=document.body.classList.contains('typing');
- for(const e of $c('crows').children){const c=e.dataset.c,on=c===C.on,v=amount(c),b=e.querySelector('.num b'),ex=on&&!fresh,t=ex?typed(C.x):fmt(c,v);
-  b.innerHTML=`<span>${t}</span>`;b.className=t.length>17?'xs':t.length>12?'s':'';e.querySelector('.num small').textContent=ex&&OPS.test(C.x)?'= '+fmt(c,v):'';
-  e.classList.toggle('act',on&&pad);e.classList.toggle('new',on&&pad&&fresh)}
- $c('chint').hidden=C.used;
- const g=$('pad').querySelector('.go'),eq=!fresh&&OPS.test(C.x);g.textContent=eq?'=':'Done';g.classList.toggle('eq',eq);status()}
-function status(){const p=$c('crate');if(!R){p.innerHTML=failed?'<span class="r">Connect to the internet once to get the rates.</span>':'Getting the rates…';return}
- const old=Date.now()-R.t>3*864e5,d=new Date(R.t).toLocaleDateString('en-US',{month:'short',day:'numeric'});
- p.innerHTML=`<span class="${old?'o':''}">Rates from ${d}${failed?' · offline':''}</span><br>${R.src==='er'?'<a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a>':''}`}
-function select(c){if(c!==C.on){const v=amount(c);if(isFinite(v)){C.x=plain(v);C.on=c}else{C.on=c;C.x='1'}}else if(!fresh)C.x=plain(calc(C.x));fresh=true;keep()}
-function typing(on){if(document.body.classList.contains('typing')===on)return;document.body.classList.toggle('typing',on);if(!on&&!fresh){C.x=plain(calc(C.x));fresh=true;keep()}show();
- if(on)setTimeout(()=>{const e=cur.querySelector('.act');if(!e)return;const r=e.getBoundingClientRect(),top=$('pad').getBoundingClientRect().top-10,head=document.querySelector('header').offsetHeight+66,d=r.bottom>top?r.bottom-top:r.top<head?r.top-head:0;if(d)scrollBy({top:d,behavior:'smooth'})},230)}
-
-// The amounts: tap to type, or drag sideways like the values in Photoshop
-let moved=false;
-$c('crows').addEventListener('pointerdown',e=>{const v=e.target.closest('.val');moved=false;if(!v||e.button)return;const row=v.parentNode,c=row.dataset.c,id=e.pointerId,x0=e.clientX,y0=e.clientY;let from,step;
- const move=m=>{if(m.pointerId!==id)return;const dx=m.clientX-x0;
-  if(!moved){if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(m.clientY-y0))return;const a=amount(c);if(!isFinite(a))return;moved=true;C.used=true;select(c);step=10**(Math.floor(Math.log10(Math.max(a,10)))-1);from=Math.round(a/step);row.classList.add('scrub')}
-  C.x=plain(Math.max(0,from+Math.trunc((dx-Math.sign(dx)*8)/7))*step);fresh=true;show()};
- const end=m=>{if(m.pointerId!==id)return;removeEventListener('pointermove',move);removeEventListener('pointerup',end);removeEventListener('pointercancel',end);if(moved){row.classList.remove('scrub');keep();show()}};
- addEventListener('pointermove',move);addEventListener('pointerup',end);addEventListener('pointercancel',end)});
-$c('crows').addEventListener('click',e=>{const v=e.target.closest('.val');if(!v)return;if(moved){moved=false;return}select(v.parentNode.dataset.c);if(document.body.classList.contains('typing'))show();else typing(true)});
-sortable($c('crows'),()=>{C.list=[...$c('crows').children].map(e=>e.dataset.c);keep()});
+const plain=v=>{if(!isFinite(v)||!v)return'0';const a=Math.abs(v);return a>=1e15||a<1e-5?String(+v.toPrecision(12)).replace('e+','e'):v.toFixed(10).replace(/\.?0+$/,'')};
+const isTyping=()=>document.body.classList.contains('typing');
+let T=null; // the list the keypad is typing in
+// S: {list,on,x} = the rows, the row that was changed last, and its amount (or sum) as typed
+function converter({S,box,name,row,conv,fmt,round,keep,neg,after}){
+ const L={S,box,neg,fresh:true},amount=id=>id===S.on?calc(S.x):conv(calc(S.x),S.on,id); // fresh: the next digit replaces the amount
+ L.rows=()=>{box.innerHTML=S.list.map(id=>`<div class="crow" data-c="${id}"><button class="grip" aria-label="Move ${name(id)}" title="Drag to change the order"></button><button class="val">${row(id)}<span class="num"><b></b><small></small></span></button></div>`).join('');L.show()};
+ L.show=()=>{const pad=isTyping()&&T===L;
+  for(const e of box.children){const c=e.dataset.c,on=c===S.on,v=amount(c),b=e.querySelector('.num b'),ex=on&&!L.fresh,t=ex?typed(S.x):fmt(c,v);
+   b.innerHTML=`<span>${t}</span>`;b.className=t.length>17?'xs':t.length>12?'s':'';e.querySelector('.num small').textContent=ex&&OPS.test(S.x)?'= '+fmt(c,v):'';
+   e.classList.toggle('act',on&&pad);e.classList.toggle('new',on&&pad&&L.fresh)}
+  if(pad){const g=$('pad').querySelector('.go'),eq=!L.fresh&&OPS.test(S.x);g.textContent=eq?'=':'Done';g.classList.toggle('eq',eq);$('pad').classList.toggle('neg',!!neg)}
+  if(after)after()};
+ L.settle=()=>{if(!L.fresh){S.x=plain(calc(S.x));L.fresh=true;keep()}};
+ L.select=c=>{if(c!==S.on){const v=amount(c);S.on=c;S.x=isFinite(v)?plain(v):'1'}else L.settle();L.fresh=true;keep()};
+ L.key=k=>{let x=S.x;const last=x.split(OPS).pop();
+  if(k==='go'){if(L.fresh||!OPS.test(x))return typing(false);S.x=plain(calc(x));L.fresh=true}
+  else if(k==='C'){S.x='0';L.fresh=true}
+  else if(k==='del'){S.x=L.fresh?'0':x.slice(0,-1).replace(/-$/,'')||'0';L.fresh=S.x==='0'}
+  else if(k==='±'){if(L.fresh)S.x=plain(-calc(x));else if(last)S.x=x.slice(0,x.length-last.length)+(last[0]==='-'?last.slice(1):'-'+last)}
+  else if(OPS.test(k)){if(L.fresh)x=plain(round(S.on,calc(x)));S.x=x.replace(/[+−×÷.]$/,'')+k;L.fresh=false}
+  else if(k==='.'){if(L.fresh)S.x='0.';else if(!last.includes('.'))S.x=x+(last?'.':'0.');L.fresh=false}
+  else{if(L.fresh)S.x=k;else if(last.replace(/[.-]/g,'').length>=12)return;else S.x=/^-?0$/.test(last)?x.slice(0,-1)+k:x+k;L.fresh=false}
+  keep();L.show()};
+ // tap to type, or drag sideways like the values in Photoshop
+ let moved=false;
+ box.addEventListener('pointerdown',e=>{const v=e.target.closest('.val');moved=false;if(!v||e.button)return;const el=v.parentNode,c=el.dataset.c,id=e.pointerId,x0=e.clientX,y0=e.clientY;let from,step;
+  const move=m=>{if(m.pointerId!==id)return;const dx=m.clientX-x0;
+   if(!moved){if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(m.clientY-y0))return;const a=amount(c);if(!isFinite(a))return;moved=true;C.used=true;L.select(c);step=10**(Math.floor(Math.log10(Math.max(Math.abs(a),10)))-1);from=Math.round(a/step);el.classList.add('scrub')}
+   const n=from+Math.trunc((dx-Math.sign(dx)*8)/7);S.x=plain((neg?n:Math.max(0,n))*step);L.fresh=true;L.show()};
+  const end=m=>{if(m.pointerId!==id)return;removeEventListener('pointermove',move);removeEventListener('pointerup',end);removeEventListener('pointercancel',end);if(moved){el.classList.remove('scrub');keep();L.show()}};
+  addEventListener('pointermove',move);addEventListener('pointerup',end);addEventListener('pointercancel',end)});
+ box.addEventListener('click',e=>{const v=e.target.closest('.val');if(!v)return;if(moved){moved=false;return}const was=T;if(was&&was!==L){was.settle();T=L;was.show()}T=L;L.select(v.parentNode.dataset.c);if(isTyping())L.show();else typing(true)});
+ sortable(box,()=>{S.list=[...box.children].map(e=>e.dataset.c);keep();if(after)after()});
+ return L}
 
 // The keypad, with + − × ÷
 const DEL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 5.500H20.500v13H8.500L2.800 12ZM11.500 9.300l5.400 5.400M16.900 9.300l-5.400 5.400"/></svg>';
-$('pad').firstChild.innerHTML=[['C','C','op','Clear'],['÷','÷','op','Divide'],['×','×','op','Multiply'],['del',DEL,'op','Delete'],'7','8','9',['−','−','op','Minus'],'4','5','6',['+','+','op','Plus'],'1','2','3',['go','Done','go'],['0','0','z'],['.',DEC,'','Decimal']].map(k=>Array.isArray(k)?`<button data-k="${k[0]}" class="${k[2]}" ${k[3]?`aria-label="${k[3]}"`:''}>${k[1]}</button>`:`<button data-k="${k}">${k}</button>`).join('');
-function key(k){let x=C.x;const last=x.split(OPS).pop();
- if(k==='go'){if(fresh||!OPS.test(x))return typing(false);C.x=plain(calc(x));fresh=true}
- else if(k==='C'){C.x='0';fresh=true}
- else if(k==='del'){C.x=fresh?'0':x.slice(0,-1)||'0';fresh=C.x==='0'}
- else if(OPS.test(k)){if(fresh)x=plain(+calc(x).toFixed(digits(C.on,calc(x))));C.x=x.replace(/[+−×÷.]$/,'')+k;fresh=false}
- else if(k==='.'){if(fresh)C.x='0.';else if(!last.includes('.'))C.x=x+(last?'.':'0.');fresh=false}
- else{if(fresh)C.x=k;else if(last.replace('.','').length>=12)return;else C.x=last==='0'?x.slice(0,-1)+k:x+k;fresh=false}
- keep();show()}
-$('pad').onclick=e=>{const b=e.target.closest('button');if(b)key(b.dataset.k)};
-addEventListener('keydown',e=>{if(!document.body.classList.contains('typing')||e.metaKey||e.ctrlKey||document.querySelector('dialog[open]'))return;
+$('pad').firstChild.innerHTML=[['C','C','op','Clear'],['÷','÷','op','Divide'],['×','×','op','Multiply'],['del',DEL,'op','Delete'],'7','8','9',['−','−','op','Minus'],'4','5','6',['+','+','op','Plus'],'1','2','3',['go','Done','go'],['±','±','pm','Plus or minus'],['0','0','z'],['.',DEC,'','Decimal']].map(k=>Array.isArray(k)?`<button data-k="${k[0]}" class="${k[2]}" ${k[3]?`aria-label="${k[3]}"`:''}>${k[1]}</button>`:`<button data-k="${k}">${k}</button>`).join('');
+$('pad').onclick=e=>{const b=e.target.closest('button');if(b&&T)T.key(b.dataset.k)};
+function typing(on){if(isTyping()===on)return;document.body.classList.toggle('typing',on);if(!T)return;if(!on)T.settle();T.show();
+ if(on)setTimeout(()=>{const e=document.querySelector('.act');if(!e)return;const r=e.getBoundingClientRect(),top=$('pad').getBoundingClientRect().top-10,head=document.querySelector('header').offsetHeight+66,d=r.bottom>top?r.bottom-top:r.top<head?r.top-head:0;if(d)scrollBy({top:d,behavior:'smooth'})},230)}
+addEventListener('keydown',e=>{if(!isTyping()||!T||e.metaKey||e.ctrlKey||document.querySelector('dialog[open]'))return;
  const k={Enter:'go','=':'go',Backspace:'del',Delete:'C','*':'×',x:'×','/':'÷','-':'−','+':'+',',':'.','.':'.'}[e.key]||(/^\d$/.test(e.key)?e.key:'');
- if(e.key==='Escape')typing(false);else if(k){e.preventDefault();key(k)}});
-document.addEventListener('click',e=>{if(e.isTrusted!==false&&document.body.classList.contains('typing')&&!e.composedPath().some(n=>n.matches&&n.matches('#pad,.crow,dialog')))typing(false)});
+ if(e.key==='Escape')typing(false);else if(k){e.preventDefault();T.key(k)}});
+document.addEventListener('click',e=>{if(isTyping()&&!e.composedPath().some(n=>n.matches&&n.matches('#pad,.crow,dialog')))typing(false)});
 
-// Choosing currencies
-let P=[];
-const all=()=>[...new Set([...C.list,...Object.keys(R?R.r:{})])].filter(c=>EN.cur(c)).map(c=>({c,n:EN.cur(c),f:[c,EN.cur(c),NL.cur(c),NOFLAG.test(c)?'':EN.reg(REG[c]||c)+' '+NL.reg(REG[c]||c)].join(' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')})).sort((a,b)=>a.n.localeCompare(b.n));
-let A=[];
-function picks(){const q=$('q').value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),l=q?A.filter(a=>a.f.includes(q)):[...C.list.map(c=>A.find(a=>a.c===c)).filter(Boolean),...A.filter(a=>!C.list.includes(a.c))];
- $('plist').innerHTML=l.map(a=>`<button class="p" role="checkbox" aria-checked="${P.includes(a.c)}" data-c="${a.c}">${flag(a.c)}<span class="who"><b>${a.c}</b><small>${a.n}</small></span><span class="ck"></span></button>`).join('')||'<p class="hint" style="padding:12px">Nothing found.</p>';$('plist').scrollTop=0;$('pok').disabled=!P.length}
-$c('cadd').onclick=()=>{typing(false);P=[...C.list];A=all();$('q').value='';picks();$('pick').showModal();document.activeElement.blur()};
+// The window to switch items on and off. all: [{id,html,f}], f is the text to search in
+let P=[],W=null;
+const bare=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function choose(w){typing(false);W=w;P=[...w.list];$('pt').textContent=w.title;$('q').value='';$('q').hidden=w.all.length<13;$('q').placeholder=w.hint||'Search';picks();$('pick').showModal();document.activeElement.blur()}
+function picks(){const q=bare($('q').value.trim()),by=id=>W.all.find(a=>a.id===id),l=q?W.all.filter(a=>bare(a.f).includes(q)):[...W.list.map(by).filter(Boolean),...W.all.filter(a=>!W.list.includes(a.id))];
+ $('plist').innerHTML=l.map(a=>`<button class="p" role="checkbox" aria-checked="${P.includes(a.id)}" data-c="${a.id}">${a.html}<span class="ck"></span></button>`).join('')||'<p class="hint" style="padding:12px">Nothing found.</p>';$('plist').scrollTop=0;$('pok').disabled=!P.length}
 $('q').oninput=picks;$('q').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
 $('plist').onclick=e=>{const b=e.target.closest('.p');if(!b)return;const on=!P.includes(b.dataset.c);P=flip(P,b.dataset.c,on);b.setAttribute('aria-checked',on);$('pok').disabled=!P.length};
 $('pcancel').onclick=()=>$('pick').close();
-$('pok').onclick=()=>{if(!P.includes(C.on))select(P[0]);C.list=P;keep();rows();$('pick').close()};
+$('pok').onclick=()=>{W.ok(P);$('pick').close()};
+const who=(a,b)=>`<span class="who"><b>${a}</b><small>${b}</small></span>`;
+
+/* ---------- Currency ---------- */
+const CKEY='pocketkit-currency',RKEY='pocketkit-rates';
+const C=Object.assign({list:['EUR','USD','GBP','NZD','CRC'],on:'EUR',x:'1',used:false},read(CKEY));
+if(!Array.isArray(C.list)||!C.list.length)C.list=['EUR','USD'];if(!C.list.includes(C.on)){C.on=C.list[0];C.x='1'}C.x=plain(calc(String(C.x)));
+let R=read(RKEY),busy=false,failed=false; // R: rates for 1 euro
+const names=l=>{const d=new Intl.DisplayNames([l],{type:'currency',fallback:'none'}),g=new Intl.DisplayNames([l],{type:'region',fallback:'none'}),t=(f,x)=>{try{return f.of(x)||''}catch{return''}};return{cur:c=>t(d,c),reg:c=>t(g,c.slice(0,2))}},EN=names('en'),NL=names('nl');
+const REG={ANG:'CW',EUR:'EU'},NOFLAG=/^X/;
+const flag=c=>{if(NOFLAG.test(c))return`<span class="flag no">${c}</span>`;const r=REG[c]||c.slice(0,2);return`<span class="flag" aria-hidden="true">${String.fromCodePoint(...[...r].map(x=>127397+x.charCodeAt(0)))}</span>`};
+const digits=(c,v)=>{const a=Math.abs(v);if(a&&a<.1)return Math.min(8,1-Math.floor(Math.log10(a)));return R&&R.r[c]>=100?0:2}; // no cents where 1 euro is over 100
+els.currency.querySelector('.task').outerHTML=`<div id="cur"><div id="crows" class="rows"></div><div class="cft"><button class="btn" id="cadd">+ Currency</button><p id="crate"></p></div><p id="chint">Tap an amount to type. Drag it sideways to change it.</p></div>`;
+const $c=id=>els.currency.querySelector('#'+id),keepC=()=>write(CKEY,C);
+function status(){$c('chint').hidden=C.used;const p=$c('crate');if(!R){p.innerHTML=failed?'<span class="r">Connect to the internet once to get the rates.</span>':'Getting the rates…';return}
+ const old=Date.now()-R.t>3*864e5,d=new Date(R.t).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+ p.innerHTML=`<span class="${old?'o':''}">Rates from ${d}${failed?' · offline':''}</span><br>${R.src==='er'?'<a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a>':''}`}
+const LC=converter({S:C,box:$c('crows'),name:EN.cur,row:c=>flag(c)+who(c,EN.cur(c)),keep:keepC,after:status,
+ conv:(v,a,b)=>R&&R.r[a]&&R.r[b]?v*R.r[b]/R.r[a]:NaN,round:(c,v)=>+v.toFixed(digits(c,v)),
+ fmt:(c,v)=>{if(!isFinite(v))return'–';const n=digits(c,v);return v.toLocaleString(undefined,{minimumFractionDigits:n,maximumFractionDigits:n})}});
+$c('cadd').onclick=()=>choose({title:'Currencies',hint:'Search by country or currency',list:C.list,
+ all:[...new Set([...C.list,...Object.keys(R?R.r:{})])].filter(EN.cur).map(c=>({id:c,n:EN.cur(c),html:flag(c)+who(c,EN.cur(c)),f:[c,EN.cur(c),NL.cur(c),NOFLAG.test(c)?'':EN.reg(REG[c]||c)+' '+NL.reg(REG[c]||c)].join(' ')})).sort((a,b)=>a.n.localeCompare(b.n)),
+ ok:l=>{if(!l.includes(C.on))LC.select(l[0]);C.list=l;keepC();LC.rows()}});
 
 // The rates: once a day, kept on the phone for when there is no internet. A second source steps in if the first one fails.
 const get=async u=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);try{const a=await fetch(u,{signal:c.signal});if(!a.ok)throw 0;return await a.json()}finally{clearTimeout(t)}};
 async function rates(){if(busy||R&&Date.now()<R.next)return;busy=true;const now=Date.now();let n=null;
  try{const j=await get('https://open.er-api.com/v6/latest/EUR');if(j.result!=='success'||!j.rates.USD)throw 0;n={r:j.rates,t:j.time_last_update_unix*1000,next:Math.max(j.time_next_update_unix*1000,now+36e5),src:'er'}}
  catch{try{const j=await get('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/eur.min.json');if(!j.eur.usd)throw 0;n={r:Object.fromEntries(Object.entries(j.eur).map(([k,v])=>[k.toUpperCase(),v]).filter(([k,v])=>/^[A-Z]{3}$/.test(k)&&v>0&&EN.cur(k))),t:Date.parse(j.date),next:now+6*36e5,src:'fz'}}catch{}}
- failed=!n;if(n&&(!R||n.t>=R.t||n.src==='er')){R=n;write(RKEY,R)}busy=false;show()}
+ failed=!n;if(n&&(!R||n.t>=R.t||n.src==='er')){R=n;write(RKEY,R)}busy=false;LC.show()}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)rates()});addEventListener('online',rates);
 
-look();draw();rows();rates();
+/* ---------- Units ---------- */
+// Per group: name, the units that are on at first, the starting amount, and all units as symbol|name|size|offset.
+// Size is in the group's own base unit; "/" in front means the other way around (more km per liter = fewer liters per km).
+const IN=.0254,LB=.45359237,GAL=3.785411784,UKG=4.54609,GROUPS={
+ length:['Length','mm cm m km in ft mi px','100',`mm|Millimeter|1e-3 cm|Centimeter|.01 m|Meter|1 km|Kilometer|1000 in|Inch|${IN} ft|Foot|.3048 yd|Yard|.9144 mi|Mile|1609.344 px|Pixel_at_300_ppi|${IN/300} pt|Point|${IN/72} dm|Decimeter|.1 µm|Micrometer|1e-6 nm|Nanometer|1e-9 nmi|Nautical_mile|1852`],
+ temp:['Temperature','°C °F','20','°C|Celsius|1 °F|Fahrenheit|'+5/9+'|'+-160/9+' K|Kelvin|1|-273.15'],
+ weight:['Weight','g kg oz lb','1000',`g|Gram|1e-3 kg|Kilogram|1 oz|Ounce|${LB/16} lb|Pound|${LB} mg|Milligram|1e-6 t|Metric_ton|1000 st|Stone|${LB*14} ton|US_ton|${LB*2000} ct|Carat|2e-4`],
+ volume:['Volume','ml L tsp tbsp cup fl_oz gal','1000',`ml|Milliliter|1e-3 cl|Centiliter|.01 dl|Deciliter|.1 L|Liter|1 m³|Cubic_meter|1000 tsp|US_teaspoon|${GAL/768} tbsp|US_tablespoon|${GAL/256} cup|US_cup|${GAL/16} fl_oz|US_fluid_ounce|${GAL/128} pt|US_pint|${GAL/8} qt|US_quart|${GAL/4} gal|US_gallon|${GAL} UK_fl_oz|UK_fluid_ounce|${UKG/160} UK_pt|UK_pint|${UKG/8} UK_gal|UK_gallon|${UKG} in³|Cubic_inch|.016387064 ft³|Cubic_foot|28.316846592`],
+ speed:['Speed','km/h mph m/s kn','100',`km/h|Kilometers_per_hour|${1/3.6} mph|Miles_per_hour|.44704 m/s|Meters_per_second|1 kn|Knot|${1852/3600} ft/s|Feet_per_second|.3048`],
+ area:['Area','cm² m² km² ha ft² ac','10000',`mm²|Square_millimeter|1e-6 cm²|Square_centimeter|1e-4 m²|Square_meter|1 ha|Hectare|1e4 km²|Square_kilometer|1e6 in²|Square_inch|${IN*IN} ft²|Square_foot|${.3048**2} yd²|Square_yard|${.9144**2} ac|Acre|4046.8564224 mi²|Square_mile|${1609.344**2}`],
+ time:['Time','s min h d wk','1','ms|Millisecond|1e-3 s|Second|1 min|Minute|60 h|Hour|3600 d|Day|86400 wk|Week|604800 yr|Year_of_365_days|31536000'],
+ data:['Data','MB GB TB','1','B|Byte|1 KB|Kilobyte|1e3 MB|Megabyte|1e6 GB|Gigabyte|1e9 TB|Terabyte|1e12 bit|Bit|.125 Mbit|Megabit|125e3 Gbit|Gigabit|125e6 KiB|Kibibyte_(1024_bytes)|1024 MiB|Mebibyte_(1024_KiB)|1048576 GiB|Gibibyte_(1024_MiB)|1073741824 TiB|Tebibyte_(1024_GiB)|1099511627776'],
+ energy:['Energy','kWh kJ kcal','1','J|Joule|1 kJ|Kilojoule|1e3 MJ|Megajoule|1e6 cal|Calorie|4.184 kcal|Kilocalorie|4184 Wh|Watt-hour|3600 kWh|Kilowatt-hour|36e5 BTU|British_thermal_unit|1055.05585262'],
+ power:['Power','W kW hp','1','W|Watt|1 kW|Kilowatt|1e3 MW|Megawatt|1e6 hp|Metric_horsepower_(pk)|735.49875 hp_US|US_horsepower|745.69987158'],
+ pressure:['Pressure','bar psi hPa','1','bar|Bar|1e5 psi|Pounds_per_square_inch|6894.757293168 hPa|Hectopascal|100 Pa|Pascal|1 kPa|Kilopascal|1e3 atm|Atmosphere|101325 mmHg|Millimeter_of_mercury|133.322387415'],
+ fuel:['Fuel','L/100km km/L mpg','5',`L/100km|Liters_per_100_km|1 km/L|Kilometers_per_liter|/100 mpg|US_miles_per_gallon|/${GAL*100/1.609344} UK_mpg|UK_miles_per_gallon|/${UKG*100/1.609344}`]};
+const G={};for(const k in GROUPS){const[n,on,x,u]=GROUPS[k],sp=t=>t.replace(/_/g,' ');G[k]={n,x,on:on.split(' ').map(sp),u:{}};for(const d of u.split(' ')){const[a,b,f,o]=d.split('|');G[k].u[sp(a)]={n:sp(b),inv:f[0]==='/',f:+f.replace('/',''),o:+(o||0)}}}
+const convert=(g,v,a,b)=>{const p=G[g].u[a],q=G[g].u[b],z=p.inv?p.f/v:v*p.f+p.o;return q.inv?q.f/z:(z-q.o)/q.f};
+const fmtU=v=>{if(!isFinite(v))return'–';const a=Math.abs(v);if(a&&(a<1e-6||a>=1e13)){const[m,e]=v.toExponential(3).split('e');return(+m).toLocaleString()+' × 10'+[...String(+e)].map(c=>c==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('')}
+ return(a<1e-9?0:v).toLocaleString(undefined,a>=1e6?{maximumFractionDigits:0}:{maximumSignificantDigits:6})};
+const UKEY='pocketkit-units',U=Object.assign({groups:['length','temp','weight','volume','speed','area'],open:['length'],g:{}},read(UKEY)),keepU=()=>write(UKEY,U),LU={};
+U.groups=U.groups.filter(k=>G[k]);
+for(const k in G){const o=U.g[k]||{},l=(o.list||[]).filter(u=>G[k].u[u]),S=U.g[k]={list:l.length?l:[...G[k].on],on:o.on,x:String(o.x)};if(!S.list.includes(S.on)){S.on=S.list[0];S.x=G[k].x}S.x=plain(calc(S.x))}
+els.units.querySelector('.task').outerHTML='<div id="uni"><div id="ugroups"></div><div class="cft"><button class="btn" id="gadd">+ Group</button></div></div>';
+const UB=els.units.querySelector('#ugroups');
+function groups(){UB.innerHTML=U.groups.map(k=>`<div class="ug" data-g="${k}"><div class="ugh"><button class="grip" aria-label="Move ${G[k].n}" title="Drag to change the order"></button><button class="ugb"><b>${G[k].n}</b><small></small>${svg('<path d="M8 4l8 8-8 8"/>','chev')}</button></div><div class="fold"><div><div class="rows"></div><button class="btn">+ Unit</button></div></div></div>`).join('');
+ for(const e of UB.children){const k=e.dataset.g,S=U.g[k],u=G[k].u,sm=e.querySelector('small');
+  const L=LU[k]=converter({S,box:e.querySelector('.rows'),name:c=>u[c].n,row:c=>who(c,u[c].n),keep:keepU,neg:k==='temp',after:()=>{sm.textContent=S.list.join(', ')},
+   conv:(v,a,b)=>convert(k,v,a,b),round:(c,v)=>+v.toPrecision(6),fmt:(c,v)=>k==='temp'?(Math.round(v*100)/100||0).toLocaleString(undefined,{maximumFractionDigits:2}):fmtU(v)});
+  L.rows();const f=()=>{const on=U.open.includes(k);e.classList.toggle('open',on);e.querySelector('.ugb').setAttribute('aria-expanded',on)};f();
+  e.querySelector('.ugb').onclick=()=>{const on=!U.open.includes(k);U.open=flip(U.open,k,on);keepU();f();if(on)setTimeout(()=>{const r=e.getBoundingClientRect(),h=document.querySelector('header').offsetHeight+66,d=Math.min(r.bottom-innerHeight+14,r.top-h);if(d>0)scrollBy({top:d,behavior:'smooth'})},200)};
+  e.querySelector('.btn').onclick=()=>choose({title:G[k].n,list:S.list,all:Object.keys(u).map(c=>({id:c,html:who(c,u[c].n),f:c+' '+u[c].n})),ok:l=>{if(!l.includes(S.on))L.select(l[0]);S.list=l;keepU();L.rows()}})}}
+sortable(UB,()=>{U.groups=[...UB.children].map(e=>e.dataset.g);keepU()});
+els.units.querySelector('#gadd').onclick=()=>choose({title:'Groups',list:U.groups,all:Object.keys(G).map(k=>({id:k,html:who(G[k].n,Object.keys(G[k].u).join(', ')),f:G[k].n})),ok:l=>{U.groups=l;keepU();T=null;groups()}});
+
+look();draw();LC.rows();groups();rates();
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
