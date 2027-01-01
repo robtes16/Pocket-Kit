@@ -51,8 +51,9 @@ dialog h2{margin:2px 8px 12px;font-size:18px}dialog .blk{padding:10px 9px 9px;ma
 #tint::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-9px;border-radius:50%;border:3px solid #fff;background:rgb(var(--g) var(--g) var(--g));box-shadow:0 0 0 1px #0006,0 1px 4px #0008}#tint::-moz-range-thumb{width:22px;height:22px;border-radius:50%;border:3px solid #fff;background:rgb(var(--g) var(--g) var(--g));box-shadow:0 0 0 1px #0006}
 #tval{width:30px;text-align:right;font-variant-numeric:tabular-nums;color:var(--dim)}
 dialog h3{line-height:1.2}.srow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 6px 2px;font-weight:600}.srow small{display:block;font-size:12.5px;font-weight:400;color:var(--dim)}
-#dec{flex:none;display:grid;grid-template-columns:repeat(5,40px);background:var(--tk);border:1px solid var(--fline);border-radius:8px;overflow:hidden}#dec button{height:40px;font-weight:600}#dec button[aria-pressed=true]{background:var(--blue);color:#fff}
-@media(hover:hover){#dec button:not([aria-pressed=true]):hover{background:var(--hov)}}
+.srow+.srow{margin-top:8px}.seg{flex:none;display:grid;grid-template-columns:1fr 1fr;width:212px}.seg,#dec{background:var(--tk);border:1px solid var(--fline);border-radius:8px;overflow:hidden}.seg button{height:40px;font-weight:600;font-variant-numeric:tabular-nums}
+#dec{flex:none;display:grid;grid-template-columns:repeat(5,40px);background:var(--tk);border:1px solid var(--fline);border-radius:8px;overflow:hidden}#dec button{height:40px;font-weight:600}#dec button[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+@media(hover:hover){#dec button:not([aria-pressed=true]):hover,.seg button:not([aria-pressed=true]):hover{background:var(--hov)}}
 #ver{margin:2px 8px 14px;font-size:14px;color:var(--dim)}
 .e{display:flex;justify-content:flex-end;gap:10px;padding:0 2px 2px}
 .pill{min-width:92px;height:44px;border:2px solid var(--edge);border-radius:22px;padding:0 20px;font-weight:600}@media(hover:hover){.pill:hover{background:var(--hov)}}.cta{background:var(--blue);border-color:var(--blue);color:#fff}@media(hover:hover){.cta:hover{background:#2a86f5;border-color:#2a86f5}}
@@ -95,7 +96,7 @@ dialog h3{line-height:1.2}.srow{display:flex;align-items:center;justify-content:
 #pu:not([hidden]){max-width:480px;margin:0 auto 8px;display:grid;grid-template-columns:repeat(8,1fr);gap:5px}#pad #pu button{height:42px;padding:0;font-size:16px;font-weight:600}#pad #pu button[aria-pressed=true]{background:var(--blue);color:#fff}
 #pk{max-width:480px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:52px;gap:7px}
 #pad button{border-radius:9px;background:var(--tk);box-shadow:inset 0 1px 0 var(--hi),0 1px 2px var(--shade);font-size:23px;font-weight:500}@media(hover:hover){#pad button:hover{background:color-mix(in srgb,var(--ink) 15%,transparent)}}#pad button:active{background:color-mix(in srgb,var(--ink) 30%,transparent)}
-#pad .op{color:var(--orange)}#pad .go{grid-area:4/4/6/5;background:var(--blue);color:#fff;font-size:18px;font-weight:600}#pad .go.eq{font-size:26px}@media(hover:hover){#pad .go:hover{background:#2a86f5}}#pad .z{grid-column:span 2}#pad .pm{display:none}#pad.neg .pm{display:block}#pad.neg .z{grid-column:auto}#pad svg{width:27px;margin:auto}
+#pad .op{color:var(--orange)}html[lang=nl] #pad .go:not(.eq){font-size:16px}#pad .go{padding:0;grid-area:4/4/6/5;background:var(--blue);color:#fff;font-size:18px;font-weight:600}#pad .go.eq{font-size:26px}@media(hover:hover){#pad .go:hover{background:#2a86f5}}#pad .z{grid-column:span 2}#pad .pm{display:none}#pad.neg .pm{display:block}#pad.neg .z{grid-column:auto}#pad svg{width:27px;margin:auto}
 #pick{height:min(640px,calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));overflow:hidden}#pick[open]{display:flex;flex-direction:column}
 #pt{display:flex;align-items:center;gap:10px}#pt .gi{flex:none;width:25px;stroke-width:1.7}
 #fwin{margin-top:calc(8px + env(safe-area-inset-top));max-height:min(560px,calc(100dvh - 16px - env(safe-area-inset-top)));overflow:hidden}#fwin[open]{display:flex;flex-direction:column}#fbar{flex:none;display:flex;gap:8px}#fbar input{flex:1}
@@ -112,6 +113,7 @@ dialog h3{line-height:1.2}.srow{display:flex;align-items:center;justify-content:
 <main id="blocks"></main>
 <dialog id="set" aria-labelledby="st"><h2 id="st">Settings</h2>
 <div class="blk"><h3>Blocks</h3><div id="items"></div></div>
+<div class="blk"><h3>Language</h3><div class="srow"><span>App</span><div class="seg" id="lang" role="group" aria-label="App"><button data-v="en">English</button><button data-v="nl">Nederlands</button></div></div><div class="srow"><span>Numbers</span><div class="seg" id="num" role="group" aria-label="Numbers"><button data-v="eu">1.234,56</button><button data-v="us">1,234.56</button></div></div></div>
 <div class="blk"><h3>Units</h3><div class="srow"><span>Decimals<small id="dex"></small></span><div id="dec" role="group" aria-label="Decimals"><button data-d="0">0</button><button data-d="1">1</button><button data-d="2">2</button><button data-d="3">3</button><button data-d="4">4</button></div></div></div>
 <div class="blk"><h3>Color Theme</h3><div id="theme"><button class="btn" id="auto" title="Follow light and dark of the iPhone">Auto</button><input type="range" id="tint" min="0" max="240" step="1" aria-label="Tint"><span id="tval"></span></div></div>
 <p id="ver"></p><div class="e"><button class="pill" id="cancel">Cancel</button><button class="pill cta" id="ok">OK</button></div></dialog>
@@ -119,21 +121,28 @@ dialog h3{line-height:1.2}.srow{display:flex;align-items:center;justify-content:
 <dialog id="fwin" aria-label="Search"><div id="fbar"><input id="fq" type="text" placeholder="Search, for example 1/3 cup" aria-label="Search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button class="btn" id="fx">Cancel</button></div><div id="flist"></div></dialog>
 <div id="pad" role="group" aria-label="Keypad"><div id="pu" hidden></div><div id="pk"></div></div>
 <script>
-const VERSION='0.14 beta',KEY='pocketkit-settings',$=id=>document.getElementById(id);
+const VERSION='0.15 beta',KEY='pocketkit-settings',$=id=>document.getElementById(id);
 // One entry per block. "body" is what shows when the block is unfolded.
 const BLOCKS={
  currency:{name:'Currency',icon:'<path d="M18.5 6.2A7.5 7.5 0 1 0 18.5 17.8M3 10h10M3 14h10"/>',body:''},
  units:{name:'Units',icon:'<path d="M2.5 8h19v8.5h-19ZM6.5 8v3.5M10.2 8v5M13.9 8v3.5M17.6 8v5"/>',body:''},
  price:{name:'Unit Price',icon:'<path d="M3 11.5V4.5A1.5 1.5 0 0 1 4.500 3h7L21 12.500l-8.500 8.500Z"/><circle cx="7.800" cy="7.800" r="1.300"/>',body:''},
- percent:{name:'Percent',icon:'<path d="M18.500 5.500l-13 13"/><circle cx="7" cy="7" r="2.700"/><circle cx="17" cy="17" r="2.700"/>',body:'<p class="hint">Percent calculation will go here.</p>'}
+ percent:{name:'Percent',icon:'<path d="M18.500 5.500l-13 13"/><circle cx="7" cy="7" r="2.700"/><circle cx="17" cy="17" r="2.700"/>',body:'Percent calculation will go here.'}
 };
 const svg=(d,c)=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
-let S={order:[],hidden:[],open:[],g:16,dk:16,auto:false,dec:2};
+let S={order:[],hidden:[],open:[],g:16,dk:16,auto:false,dec:2,lang:'en',num:'eu'};
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o)for(const k in S)if(typeof o[k]===typeof S[k]&&Array.isArray(o[k])===Array.isArray(S[k]))S[k]=o[k];
  if(o&&o.theme&&o.g===undefined){if(o.theme==='auto')S.auto=true;else if(+o.theme>50)S.g=+o.theme}}catch{}
 S.order=[...new Set([...S.order.filter(k=>BLOCKS[k]),...Object.keys(BLOCKS)])]; // new blocks join at the end
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const flip=(a,k,on)=>on?[...new Set([...a,k])]:a.filter(x=>x!==k);
+
+// The language. What is not in this list is the same in Dutch.
+const NLT={"Currency":"Valuta","Units":"Eenheden","Unit Price":"Prijs per eenheid","Percent":"Procent","Settings":"Instellingen","Blocks":"Blokken","Language":"Taal","Numbers":"Getallen","Decimals":"Decimalen","Color Theme":"Kleurthema","Cancel":"Annuleren","Search":"Zoeken","Search, for example 1/3 cup":"Zoek, bijv. 1/3 cup","Follow light and dark of the iPhone":"Volgt licht en donker van de iPhone","Keypad":"Toetsenbord","+ Currency":"+ Valuta","+ Group":"+ Groep","Clear":"Wissen","Price":"Prijs","Amount":"Hoeveelheid","piece":"stuk","Per unit":"Per eenheid","Done":"Gereed","Next":"Volgende","off":"uit","Move":"Verplaats","Remove":"Verwijder","Drag to change the order":"Sleep om de volgorde te wijzigen","Nothing found.":"Niets gevonden.","All blocks are off. Turn them on in Settings.":"Alle blokken staan uit. Zet ze aan bij Instellingen.","Tap an amount to type. Drag it sideways to change it.":"Tik op een bedrag om te typen. Sleep het opzij om het te wijzigen.","Percent calculation will go here.":"Hier komt rekenen met procenten.","Connect to the internet once to get the rates.":"Maak één keer verbinding met internet om de koersen op te halen.","Getting the rates…":"Koersen ophalen…","Rates from":"Koersen van","Currencies":"Valuta","Groups":"Groepen","Search by country or currency":"Zoek op land of valuta","Search by group or unit":"Zoek op groep of eenheid","Version":"Versie","Pixels stay the same":"Pixels blijven gelijk","Pixels change":"Pixels veranderen","Divide":"Delen","Multiply":"Keer","Delete":"Wissen","Minus":"Min","Plus or minus":"Plus of min","Decimal":"Komma","Length":"Lengte","Image Size":"Beeldgrootte","Temperature":"Temperatuur","Weight":"Gewicht","Volume":"Inhoud","Speed":"Snelheid","Area":"Oppervlakte","Time":"Tijd","Energy":"Energie","Power":"Vermogen","Pressure":"Druk","Fuel":"Verbruik","+ Length Unit":"+ Lengte-eenheid","+ Image Size Unit":"+ Beeldeenheid","+ Temperature Unit":"+ Temperatuureenheid","+ Weight Unit":"+ Gewichtseenheid","+ Volume Unit":"+ Inhoudseenheid","+ Speed Unit":"+ Snelheidseenheid","+ Area Unit":"+ Oppervlakte-eenheid","+ Time Unit":"+ Tijdseenheid","+ Data Unit":"+ Data-eenheid","+ Energy Unit":"+ Energie-eenheid","+ Power Unit":"+ Vermogenseenheid","+ Pressure Unit":"+ Drukeenheid","+ Fuel Unit":"+ Verbruikseenheid","Foot":"Voet","Mile":"Mijl","Point":"Punt","Nautical mile":"Zeemijl","Centimeters":"Centimeter","Millimeters":"Millimeter","Meters":"Meter","Feet":"Voet","Pounds":"Pond","Pound":"Pond (Engels)","Metric ton":"Ton (1000 kg)","US ton":"Amerikaanse ton","Carat":"Karaat","Dutch ons (100 g)":"Ons (100 g)","Kilowatt-hour":"Kilowattuur","Watt-hour":"Wattuur","Cubic meter":"Kubieke meter","US teaspoon":"Theelepel (VS)","US tablespoon":"Eetlepel (VS)","US cup":"Cup (VS)","US fluid ounce":"Fluid ounce (VS)","US pint":"Pint (VS)","US quart":"Quart (VS)","US gallon":"Gallon (VS)","UK fluid ounce":"Fluid ounce (VK)","UK pint":"Pint (VK)","UK gallon":"Gallon (VK)","Cubic inch":"Kubieke inch","Cubic foot":"Kubieke voet","Kilometers per hour":"Kilometer per uur","Miles per hour":"Mijl per uur","Meters per second":"Meter per seconde","Knot":"Knoop","Feet per second":"Voet per seconde","Square millimeter":"Vierkante millimeter","Square centimeter":"Vierkante centimeter","Square decimeter":"Vierkante decimeter","Square meter":"Vierkante meter","Square kilometer":"Vierkante kilometer","Square inch":"Vierkante inch","Square foot":"Vierkante voet","Square yard":"Vierkante yard","Square mile":"Vierkante mijl","Millisecond":"Milliseconde","Second":"Seconde","Minute":"Minuut","Hour":"Uur","Day":"Dag","Year of 365 days":"Jaar van 365 dagen","Metric horsepower (pk)":"Paardenkracht (pk)","US horsepower":"Paardenkracht (VS)","Pounds per square inch":"Pond per vierkante inch","Atmosphere":"Atmosfeer","Millimeter of mercury":"Millimeter kwik","Liters per 100 km":"Liter per 100 km","Kilometers per liter":"Kilometer per liter","US miles per gallon":"Mijl per gallon (VS)","UK miles per gallon":"Mijl per gallon (VK)"};
+const LANG=S.lang==='nl'?'nl':'en',tr=t=>LANG==='nl'&&NLT[t]||t;document.documentElement.lang=LANG;
+if(LANG==='nl'){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);while(w.nextNode()){const n=w.currentNode,t=n.data.trim();if(t&&!/SCRIPT|STYLE/.test(n.parentNode.tagName))n.data=n.data.replace(t,tr(t))}
+ for(const e of document.querySelectorAll('[aria-label],[title],[placeholder]'))for(const a of['aria-label','title','placeholder'])if(e.hasAttribute(a))e.setAttribute(a,tr(e.getAttribute(a)))}
+for(const k in BLOCKS)BLOCKS[k].name=tr(BLOCKS[k].name);
 
 // Color Theme: any gray from black to nearly white. Text turns dark where the gray gets light. Auto follows the iPhone.
 const dark=matchMedia('(prefers-color-scheme:dark)'),LIGHT=110;
@@ -146,15 +155,15 @@ dark.addEventListener('change',look);
 
 const els={};
 for(const k in BLOCKS){const b=BLOCKS[k],e=els[k]=document.createElement('section');e.className='block blk';
- e.innerHTML=`<h2><button class="head" aria-controls="f-${k}">${svg(b.icon,'sym')}${b.name}${svg('<path d="M8 4l8 8-8 8"/>','chev')}</button></h2><div class="fold" id="f-${k}"><div><div class="task">${b.body}</div></div></div>`;
+ e.innerHTML=`<h2><button class="head" aria-controls="f-${k}">${svg(b.icon,'sym')}${b.name}${svg('<path d="M8 4l8 8-8 8"/>','chev')}</button></h2><div class="fold" id="f-${k}"><div><div class="task"><p class="hint">${tr(b.body)}</p></div></div></div>`;
  e.querySelector('.head').onclick=()=>{const on=!S.open.includes(k);S.open=flip(S.open,k,on);save();fold(k);if(!on)typing(false);
   if(on)setTimeout(()=>e.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}),200)}}
 function fold(k){const on=S.open.includes(k);els[k].classList.toggle('open',on);els[k].querySelector('.head').setAttribute('aria-expanded',on)}
 function draw(){const v=S.order.filter(k=>!S.hidden.includes(k));$('blocks').replaceChildren(...v.map(k=>(fold(k),els[k])));
- if(!v.length)$('blocks').innerHTML='<p id="none">All blocks are off. Turn them on in Settings.</p>'}
+ if(!v.length)$('blocks').innerHTML='<p id="none">'+tr('All blocks are off. Turn them on in Settings.')+'</p>'}
 
 // Settings
-function items(){$('items').innerHTML=S.order.map(k=>`<div class="item" data-k="${k}"><button class="grip" aria-label="Move ${BLOCKS[k].name}" title="Drag to change the order"></button><button class="on" role="switch" aria-checked="${!S.hidden.includes(k)}">${BLOCKS[k].name}<span class="sw"></span></button></div>`).join('')}
+function items(){$('items').innerHTML=S.order.map(k=>`<div class="item" data-k="${k}"><button class="grip" aria-label="${tr('Move')} ${BLOCKS[k].name}" title="${tr('Drag to change the order')}"></button><button class="on" role="switch" aria-checked="${!S.hidden.includes(k)}">${BLOCKS[k].name}<span class="sw"></span></button></div>`).join('')}
 const order=()=>{S.order=[...$('items').children].map(e=>e.dataset.k);draw()};
 $('items').onclick=e=>{const b=e.target.closest('.on');if(!b)return;const on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);S.hidden=flip(S.hidden,b.parentNode.dataset.k,!on);draw()};
 // Dragging by the grip. The neighbors move around the dragged row; the row itself stays in place in the page, so the touch isn't lost.
@@ -173,19 +182,21 @@ $('tint').oninput=e=>{S.auto=false;S.g=+e.target.value;if(S.g<=LIGHT)S.dk=S.g;lo
 $('auto').onclick=()=>{if(S.auto)S.g=tint();S.auto=!S.auto;look()};
 let before; // Cancel and Esc: back to how it was when Settings opened
 const undo=()=>{S=JSON.parse(before);look();draw();decimals()};
-function decimals(){for(const b of $('dec').children)b.setAttribute('aria-pressed',+b.dataset.d===S.dec);$('dex').innerHTML=[1234.56789,.00123456].map(fmtU).join('<br>');for(const k in LU)LU[k].show()}
+function decimals(){for(const b of $('dec').children)b.setAttribute('aria-pressed',+b.dataset.d===S.dec);$('dex').innerHTML=[1234.56789,.00123456].map(fmtU).join('<br>');for(const k in LU)LU[k].show();LC.show();prices();$('pk').querySelector('[data-k="."]').textContent=DEC();
+ for(const id of['lang','num'])for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v===S[id])}
+for(const id of['lang','num'])$(id).onclick=e=>{const b=e.target.closest('button');if(b){S[id]=b.dataset.v;decimals()}};
 $('dec').onclick=e=>{const b=e.target.closest('button');if(b){S.dec=+b.dataset.d;decimals()}};
 $('gear').onclick=()=>{typing(false);before=JSON.stringify(S);items();decimals();$('set').showModal();$('set').scrollTop=0;document.activeElement.blur()};
-$('ok').onclick=()=>{save();$('set').close()};
+$('ok').onclick=()=>{save();$('set').close();if(S.lang!==LANG)location.reload()};
 $('cancel').onclick=()=>{undo();$('set').close()};
 $('set').addEventListener('cancel',undo);
-$('ver').textContent='Pocket Kit by Rob Tesselaar • Version '+VERSION;
+$('ver').textContent='Pocket Kit by Rob Tesselaar • '+tr('Version')+' '+VERSION;
 
 /* ---------- Lists of amounts that convert into each other: used by Currency and Units ---------- */
 const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-const DEC=(new Intl.NumberFormat(undefined).formatToParts(1.5).find(p=>p.type==='decimal')||{value:'.'}).value;
+const LOC=()=>S.num==='us'?'en-US':'nl-NL',DEC=()=>S.num==='us'?'.':','; // how numbers are written, apart from the language
 const OPS=/[+−×÷]/; // these are the keys; a plain - is the sign of a number
-const typed=x=>x.replace(/\d+(\.\d*)?/g,n=>{const[a,b]=n.split('.');return BigInt(a).toLocaleString()+(b===undefined?'':DEC+b)}).replace(/[+−×÷]/g,' $& ');
+const typed=x=>x.replace(/\d+(\.\d*)?/g,n=>{const[a,b]=n.split('.');return BigInt(a).toLocaleString(LOC())+(b===undefined?'':DEC()+b)}).replace(/[+−×÷]/g,' $& ');
 function calc(x){const t=x.replace(/[+−×÷.]+$/,'').match(/-?\d+\.?\d*(?:e-?\d+)?|[+−×÷]/g)||['0'],a=[+t[0]];
  for(let i=1;i<t.length;i+=2){const n=+t[i+1];if(t[i]==='×')a.push(a.pop()*n);else if(t[i]==='÷')a.push(a.pop()/n);else a.push(t[i]==='−'?-n:n)}return a.reduce((p,q)=>p+q,0)}
 const plain=v=>{if(!isFinite(v)||!v)return'0';const a=Math.abs(v);return a>=1e15||a<1e-5?String(+v.toPrecision(12)).replace('e+','e'):v.toFixed(10).replace(/\.?0+$/,'')};
@@ -202,13 +213,13 @@ function typer(L,S,keep,round){L.fresh=true;
   else{if(L.fresh)S.x=k;else if(last.replace(/[.-]/g,'').length>=12)return;else S.x=/^-?0$/.test(last)?x.slice(0,-1)+k:x+k;L.fresh=false}
   keep();L.show()};
  return L}
-const padState=L=>{const g=$('pad').querySelector('.go'),eq=!L.fresh&&OPS.test(L.S.x);g.textContent=eq?'=':L.go?L.go():'Done';g.classList.toggle('eq',eq);$('pad').classList.toggle('neg',!!L.neg);$('pu').hidden=!L.unit;if(L.unit)for(const b of $('pu').children)b.setAttribute('aria-pressed',b.dataset.u===L.unit())};
+const padState=L=>{const g=$('pad').querySelector('.go'),eq=!L.fresh&&OPS.test(L.S.x);g.textContent=eq?'=':tr(L.go?L.go():'Done');g.classList.toggle('eq',eq);$('pad').classList.toggle('neg',!!L.neg);$('pu').hidden=!L.unit;if(L.unit)for(const b of $('pu').children)b.setAttribute('aria-pressed',b.dataset.u===L.unit())};
 const isTyping=()=>document.body.classList.contains('typing');
 let T=null; // the list the keypad is typing in
 // S: {list,on,x} = the rows, the row that was changed last, and its amount (or sum) as typed
 function converter({S,box,name,row,conv,fmt,round,keep,neg,after,commit,own}){
  const L=typer({S,box,neg,keep},S,keep,v=>round(S.on,v)),amount=id=>id===S.on?calc(S.x):conv(calc(S.x),S.on,id); // fresh: the next digit replaces the amount
- L.rows=()=>{box.innerHTML=S.list.map(id=>`<div class="crow" data-c="${id}"><button class="grip" aria-label="Move ${name(id)}" title="Drag to change the order"></button><button class="val">${row(id)}<span class="num"><b></b><small></small></span></button></div>`).join('');L.show()};
+ L.rows=()=>{box.innerHTML=S.list.map(id=>`<div class="crow" data-c="${id}"><button class="grip" aria-label="${tr('Move')} ${name(id)}" title="${tr('Drag to change the order')}"></button><button class="val">${row(id)}<span class="num"><b></b><small></small></span></button></div>`).join('');L.show()};
  L.show=()=>{const pad=isTyping()&&T===L;
   for(const e of box.children){const c=e.dataset.c,on=c===S.on,v=amount(c),b=e.querySelector('.num b'),ex=on&&!L.fresh,t=ex?typed(S.x):on&&own&&own(c,S.x)||fmt(c,v);
    b.innerHTML=`<span>${t}</span>`;b.className=t.length>17?'xs':t.length>12?'s':'';e.querySelector('.num small').textContent=ex&&OPS.test(S.x)?'= '+fmt(c,v):'';
@@ -230,7 +241,7 @@ function converter({S,box,name,row,conv,fmt,round,keep,neg,after,commit,own}){
 
 // The keypad, with + − × ÷
 const DEL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 5.500H20.500v13H8.500L2.800 12ZM11.500 9.300l5.400 5.400M16.900 9.300l-5.400 5.400"/></svg>';
-$('pk').innerHTML=[['C','C','op','Clear'],['÷','÷','op','Divide'],['×','×','op','Multiply'],['del',DEL,'op','Delete'],'7','8','9',['−','−','op','Minus'],'4','5','6',['+','+','op','Plus'],'1','2','3',['go','Done','go'],['±','±','pm','Plus or minus'],['0','0','z'],['.',DEC,'','Decimal']].map(k=>Array.isArray(k)?`<button data-k="${k[0]}" class="${k[2]}" ${k[3]?`aria-label="${k[3]}"`:''}>${k[1]}</button>`:`<button data-k="${k}">${k}</button>`).join('');
+$('pk').innerHTML=[['C','C','op','Clear'],['÷','÷','op','Divide'],['×','×','op','Multiply'],['del',DEL,'op','Delete'],'7','8','9',['−','−','op','Minus'],'4','5','6',['+','+','op','Plus'],'1','2','3',['go','Done','go'],['±','±','pm','Plus or minus'],['0','0','z'],['.',DEC(),'','Decimal']].map(k=>Array.isArray(k)?`<button data-k="${k[0]}" class="${k[2]}" ${k[3]?`aria-label="${tr(k[3])}"`:''}>${k[1]}</button>`:`<button data-k="${k}">${k}</button>`).join('');
 $('pad').onclick=e=>{const b=e.target.closest('button');if(!b||!T)return;if(b.dataset.u)T.setUnit(b.dataset.u);else T.key(b.dataset.k)};
 function typing(on){if(isTyping()===on)return;document.body.classList.toggle('typing',on);if(!T)return;if(!on)T.settle();T.show();
  if(on)setTimeout(reveal,230)}
@@ -244,9 +255,9 @@ document.addEventListener('click',e=>{if(isTyping()&&!e.composedPath().some(n=>n
 // The window to switch items on and off. all: [{id,html,f}], f is the text to search in
 let P=[],W=null,PO=[]; // P: what is on, PO: the order of all items
 const bare=t=>t.toLowerCase().replace(/[µμ]/g,'u').replace(/°/g,'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'');
-function choose(w){typing(false);W=w;P=[...w.list];PO=[...w.list.filter(id=>w.all.some(a=>a.id===id)),...w.all.map(a=>a.id).filter(id=>!w.list.includes(id))];$('pt').innerHTML=svg(w.icon,'gi')+w.title;$('q').value='';$('q').hidden=w.all.length<13;$('q').placeholder=w.hint||'Search';picks();$('pick').showModal();document.activeElement.blur()}
+function choose(w){typing(false);W=w;P=[...w.list];PO=[...w.list.filter(id=>w.all.some(a=>a.id===id)),...w.all.map(a=>a.id).filter(id=>!w.list.includes(id))];$('pt').innerHTML=svg(w.icon,'gi')+tr(w.title);$('q').value='';$('q').hidden=w.all.length<13;$('q').placeholder=w.hint?tr(w.hint):tr('Search');picks();$('pick').showModal();document.activeElement.blur()}
 function picks(){const q=bare($('q').value.trim()),l=q?W.all.filter(a=>bare(a.f).includes(q)):PO.map(id=>W.all.find(a=>a.id===id));
- $('plist').innerHTML=l.map(a=>`<div class="pi" data-c="${a.id}">${q?'':'<button class="grip" aria-label="Move" title="Drag to change the order"></button>'}<button class="p" role="checkbox" aria-checked="${P.includes(a.id)}" data-c="${a.id}">${a.html}<span class="ck"></span></button></div>`).join('')||'<p class="hint" style="padding:12px">Nothing found.</p>';$('plist').scrollTop=0;$('pok').disabled=!P.length}
+ $('plist').innerHTML=l.map(a=>`<div class="pi" data-c="${a.id}">${q?'':`<button class="grip" aria-label="${tr('Move')}" title="${tr('Drag to change the order')}"></button>`}<button class="p" role="checkbox" aria-checked="${P.includes(a.id)}" data-c="${a.id}">${a.html}<span class="ck"></span></button></div>`).join('')||'<p class="hint" style="padding:12px">'+tr('Nothing found.')+'</p>';$('plist').scrollTop=0;$('pok').disabled=!P.length}
 sortable($('plist'),()=>{PO=[...$('plist').children].map(e=>e.dataset.c)});
 $('q').oninput=picks;$('q').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
 $('plist').onclick=e=>{const b=e.target.closest('.p');if(!b)return;const on=!P.includes(b.dataset.c);P=flip(P,b.dataset.c,on);b.setAttribute('aria-checked',on);$('pok').disabled=!P.length};
@@ -259,20 +270,20 @@ const CKEY='pocketkit-currency',RKEY='pocketkit-rates';
 const C=Object.assign({list:['EUR','USD','GBP','NZD','CRC'],on:'EUR',x:'1',used:false},read(CKEY));
 if(!Array.isArray(C.list)||!C.list.length)C.list=['EUR','USD'];if(!C.list.includes(C.on)){C.on=C.list[0];C.x='1'}C.x=plain(calc(String(C.x)));
 let R=read(RKEY),busy=false,failed=false; // R: rates for 1 euro
-const names=l=>{const d=new Intl.DisplayNames([l],{type:'currency',fallback:'none'}),g=new Intl.DisplayNames([l],{type:'region',fallback:'none'}),t=(f,x)=>{try{return f.of(x)||''}catch{return''}};return{cur:c=>t(d,c),reg:c=>t(g,c.slice(0,2))}},EN=names('en'),NL=names('nl');
+const names=l=>{const d=new Intl.DisplayNames([l],{type:'currency',fallback:'none'}),g=new Intl.DisplayNames([l],{type:'region',fallback:'none'}),t=(f,x)=>{try{return f.of(x)||''}catch{return''}};return{cur:c=>t(d,c),reg:c=>t(g,c.slice(0,2))}},EN=names('en'),NL=names('nl'),CN=c=>LANG==='nl'?NL.cur(c)||EN.cur(c):EN.cur(c);
 const REG={ANG:'CW',EUR:'EU'},NOFLAG=/^X/;
 const flag=c=>{if(NOFLAG.test(c))return`<span class="flag no">${c}</span>`;const r=REG[c]||c.slice(0,2);return`<span class="flag" aria-hidden="true">${String.fromCodePoint(...[...r].map(x=>127397+x.charCodeAt(0)))}</span>`};
 const digits=(c,v)=>{const a=Math.abs(v);if(a&&a<.1)return Math.min(8,1-Math.floor(Math.log10(a)));return R&&R.r[c]>=100?0:2}; // no cents where 1 euro is over 100
-els.currency.querySelector('.task').outerHTML=`<div id="cur"><div id="crows" class="rows"></div><div class="cft"><button class="btn" id="cadd">+ Currency</button><p id="crate"></p></div><p id="chint">Tap an amount to type. Drag it sideways to change it.</p></div>`;
+els.currency.querySelector('.task').outerHTML=`<div id="cur"><div id="crows" class="rows"></div><div class="cft"><button class="btn" id="cadd">${tr('+ Currency')}</button><p id="crate"></p></div><p id="chint">${tr('Tap an amount to type. Drag it sideways to change it.')}</p></div>`;
 const $c=id=>els.currency.querySelector('#'+id),keepC=()=>write(CKEY,C);
-function status(){$c('chint').hidden=C.used;const p=$c('crate');if(!R){p.innerHTML=failed?'<span class="r">Connect to the internet once to get the rates.</span>':'Getting the rates…';return}
- const old=Date.now()-R.t>3*864e5,d=new Date(R.t).toLocaleDateString('en-US',{month:'short',day:'numeric'});
- p.innerHTML=`<span class="${old?'o':''}">Rates from ${d}${failed?' · offline':''}</span><br>${R.src==='er'?'<a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a>':''}`}
-const LC=converter({S:C,box:$c('crows'),name:EN.cur,row:c=>flag(c)+who(c,EN.cur(c)),keep:keepC,after:status,
+function status(){$c('chint').hidden=C.used;const p=$c('crate');if(!R){p.innerHTML=failed?'<span class="r">'+tr('Connect to the internet once to get the rates.')+'</span>':tr('Getting the rates…');return}
+ const old=Date.now()-R.t>3*864e5,d=new Date(R.t).toLocaleDateString(LANG==='nl'?'nl-NL':'en-US',{month:'short',day:'numeric'});
+ p.innerHTML=`<span class="${old?'o':''}">${tr('Rates from')} ${d}${failed?' · offline':''}</span><br>${R.src==='er'?'<a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a>':''}`}
+const LC=converter({S:C,box:$c('crows'),name:CN,row:c=>flag(c)+who(c,CN(c)),keep:keepC,after:status,
  conv:(v,a,b)=>R&&R.r[a]&&R.r[b]?v*R.r[b]/R.r[a]:NaN,round:(c,v)=>+v.toFixed(digits(c,v)),
- fmt:(c,v)=>{if(!isFinite(v))return'–';const n=digits(c,v);return v.toLocaleString(undefined,{minimumFractionDigits:n,maximumFractionDigits:n})}});
+ fmt:(c,v)=>{if(!isFinite(v))return'–';const n=digits(c,v);return v.toLocaleString(LOC(),{minimumFractionDigits:n,maximumFractionDigits:n})}});
 $c('cadd').onclick=()=>choose({title:'Currencies',icon:BLOCKS.currency.icon,hint:'Search by country or currency',list:C.list,
- all:[...new Set([...C.list,...Object.keys(R?R.r:{})])].filter(EN.cur).map(c=>({id:c,n:EN.cur(c),html:flag(c)+who(c,EN.cur(c)),f:[c,EN.cur(c),NL.cur(c),NOFLAG.test(c)?'':EN.reg(REG[c]||c)+' '+NL.reg(REG[c]||c)].join(' ')})).sort((a,b)=>a.n.localeCompare(b.n)),
+ all:[...new Set([...C.list,...Object.keys(R?R.r:{})])].filter(EN.cur).map(c=>({id:c,n:CN(c),html:flag(c)+who(c,CN(c)),f:[c,EN.cur(c),NL.cur(c),NOFLAG.test(c)?'':EN.reg(REG[c]||c)+' '+NL.reg(REG[c]||c)].join(' ')})).sort((a,b)=>a.n.localeCompare(b.n)),
  ok:l=>{if(!l.includes(C.on))LC.select(l[0]);C.list=l;keepC();LC.rows()}});
 
 // The rates: once a day, kept on the phone for when there is no internet. A second source steps in if the first one fails.
@@ -290,7 +301,7 @@ const IN=.0254,LB=.45359237,GAL=3.785411784,UKG=4.54609,GROUPS={
  length:['Length','mm cm m km in ft mi','100',`mm|Millimeter|1e-3 cm|Centimeter|.01 m|Meter|1 km|Kilometer|1000 in|Inch|${IN} ft|Foot|.3048 yd|Yard|.9144 mi|Mile|1609.344 pt|Point|${IN/72} dm|Decimeter|.1 µm|Micrometer|1e-6 nm|Nanometer|1e-9 nmi|Nautical_mile|1852`],
  image:['Image Size','px cm in dpi','3000',`px|Pixels|1 mm|Millimeters|1e-3 cm|Centimeters|.01 m|Meters|1 in|Inches|${IN} ft|Feet|.3048 dpi|Pixels/Inch|1`],
  temp:['Temperature','°C °F','20','°C|Celsius|1 °F|Fahrenheit|'+5/9+'|'+-160/9+' K|Kelvin|1|-273.15'],
- weight:['Weight','g kg oz lb','1000',`g|Gram|1e-3 kg|Kilogram|1 oz|Ounce|${LB/16} lb|Pound|${LB} mg|Milligram|1e-6 t|Metric_ton|1000 st|Stone|${LB*14} ton|US_ton|${LB*2000} ct|Carat|2e-4`],
+ weight:['Weight','g kg oz lb','1000',`g|Gram|1e-3 kg|Kilogram|1 oz|Ounce|${LB/16} lb|Pound|${LB} mg|Milligram|1e-6 t|Metric_ton|1000 st|Stone|${LB*14} ton|US_ton|${LB*2000} ct|Carat|2e-4 ons|Dutch_ons_(100_g)|.1`],
  volume:['Volume','ml L tsp tbsp cup fl_oz gal','1000',`ml|Milliliter|1e-3 cl|Centiliter|.01 dl|Deciliter|.1 L|Liter|1 m³|Cubic_meter|1000 tsp|US_teaspoon|${GAL/768} tbsp|US_tablespoon|${GAL/256} cup|US_cup|${GAL/16} fl_oz|US_fluid_ounce|${GAL/128} pt|US_pint|${GAL/8} qt|US_quart|${GAL/4} gal|US_gallon|${GAL} UK_fl_oz|UK_fluid_ounce|${UKG/160} UK_pt|UK_pint|${UKG/8} UK_gal|UK_gallon|${UKG} in³|Cubic_inch|.016387064 ft³|Cubic_foot|28.316846592`],
  speed:['Speed','km/h mph m/s kn','100',`km/h|Kilometers_per_hour|${1/3.6} mph|Miles_per_hour|.44704 m/s|Meters_per_second|1 kn|Knot|${1852/3600} ft/s|Feet_per_second|.3048`],
  area:['Area','cm² dm² m² km² ha ft² ac','10000',`mm²|Square_millimeter|1e-6 cm²|Square_centimeter|1e-4 dm²|Square_decimeter|.01 m²|Square_meter|1 ha|Hectare|1e4 km²|Square_kilometer|1e6 in²|Square_inch|${IN*IN} ft²|Square_foot|${.3048**2} yd²|Square_yard|${.9144**2} ac|Acre|4046.8564224 mi²|Square_mile|${1609.344**2}`],
@@ -316,13 +327,13 @@ const GI={
  fuel:'<path d="M4.500 20.500V5a1.500 1.500 0 0 1 1.500-1.500h6.500A1.500 1.500 0 0 1 14 5v15.500M3 20.500h12.500M7 7h4.500v3.500H7ZM14 12.500h1.500a1.500 1.500 0 0 1 1.500 1.500v3a1.700 1.700 0 0 0 3.400 0V9L17.500 6"/>'};
 // Dutch names, only to search with
 const DUTCH={length:'lengte afstand',image:'afbeelding beeld foto resolutie ppi',temp:'temperatuur graden',weight:'gewicht massa',volume:'inhoud',speed:'snelheid',area:'oppervlakte vierkante',time:'tijd duur',data:'opslag bestandsgrootte',energy:'energie',power:'vermogen',pressure:'druk bandenspanning',fuel:'brandstof verbruik benzine',
- 'in':'duim inches','ft':'voet feet',mi:'mijl miles',nmi:'zeemijl',yd:'yards',lb:'pond pounds',oz:'ons ounces',t:'ton',ct:'karaat',tsp:'theelepel tl teaspoons',tbsp:'eetlepel el tablespoons',cup:'kop kopje cups','fl oz':'vloeibare ounce',mph:'mijl per uur','km/h':'kilometer per uur kmh','m/s':'meter per seconde',kn:'knoop knopen','m²':'vierkante meter','cm²':'vierkante centimeter','dm²':'vierkante decimeter','mm²':'vierkante millimeter','km²':'vierkante kilometer','ft²':'vierkante voet','m³':'kubieke meter kuub',s:'seconde seconden',min:'minuut minuten',h:'uur uren',d:'dag dagen',wk:'weken',yr:'jaar',kcal:'kilocalorie',hp:'paardenkracht pk','°C':'graden',dpi:'ppi resolutie','L/100km':'liter per 100','km/L':'1 op'};
-const G={};for(const k in GROUPS){const[n,on,x,u]=GROUPS[k],sp=t=>t.replace(/_/g,' ');G[k]={n,x,on:on.split(' ').map(sp),u:{}};for(const d of u.split(' ')){const[a,b,f,o]=d.split('|');G[k].u[sp(a)]={n:sp(b),inv:f[0]==='/',f:+f.replace('/',''),o:+(o||0)}}}
+ 'in':'duim inches','ft':'voet feet',mi:'mijl miles',nmi:'zeemijl',yd:'yards',lb:'pond pounds',oz:'ounces',t:'ton',ct:'karaat',tsp:'theelepel tl teaspoons',tbsp:'eetlepel el tablespoons',cup:'kop kopje cups','fl oz':'vloeibare ounce',mph:'mijl per uur','km/h':'kilometer per uur kmh','m/s':'meter per seconde',kn:'knoop knopen','m²':'vierkante meter','cm²':'vierkante centimeter','dm²':'vierkante decimeter','mm²':'vierkante millimeter','km²':'vierkante kilometer','ft²':'vierkante voet','m³':'kubieke meter kuub',s:'seconde seconden',min:'minuut minuten',h:'uur uren',d:'dag dagen',wk:'weken',yr:'jaar',kcal:'kilocalorie',hp:'paardenkracht pk','°C':'graden',dpi:'ppi resolutie','L/100km':'liter per 100','km/L':'1 op'};
+const G={};for(const k in GROUPS){const[n,on,x,u]=GROUPS[k],sp=t=>t.replace(/_/g,' ');G[k]={n:tr(n),e:n,x,on:on.split(' ').map(sp),u:{}};for(const d of u.split(' ')){const[a,b,f,o]=d.split('|');G[k].u[sp(a)]={n:tr(sp(b)),e:sp(b),inv:f[0]==='/',f:+f.replace('/',''),o:+(o||0)}}}
 const convert=(g,v,a,b)=>{const p=G[g].u[a],q=G[g].u[b],z=p.inv?p.f/v:v*p.f+p.o;return q.inv?q.f/z:(z-q.o)/q.f};
 // Settings > Decimals: that many digits after the point. Below 0.1 that many digits after the zeros: 0.0000012
-const rndU=v=>{const a=Math.abs(v);return !a||!isFinite(v)?v:a<(S.dec?.1:1)?+v.toPrecision(S.dec||1):a>=1e13?v:+v.toFixed(S.dec)};
-const fmtU=v=>{if(!isFinite(v))return'–';const a=Math.abs(v);if(a&&(a<1e-10||a>=1e13)){const[m,e]=v.toExponential(Math.max(1,S.dec)).split('e');return(+m).toLocaleString()+' × 10'+[...String(+e)].map(c=>c==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('')}
- return rndU(v).toLocaleString(undefined,{maximumFractionDigits:16})};
+const rndU=v=>{const a=Math.abs(v);return !a||!isFinite(v)?v:a<(S.dec?.1:1)?+v.toPrecision(S.dec||1):a>=1e13?v:+(v*(1+1e-12)).toFixed(S.dec)};
+const fmtU=v=>{if(!isFinite(v))return'–';const a=Math.abs(v);if(a&&(a<1e-10||a>=1e13)){const[m,e]=v.toExponential(Math.max(1,S.dec)).split('e');return(+m).toLocaleString(LOC())+' × 10'+[...String(+e)].map(c=>c==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('')}
+ return rndU(v).toLocaleString(LOC(),{maximumFractionDigits:16})};
 const exact=x=>/^-?\d+(\.\d{1,5})?$/.test(x)?typed(x):null; // an amount typed by hand stays as it was typed
 const UKEY='pocketkit-units',U=Object.assign({groups:['length','image','temp','weight','volume','speed','area'],open:['length'],g:{},im:{px:3000,m:1.5,dpi:50.8,last:'m',resample:false},v:1},read(UKEY)),keepU=()=>write(UKEY,U),LU={};
 const UV=(read(UKEY)||{v:3}).v||1;if(UV<2&&!U.groups.includes('image'))U.groups.splice(U.groups.indexOf('length')+1,0,'image');U.v=3; // new group in 0.8
@@ -335,45 +346,45 @@ const im=(v,on)=>{const o=U.im;let{px,m,dpi}=o;
 const imCommit=()=>{const S=U.g.image,o=U.im,n=im(calc(S.x),S.on),ok=x=>isFinite(x)&&x>0;if(!ok(n.px)||!ok(n.m)||!ok(n.dpi))return;
  if(S.on!=='px'){const k=S.on==='dpi'?'dpi':'m';if(Math.abs(n[k]/o[k]-1)>1e-9)o.last=k}Object.assign(o,n)};
 const IMG={neg:false,commit:imCommit,conv:(v,a,b)=>{const n=im(v,a);return b==='px'?n.px:b==='dpi'?n.dpi:n.m/G.image.u[b].f},
- round:(c,v)=>c==='px'?Math.round(v):rndU(v),own:(c,x)=>c==='px'?null:exact(x),fmt:(c,v)=>c==='px'&&isFinite(v)?Math.round(v).toLocaleString():fmtU(v)};
+ round:(c,v)=>c==='px'?Math.round(v):rndU(v),own:(c,x)=>c==='px'?null:exact(x),fmt:(c,v)=>c==='px'&&isFinite(v)?Math.round(v).toLocaleString(LOC()):fmtU(v)};
 for(const k in G){const o=U.g[k]||{},l=(o.list||[]).filter(u=>G[k].u[u]),S=U.g[k]={list:l.length?l:[...G[k].on],on:o.on,x:String(o.x)};if(!S.list.includes(S.on)){S.on=S.list[0];S.x=G[k].x}S.x=plain(calc(S.x))}
 if(UV<3&&!U.g.area.list.includes('dm²'))U.g.area.list.splice(U.g.area.list.indexOf('cm²')+1,0,'dm²'); // new in 0.11
-els.units.querySelector('.task').outerHTML='<div id="uni"><div id="ugroups"></div><div class="cft"><button class="btn" id="gadd">+ Group</button></div></div>';
+els.units.querySelector('.task').outerHTML='<div id="uni"><div id="ugroups"></div><div class="cft"><button class="btn" id="gadd">'+tr('+ Group')+'</button></div></div>';
 const UB=els.units.querySelector('#ugroups');
-function groups(){UB.innerHTML=U.groups.map(k=>`<div class="ug" data-g="${k}"><div class="ugh"><button class="grip" aria-label="Move ${G[k].n}" title="Drag to change the order"></button><button class="ugb">${svg(GI[k],'gi')}<b>${G[k].n}</b><small></small>${svg('<path d="M8 4l8 8-8 8"/>','chev')}</button></div><div class="fold"><div><div class="rows"></div><div class="ugf"><button class="btn">+ ${G[k].n} Unit</button></div></div></div></div>`).join('');
+function groups(){UB.innerHTML=U.groups.map(k=>`<div class="ug" data-g="${k}"><div class="ugh"><button class="grip" aria-label="${tr('Move')} ${G[k].n}" title="${tr('Drag to change the order')}"></button><button class="ugb">${svg(GI[k],'gi')}<b>${G[k].n}</b><small></small>${svg('<path d="M8 4l8 8-8 8"/>','chev')}</button></div><div class="fold"><div><div class="rows"></div><div class="ugf"><button class="btn">${tr(`+ ${G[k].e} Unit`)}</button></div></div></div></div>`).join('');
  for(const e of UB.children){const k=e.dataset.g,S=U.g[k],u=G[k].u,sm=e.querySelector('small');
   const L=LU[k]=converter({S,box:e.querySelector('.rows'),name:c=>u[c].n,row:c=>who(c,u[c].n),keep:keepU,neg:k==='temp',after:()=>{sm.textContent=S.list.join(', ')},
    conv:(v,a,b)=>convert(k,v,a,b),round:(c,v)=>rndU(v),own:(c,x)=>exact(x),fmt:(c,v)=>fmtU(k==='temp'?Math.round(v*1e6)/1e6||0:v),...(k==='image'?IMG:{})});
   if(k==='image'){const b=document.createElement('button');b.className='rs';b.setAttribute('role','switch');e.querySelector('.ugf').append(b);
-   const t=()=>{b.setAttribute('aria-checked',U.im.resample);b.innerHTML=`<span>Resample<small>${U.im.resample?'Pixels change':'Pixels stay the same'}</small></span><span class="sw"></span>`};t();
+   const t=()=>{b.setAttribute('aria-checked',U.im.resample);b.innerHTML=`<span>Resample<small>${tr(U.im.resample?'Pixels change':'Pixels stay the same')}</small></span><span class="sw"></span>`};t();
    b.onclick=()=>{imCommit();U.im.resample=!U.im.resample;keepU();t();L.show()}}
   L.rows();const f=()=>{const on=U.open.includes(k);e.classList.toggle('open',on);e.querySelector('.ugb').setAttribute('aria-expanded',on)};f();L.open=()=>{if(!U.open.includes(k)){U.open=flip(U.open,k,true);keepU()}f()};
   e.querySelector('.ugb').onclick=()=>{const on=!U.open.includes(k);U.open=flip(U.open,k,on);keepU();f();if(on)setTimeout(()=>{const r=e.getBoundingClientRect(),h=document.querySelector('header').offsetHeight+66,d=Math.min(r.bottom-innerHeight+14,r.top-h);if(d>0)scrollBy({top:d,behavior:'smooth'})},200)};
-  e.querySelector('.btn').onclick=()=>choose({title:G[k].n,icon:GI[k],list:S.list,all:Object.keys(u).map(c=>({id:c,html:who(c,u[c].n),f:c+' '+u[c].n})),ok:l=>{if(!l.includes(S.on))L.select(l[0]);S.list=l;keepU();L.rows()}})}}
+  e.querySelector('.btn').onclick=()=>choose({title:G[k].n,icon:GI[k],list:S.list,all:Object.keys(u).map(c=>({id:c,html:who(c,u[c].n),f:c+' '+u[c].n+' '+u[c].e})),ok:l=>{if(!l.includes(S.on))L.select(l[0]);S.list=l;keepU();L.rows()}})}}
 sortable(UB,()=>{U.groups=[...UB.children].map(e=>e.dataset.g);keepU()});
-els.units.querySelector('#gadd').onclick=()=>choose({title:'Groups',icon:BLOCKS.units.icon,list:U.groups,hint:'Search by group or unit',all:Object.keys(G).map(k=>({id:k,html:svg(GI[k],'gi')+who(G[k].n,Object.keys(G[k].u).join(', ')),f:[G[k].n,DUTCH[k],...Object.keys(G[k].u).flatMap(c=>[c,G[k].u[c].n,DUTCH[c]||''])].join(' ')})),ok:l=>{U.groups=l;keepU();T=null;groups()}});
+els.units.querySelector('#gadd').onclick=()=>choose({title:'Groups',icon:BLOCKS.units.icon,list:U.groups,hint:'Search by group or unit',all:Object.keys(G).map(k=>({id:k,html:svg(GI[k],'gi')+who(G[k].n,Object.keys(G[k].u).join(', ')),f:[G[k].n,G[k].e,DUTCH[k],...Object.keys(G[k].u).flatMap(c=>[c,G[k].u[c].n,G[k].u[c].e,DUTCH[c]||''])].join(' ')})),ok:l=>{U.groups=l;keepU();T=null;groups()}});
 
 /* ---------- Unit Price ---------- */
 // Each product: p = price, a = amount, u = unit. Products of the same kind (weight, volume, length, pieces) are compared.
-const PKEY='pocketkit-price',PU={g:['kg',1e-3],kg:['kg',1],ml:['L',1e-3],L:['L',1],pcs:['piece',1],m:['m',1],oz:['kg',LB/16],lb:['kg',LB]};
+const pu=u=>u==='pcs'&&LANG==='nl'?'st':u,PKEY='pocketkit-price',PU={g:['kg',1e-3],kg:['kg',1],ml:['L',1e-3],L:['L',1],pcs:['piece',1],m:['m',1],oz:['kg',LB/16],lb:['kg',LB]};
 let Q=read(PKEY);Q=Array.isArray(Q)&&Q.length>1?Q.map(q=>({p:plain(calc(String(q.p))),a:plain(calc(String(q.a))),u:PU[q.u]?q.u:'g'})):[{p:'0',a:'0',u:'g'},{p:'0',a:'0',u:'g'}];
-els.price.querySelector('.task').outerHTML='<div id="upr"><div class="uh"><i></i><span>Price</span><span>Amount</span><span>Unit Price</span></div><div id="urows" class="rows"></div><div class="uft"><button class="btn" id="uadd">+ Product</button><button class="btn" id="uclr">Clear</button></div></div>';
+els.price.querySelector('.task').outerHTML='<div id="upr"><div class="uh"><i></i><span>'+tr('Price')+'</span><span>'+tr('Amount')+'</span><span>'+tr('Per unit')+'</span></div><div id="urows" class="rows"></div><div class="uft"><button class="btn" id="uadd">+ Product</button><button class="btn" id="uclr">'+tr('Clear')+'</button></div></div>';
 const keepQ=()=>write(PKEY,Q),$u=id=>els.price.querySelector('#'+id);let F=[]; // F: the fields in typing order: price, amount, price, amount…
-$('pu').innerHTML=Object.keys(PU).map(u=>`<button data-u="${u}">${u}</button>`).join('');
-const money=v=>v.toLocaleString(undefined,v&&Math.abs(v)<.1?{maximumSignificantDigits:2}:{minimumFractionDigits:2,maximumFractionDigits:2});
+$('pu').innerHTML=Object.keys(PU).map(u=>`<button data-u="${u}">${pu(u)}</button>`).join('');
+const money=v=>v.toLocaleString(LOC(),v&&Math.abs(v)<.1?{maximumSignificantDigits:2}:{minimumFractionDigits:2,maximumFractionDigits:2});
 function products(){$('upr').classList.toggle('many',Q.length>2);
- $u('urows').innerHTML=Q.map((q,i)=>{const n=String.fromCharCode(65+i%26);return`<div class="ur"><b>${n}</b><button class="uf" aria-label="Price ${n}"></button><button class="uf" aria-label="Amount ${n}"></button><div class="ue"><b></b><small></small></div>${Q.length>2?`<button class="ux" aria-label="Remove ${n}" title="Remove">${svg('<path d="M5 5l14 14M19 5L5 19"/>','')}</button>`:''}</div>`}).join('');
+ $u('urows').innerHTML=Q.map((q,i)=>{const n=String.fromCharCode(65+i%26);return`<div class="ur"><b>${n}</b><button class="uf" aria-label="${tr('Price')} ${n}"></button><button class="uf" aria-label="${tr('Amount')} ${n}"></button><div class="ue"><b></b><small></small></div>${Q.length>2?`<button class="ux" aria-label="${tr('Remove')} ${n}" title="${tr('Remove')}">${svg('<path d="M5 5l14 14M19 5L5 19"/>','')}</button>`:''}</div>`}).join('');
  F=Q.flatMap((q,i)=>['p','a'].map(k=>{const S={get x(){return q[k]},set x(v){q[k]=v}},L=typer({S},S,keepQ,v=>k==='p'?+v.toFixed(2):+v.toPrecision(6));L.q=q;L.k=k;L.show=prices;L.el=$u('urows').children[i].querySelectorAll('.uf')[k==='p'?0:1];
   if(k==='a'){L.unit=()=>q.u;L.setUnit=u=>{q.u=u;keepQ();prices()}}
   const next=()=>F[F.indexOf(L)+1];L.go=()=>next()?'Next':'Done';L.next=()=>{const n=next();n?edit(n):typing(false)};L.el.onclick=()=>edit(L);return L}));
  [...$u('urows').querySelectorAll('.ux')].forEach((b,i)=>b.onclick=()=>{typing(false);Q.splice(i,1);keepQ();T=null;products()});prices()}
 function edit(L){if(T&&T!==L){const o=T;o.settle();T=L;o.show()}T=L;L.settle();if(isTyping()){L.show();setTimeout(reveal,60)}else typing(true)}
 function prices(){const on=isTyping();
- for(const L of F){const a=on&&T===L,x=L.S.x,v=calc(x),t=L.fresh?(L.k==='p'?money(v):(+v.toPrecision(6)).toLocaleString(undefined,{maximumFractionDigits:6})):typed(x);L.el.innerHTML=`<span>${isFinite(v)?t:'–'}</span>${L.k==='a'?`<small>${L.q.u}</small>`:''}`;
+ for(const L of F){const a=on&&T===L,x=L.S.x,v=calc(x),t=L.fresh?(L.k==='p'?money(v):(+v.toPrecision(6)).toLocaleString(LOC(),{maximumFractionDigits:6})):typed(x);L.el.innerHTML=`<span>${isFinite(v)?t:'–'}</span>${L.k==='a'?`<small>${pu(L.q.u)}</small>`:''}`;
   L.el.className='uf'+(a?' act':'')+(a&&L.fresh?' new':'')+(t.length>(L.k==='p'?7:6)?' s':'')+(v?'':' z')}
  const res=Q.map(q=>{const p=calc(q.p),a=calc(q.a)*PU[q.u][1];return p>0&&a>0&&isFinite(p/a)?p/a:null});
  Q.forEach((q,i)=>{const per=PU[q.u][0],peers=res.filter((v,j)=>v!==null&&PU[Q[j].u][0]===per),v=res[i],min=Math.min(...peers),cmp=v!==null&&peers.length>1,best=cmp&&v<=min*(1+1e-9),e=$u('urows').children[i],pc=Math.round((v/min-1)*100);
-  e.classList.toggle('best',best);e.querySelector('.ue b').textContent=v===null?'–':money(v);e.querySelector('.ue small').textContent=v===null?'':'per '+per+(cmp&&!best?' · +'+(pc?pc.toLocaleString():'<1')+'%':'')});
+  e.classList.toggle('best',best);e.querySelector('.ue b').textContent=v===null?'–':money(v);e.querySelector('.ue small').textContent=v===null?'':'per '+tr(per)+(cmp&&!best?' · +'+(pc?pc.toLocaleString(LOC()):'<1')+'%':'')});
  if(on&&F.includes(T))padState(T)}
 $u('uadd').onclick=()=>{if(T)T.settle();Q.push({p:'0',a:'0',u:Q[Q.length-1].u});keepQ();T=null;products();edit(F[F.length-2])};
 $u('uclr').onclick=()=>{typing(false);Q=[0,1].map(()=>({p:'0',a:'0',u:Q[0].u}));keepQ();T=null;products()};
@@ -381,24 +392,24 @@ $u('uclr').onclick=()=>{typing(false);Q=[0,1].map(()=>({p:'0',a:'0',u:Q[0].u}));
 /* ---------- Search in the whole app ---------- */
 // A number in front fills in the amount: "25 cm". What is off gets switched on when it is chosen.
 function findAll(){const on=S.order.filter(k=>!S.hidden.includes(k)),L=[];
- for(const k of [...on,...S.hidden.filter(k=>BLOCKS[k])])L.push({k:'block',id:k,a:BLOCKS[k].name,b:'',icon:BLOCKS[k].icon,off:S.hidden.includes(k),w:BLOCKS[k].name});
+ for(const k of [...on,...S.hidden.filter(k=>BLOCKS[k])])L.push({k:'block',id:k,a:BLOCKS[k].name,b:'',icon:BLOCKS[k].icon,off:S.hidden.includes(k),w:BLOCKS[k].name+' '+{currency:'currency valuta geld koers',units:'units eenheden',price:'unit price prijs vergelijken',percent:'percent procent'}[k]});
  const gs=[...U.groups,...Object.keys(G).filter(k=>!U.groups.includes(k))];
- for(const g of gs)L.push({k:'group',g,a:G[g].n,b:'Units',icon:GI[g],off:!U.groups.includes(g),w:G[g].n+' '+DUTCH[g]});
- for(const g of gs){const l=U.g[g].list;for(const id of [...l,...Object.keys(G[g].u).filter(c=>!l.includes(c))])L.push({k:'unit',g,id,a:id,b:G[g].u[id].n+' · '+G[g].n,icon:GI[g],sym:id,off:!U.groups.includes(g)||!l.includes(id),w:G[g].u[id].n+' '+(DUTCH[id]||'')})}
- for(const id of new Set([...C.list,...Object.keys(R?R.r:{}).filter(EN.cur)]))L.push({k:'cur',id,a:id,b:EN.cur(id),sym:id,off:!C.list.includes(id),w:[EN.cur(id),NL.cur(id),NOFLAG.test(id)?'':EN.reg(REG[id]||id)+' '+NL.reg(REG[id]||id),{EUR:'€',USD:'$',GBP:'£',JPY:'¥'}[id]||''].join(' ')});
+ for(const g of gs)L.push({k:'group',g,a:G[g].n,b:tr('Units'),icon:GI[g],off:!U.groups.includes(g),w:G[g].n+' '+G[g].e+' '+DUTCH[g]});
+ for(const g of gs){const l=U.g[g].list;for(const id of [...l,...Object.keys(G[g].u).filter(c=>!l.includes(c))])L.push({k:'unit',g,id,a:id,b:G[g].u[id].n+' · '+G[g].n,icon:GI[g],sym:id,off:!U.groups.includes(g)||!l.includes(id),w:G[g].u[id].n+' '+G[g].u[id].e+' '+(DUTCH[id]||'')})}
+ for(const id of new Set([...C.list,...Object.keys(R?R.r:{}).filter(EN.cur)]))L.push({k:'cur',id,a:id,b:CN(id),sym:id,off:!C.list.includes(id),w:[EN.cur(id),NL.cur(id),NOFLAG.test(id)?'':EN.reg(REG[id]||id)+' '+NL.reg(REG[id]||id),{EUR:'€',USD:'$',GBP:'£',JPY:'¥'}[id]||''].join(' ')});
  return L}
 let FA=[],FR=[],FN=null,FT=''; // FN: the amount, FT: how it was typed
 // the amount in front: 25, 2.5, 2,5, -5, 1/3, 1 1/2, 1½, 6 x 330
 function amountIn(t){t=t.replace(/[¼-¾⅐-⅞]/g,c=>' '+c.normalize('NFKD').replace('⁄','/')).trim();
- const n='\\d+(?:[.,]\\d+)?',m=t.match(new RegExp(`^(-?)((?:\\d+\\s+(?=\\d+\\s*/))?${n}(?:\\s*[/÷x×*+]\\s*${n})*)(?![\\d.,])\\s*(.*)$`,'i'));if(!m)return[null,'',t];
- const v=calc(m[2].replace(/,/g,'.').replace(/(\d)\s+(\d+\s*\/)/,'$1+$2').replace(/\s/g,'').replace(/[/]/g,'÷').replace(/[x*]/gi,'×'))*(m[1]?-1:1);
+ const n='\\d+(?:[.,]\\d+)*',m=t.match(new RegExp(`^(-?)((?:\\d+\\s+(?=\\d+\\s*/))?${n}(?:\\s*[/÷x×*+]\\s*${n})*)(?![\\d.,])\\s*(.*)$`,'i'));if(!m)return[null,'',t];
+ const v=calc(m[2].replace(/\d[\d.,]*/g,x=>{const[th,de]=S.num==='us'?[',','.']:['.',','];return new RegExp(`^[1-9]\\d{0,2}(\\${th}\\d{3})+(\\${de}\\d+)?$`).test(x)?x.split(th).join('').replace(de,'.'):x.replace(/,/g,'.')}).replace(/(\d)\s+(\d+\s*\/)/,'$1+$2').replace(/\s/g,'').replace(/[/]/g,'÷').replace(/[x*]/gi,'×'))*(m[1]?-1:1);
  return isFinite(v)?[plain(v),(m[1]+m[2]).replace(/\s*([x×*+])\s*/gi,(a,o)=>' '+(o==='+'?o:'×')+' '),m[3]]:[null,'',t]}
 function find(){const a=amountIn($('fq').value);FN=a[0];FT=/[/ ×+]/.test(a[1])?a[1]:FN&&(FN[0]==='-'?'-':'')+typed(FN.replace('-',''));const raw=a[2].trim(),q0=bare(raw);
  if(!q0)FR=FA.filter(i=>FN?i.k==='unit'&&!i.off||i.k==='cur'&&!i.off:i.k==='block'||i.k==='group'&&!i.off);
  else{const score=(i,q)=>{const w=bare(i.w),y=i.sym?bare(i.sym):'';return(i.sym===raw?0:y===q?1:w===q?1.5:y&&y.startsWith(q)?2:w.split(/[\s(]+/).some(x=>x.startsWith(q))||w.startsWith(q)?3:q.length>1&&(w.includes(q)||y.includes(q))?4:9)+(i.off?.4:0)};
   const qs=[q0,...(q0.length>3?[/s$/,/en$/,/es$/].filter(e=>e.test(q0)).map(e=>q0.replace(e,'')):[])]; // plurals: cups, liters, mijlen
   FR=FA.filter(i=>!FN||i.sym).map(i=>[Math.min(...qs.map((q,n)=>score(i,q)+(n?.1:0))),i]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).slice(0,40)}
- $('flist').innerHTML=FR.map((i,n)=>`<button class="p" data-n="${n}">${i.k==='cur'?flag(i.id):`<span class="gi">${svg(i.icon,'')}</span>`}<span class="who"><b>${FN&&i.sym?FT+' ':''}${i.a}</b>${i.b||i.off?`<small>${i.b}${i.off?(i.b?' · ':'')+'off':''}</small>`:''}</span></button>`).join('')||'<p class="hint" style="padding:12px">Nothing found.</p>';$('flist').scrollTop=0}
+ $('flist').innerHTML=FR.map((i,n)=>`<button class="p" data-n="${n}">${i.k==='cur'?flag(i.id):`<span class="gi">${svg(i.icon,'')}</span>`}<span class="who"><b>${FN&&i.sym?FT+' ':''}${i.a}</b>${i.b||i.off?`<small>${i.b}${i.off?(i.b?' · ':'')+tr('off'):''}</small>`:''}</span></button>`).join('')||'<p class="hint" style="padding:12px">'+tr('Nothing found.')+'</p>';$('flist').scrollTop=0}
 function go(i){$('fq').blur();$('fwin').close();document.activeElement.blur();const k=i.k==='block'?i.id:i.k==='cur'?'currency':'units';
  if(S.hidden.includes(k)){S.hidden=flip(S.hidden,k,false);draw()}S.open=flip(S.open,k,true);save();fold(k);let L=null;
  if(i.g){if(!U.groups.includes(i.g)){U.groups.push(i.g);keepU();T=null;groups()}L=LU[i.g];L.open()}else if(i.k==='cur')L=LC;
