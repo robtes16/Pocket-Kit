@@ -129,7 +129,7 @@ dialog h3{line-height:1.2}.srow{display:flex;align-items:center;justify-content:
 <dialog id="fwin" aria-label="Search"><div id="fbar"><input id="fq" type="text" placeholder="Search, for example 1/3 cup" aria-label="Search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button class="btn" id="fx">Cancel</button></div><div id="flist"></div></dialog>
 <div id="pad" role="group" aria-label="Keypad"><div id="pu" hidden></div><div id="pk"></div></div>
 <script>
-const VERSION='0.17 beta',KEY='pocketkit-settings',$=id=>document.getElementById(id);
+const VERSION='0.18 beta',KEY='pocketkit-settings',$=id=>document.getElementById(id);
 // One entry per block. "body" is what shows when the block is unfolded.
 const BLOCKS={
  currency:{name:'Currency',icon:'<path d="M18.5 6.2A7.5 7.5 0 1 0 18.5 17.8M3 10h10M3 14h10"/>',body:''},
@@ -262,7 +262,8 @@ function typing(on){if(isTyping()===on)return;document.body.classList.toggle('ty
 // The amount that is being typed always stays in view.
 function reveal(){const e=document.querySelector('.act');if(!e)return;const g=e.closest('.ug'),c=g||e.closest('.block'),l=c.querySelector('.rows,.form'),y=x=>x.getBoundingClientRect(),
   top=$('pad').getBoundingClientRect().top-10,bar=document.querySelector('header').offsetHeight,head=bar+(g?108:60),r=y(e);
- let d=Math.max(0,Math.min(y(l).bottom-top,y(c).top-bar-(g?56:8)));if(r.bottom-d>top)d=r.bottom-top;if(r.top-d<head)d=r.top-head;
+ let d=Math.max(0,Math.min(y(l).bottom-top,y(c).top-bar-(g?56:8)));const m=c.querySelector('.res .m');if(m)d=Math.max(d,Math.min(y(m).bottom+4-top,r.top-head)); // the main result of a block with fields
+ if(r.bottom-d>top)d=r.bottom-top;if(r.top-d<head)d=r.top-head;
  if(Math.abs(d)>1)scrollBy({top:d,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 addEventListener('keydown',e=>{if(!isTyping()||!T||e.metaKey||e.ctrlKey||document.querySelector('dialog[open]'))return;
  const k={Enter:'go','=':'go',Backspace:'del',Delete:'C','*':'×',x:'×','/':'÷','-':'−','+':'+',',':'.','.':'.'}[e.key]||(/^\d$/.test(e.key)?e.key:'');
@@ -451,8 +452,8 @@ form('tip',{bill:'50',tip:'10',n:'2'},()=>fr('bill','Bill')+fr('tip','Tip')+fr('
 
 const KM=1.609344;
 form('trip',{km:'100',use:'6',price:'2',euse:'18',eprice:'0.4',speed:'90',_type:'fuel',_ret:false,_d:'km',_u:'l',_e:'k'},D=>{const e=D._type==='el';return`<div class="seg" role="group"><button data-o="_type" data-v="fuel" aria-pressed="${!e}">${tr('Fuel car')}</button><button data-o="_type" data-v="el" aria-pressed="${e}">${tr('Electric')}</button></div>`
- +fr('km','Distance')+`<button class="fr" role="switch" data-t="_ret" aria-checked="${D._ret}"><span>${tr('Round trip')}</span><span class="sw"></span></button>`+(e?fr('euse','Consumption')+fr('eprice','Price'):fr('use','Consumption')+fr('price','Price'))+fr('speed','Average speed')
- +`<div class="res">${rr('cost','Cost',1)}${rr('used',e?'Electricity':'Fuel needed')}${rr('time','Travel time')}${rr('per',D._d==='mi'?'Cost per mile':'Cost per km')}</div>`},
+ +fr('km','Distance')+`<button class="fr" role="switch" data-t="_ret" aria-checked="${D._ret}"><span>${tr('Round trip')}</span><span class="sw"></span></button>`+(e?fr('euse','Consumption')+fr('eprice','Price'):fr('use','Consumption')+fr('price','Price'))
+ +`<div class="res">${rr('cost','Cost',1)}${rr('used',e?'Electricity':'Fuel needed')}${rr('per',D._d==='mi'?'Cost per mile':'Cost per km')}</div>`+fr('speed','Average speed')+`<div class="res">${rr('time','Travel time')}</div>`},
  {km:{o:'_d',u:()=>[['km','km'],['mi',tr('miles')]]},use:{o:'_u',u:()=>[['l','L/100km'],['k','km/L'],['m','mpg (US)']]},euse:{o:'_e',u:()=>[['k','kWh/100km'],['i','km/kWh']]},price:{s:()=>tr('per')+' L'},eprice:{s:()=>tr('per')+' kWh'},speed:{s:D=>D._d==='mi'?'mph':'km/h'}},
  (v,D)=>{const d=v.km*(D._ret?2:1),km=d*(D._d==='mi'?KM:1),e=D._type==='el',u=e?(D._e==='k'?km*v.euse/100:km/v.euse):D._u==='l'?km*v.use/100:D._u==='k'?km/v.use:km/KM/v.use*GAL,c=u*(e?v.eprice:v.price);return{cost:fm(c),used:num(u)+(isFinite(u)?e?' kWh':' L':''),time:dur(d/v.speed*3600),per:fm(c/d)}});
 
