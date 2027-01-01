@@ -157,7 +157,7 @@ dialog h3{line-height:1.2}.srow{display:flex;align-items:center;justify-content:
 <dialog id="pick" aria-labelledby="pt"><h2 id="pt"></h2><input id="q" type="text" aria-label="Search" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><div id="plist"></div><div class="e"><button class="pill" id="pcancel">Cancel</button><button class="pill cta" id="pok">OK</button></div></dialog>
 <dialog id="fwin" aria-label="Search"><div id="fbar"><input id="fq" type="text" placeholder="Search, for example 1/3 cup" aria-label="Search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button class="btn" id="fx">Cancel</button></div><div id="flist"></div></dialog>
 <script>
-const VERSION='0.40 beta',KEY='pocketkit-settings',$=id=>document.getElementById(id);
+const VERSION='0.41 beta',KEY='pocketkit-settings',$=id=>document.getElementById(id);
 // One entry per block. "body" is what shows when the block is unfolded.
 const BLOCKS={
  currency:{name:'Currency',icon:'<path d="M18.5 6.2A7.5 7.5 0 1 0 18.5 17.8M3 10h10M3 14h10"/>',body:''},
@@ -322,7 +322,7 @@ function converter({S,box,name,row,conv,fmt,round,keep,neg,after,commit,own}){
  let moved=false;
  box.addEventListener('pointerdown',e=>{const v=e.target.closest('.val');moved=false;if(!v||e.button)return;const el=v.parentNode,c=el.dataset.c,id=e.pointerId,x0=e.clientX,y0=e.clientY;let from,step;
   const move=m=>{if(m.pointerId!==id)return;const dx=m.clientX-x0;
-   if(!moved){if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(m.clientY-y0))return;const a=amount(c);if(!isFinite(a))return;moved=true;C.used=true;L.select(c);step=10**(Math.floor(Math.log10(Math.max(Math.abs(a),10)))-1);from=Math.round(a/step);el.classList.add('scrub')}
+   if(!moved){if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(m.clientY-y0))return;const a=amount(c);if(!isFinite(a))return;moved=true;C.used=true;L.select(c);step=10**(Math.floor(Math.log10(Math.abs(a)>=1||!a?Math.max(Math.abs(a),10):Math.abs(a)))-1);from=Math.round(a/step);el.classList.add('scrub')}
    const n=from+Math.trunc((dx-Math.sign(dx)*8)/7);S.x=plain((neg?n:Math.max(0,n))*step);L.fresh=true;L.show()};
   const end=m=>{if(m.pointerId!==id)return;removeEventListener('pointermove',move);removeEventListener('pointerup',end);removeEventListener('pointercancel',end);if(moved){el.classList.remove('scrub');keep();L.show()}};
   addEventListener('pointermove',move);addEventListener('pointerup',end);addEventListener('pointercancel',end)});
@@ -743,11 +743,13 @@ FORMS.cook=KL.show;KL.show.all=cook;
  const text=(e,y)=>{let s=e;if(e.matches('.crow .val'))s=e.querySelector('.num b');else if(e.matches('.res div'))s=e.querySelector('b');else if(e.matches('.ue'))s=e.querySelector('b');else if(e.matches('.uf'))s=e.querySelector('span');
   let l=s.innerText.split('\n').map(t=>t.trim()).filter(Boolean);if(e.matches('.pr.two')){const r=s.getBoundingClientRect();return num_(l[y<r.top+r.height/2?0:l.length-1]||'')}return num_(l[0]||'')};
  const sc=$('sc');sc.addEventListener('pointerdown',e=>{off();const t=e.target.closest('.crow .val,.res div,.pr,.ue,.uf');if(!t||e.button)return;x0=e.clientX;y0=e.clientY;el=t;tm=setTimeout(()=>{ready=true;t.classList.add('hold')},480)});
- sc.addEventListener('pointermove',e=>{if(el&&Math.hypot(e.clientX-x0,e.clientY-y0)>8)off()});sc.addEventListener('pointercancel',off);
+ sc.addEventListener('pointermove',e=>{if(el&&!ready&&Math.hypot(e.clientX-x0,e.clientY-y0)>8)off()});sc.addEventListener('pointercancel',off);
+ // once the blue line is there a finger that moves a little must not drag the amount or the page
+ addEventListener('pointermove',e=>{if(ready)e.stopImmediatePropagation()},true);sc.addEventListener('touchmove',e=>{if(ready&&e.cancelable)e.preventDefault()},{passive:false});
  const done=async()=>{if(!el||!ready)return off();const v=text(el,y0);off();skip=true;setTimeout(()=>skip=false,400);if(!v||v==='–')return;
   let ok=true;try{await navigator.clipboard.writeText(v)}catch{const a=document.createElement('textarea');a.value=v;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch{ok=false}a.remove()}
   const t=$('toast');t.textContent=ok?tr('Copied')+': '+v:tr('Copying did not work.');t.classList.add('on');clearTimeout(t.t);t.t=setTimeout(()=>t.classList.remove('on'),1500)};
- sc.addEventListener('pointerup',e=>{if(e.pointerType!=='touch')done()});sc.addEventListener('touchend',done);
+ sc.addEventListener('pointerup',e=>{if(e.pointerType!=='touch')done()});sc.addEventListener('touchend',e=>{if(ready&&e.cancelable)e.preventDefault();done()},{passive:false});sc.addEventListener('contextmenu',e=>{if(el)e.preventDefault()});
  document.addEventListener('click',e=>{if(skip){skip=false;e.stopPropagation();e.preventDefault()}},true)}
 
 /* ---------- Clock ---------- */
