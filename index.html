@@ -15,20 +15,22 @@
 :root.mid{--orange:#5e3600;--green:#0b4520;--red:#8c0f0a}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
+/* the bar stands still, only what is below it scrolls: on the iPhone it disappeared while dragging past the end */
+body{position:fixed;inset:0;display:flex;flex-direction:column;overflow:hidden}#sc{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
 body{margin:0;color:var(--ink);font:16px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%;user-select:none;-webkit-user-select:none}
 button{font:inherit;color:inherit;margin:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 :focus-visible{outline:2px solid #378ef0;outline-offset:1px}
 svg{display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .blk{--r:11px;border-radius:var(--r);background:linear-gradient(var(--top),transparent 60px),var(--gb);box-shadow:inset 0 1px 0 var(--hi),1px 2px 3px var(--shade)}
 
-header{position:sticky;top:0;z-index:3;background:linear-gradient(#e8721f,#cf530d);color:#fff;box-shadow:0 1px 3px var(--shade);padding:env(safe-area-inset-top) max(10px,env(safe-area-inset-right)) 0 max(10px,env(safe-area-inset-left))}
+header{position:relative;flex:none;z-index:3;background:linear-gradient(#e8721f,#cf530d);color:#fff;box-shadow:0 1px 3px var(--shade);padding:env(safe-area-inset-top) max(10px,env(safe-area-inset-right)) 0 max(10px,env(safe-area-inset-left))}
 .bar{display:flex;align-items:center;height:52px;max-width:620px;margin:auto;padding:0 2px 0 8px}
 h1{flex:1;margin:0;font-size:20px;font-weight:700}
 #gear,#find{width:44px;height:44px;border-radius:8px;display:grid;place-items:center}@media(hover:hover){#gear:hover,#find:hover{background:#fff3}}header :focus-visible{outline-color:#fff}#find svg{width:23px;stroke-width:2.6}#gear svg{width:23px;fill:currentColor;stroke:none}
 
 main{max-width:640px;margin:auto;padding:10px max(10px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));display:grid;gap:10px}
-.block{scroll-margin:calc(62px + env(safe-area-inset-top)) 0 calc(14px + env(safe-area-inset-bottom))}
-.block h2{position:sticky;top:calc(52px + env(safe-area-inset-top));z-index:2;margin:0;padding:5px;font-size:18px;border-radius:var(--r);background:linear-gradient(var(--top),transparent 60px),var(--gb);box-shadow:inset 0 1px 0 var(--hi)}
+.block{scroll-margin:10px 0 calc(14px + env(safe-area-inset-bottom))}
+.block h2{position:sticky;top:0;z-index:2;margin:0;padding:5px;font-size:18px;border-radius:var(--r);background:linear-gradient(var(--top),transparent 60px),var(--gb);box-shadow:inset 0 1px 0 var(--hi)}
 .head{width:100%;min-height:46px;display:flex;align-items:center;gap:12px;padding:0 11px 0 10px;border-radius:7px;text-align:left;font-weight:700}@media(hover:hover){.head:hover{background:var(--hov)}}
 .chev{flex:none;width:13px;margin:0 3px 0 auto;stroke-width:2.6;opacity:.85;transition:transform .16s}[aria-expanded=true]>.chev{transform:rotate(90deg)}
 .sym{flex:none;width:25px}
@@ -72,7 +74,7 @@ dialog h3{line-height:1.2}.srow{display:flex;align-items:center;justify-content:
 #chint{margin:2px 4px 0;font-size:13.5px;color:var(--dim)}
 /* Units */
 .ug{background:var(--tk);border-radius:8px}.ug.drag{outline:2px solid var(--blue);outline-offset:-2px}
-.ugh{display:flex;align-items:center;position:sticky;top:calc(108px + env(safe-area-inset-top));z-index:1;background:var(--gb)}.ugh::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--tk);border-radius:8px}.open>.ugh::before{border-radius:8px 8px 0 0}.ugh .grip{width:40px}
+.ugh{display:flex;align-items:center;position:sticky;top:56px;z-index:1;background:var(--gb)}.ugh::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--tk);border-radius:8px}.open>.ugh::before{border-radius:8px 8px 0 0}.ugh .grip{width:40px}
 .ugb{flex:1;display:flex;align-items:center;gap:12px;height:48px;padding:0 15px 0 2px;border-radius:8px;text-align:left}.ugb b{flex:none}.ugb .gi,.p .gi{flex:none;width:22px;stroke-width:1.7}.ugb small{flex:1;font-size:13px;color:var(--dim);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ugb .chev{margin:0}.ugb[aria-expanded=true] small{visibility:hidden}
 @media(hover:hover){.ugb:hover{background:var(--hov)}}
 .ug .rows{margin:0 6px 6px}.ug .crow .val,.ug .crow .grip{height:50px}.ug .crow .grip{width:36px;background-position:50% 21px,50% 27px}.ug .num b{font-size:20px}.ug .num b.s{font-size:17px}.ug .num b.xs{font-size:13px}
@@ -127,7 +129,7 @@ dialog h3{line-height:1.2}.srow{display:flex;align-items:center;justify-content:
 .shh{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:22px;margin:2px 6px 8px;font-size:14px;color:var(--dim)}.shh .r{color:var(--red)}.shh .btn{min-height:38px;color:var(--ink)}.shf{display:grid;gap:8px 7px;margin-bottom:8px}.sf>span{display:block;margin:0 0 3px 4px;font-size:13.5px;color:var(--dim);white-space:nowrap}.sf .uf{width:100%}.uf.by span{color:var(--green)}.sf .uf small{font-size:13px}
 </style></head><body>
 <header><div class="bar"><h1>Pocket Kit</h1><button id="find" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500l5 5"/></svg></button><button id="gear" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M10.0 4.7L10.0 1.8L14.0 1.8L14.0 4.7L15.7 5.4L17.8 3.4L20.6 6.2L18.6 8.3L19.3 10.0L22.2 10.0L22.2 14.0L19.3 14.0L18.6 15.7L20.6 17.8L17.8 20.6L15.7 18.6L14.0 19.3L14.0 22.2L10.0 22.2L10.0 19.3L8.3 18.6L6.2 20.6L3.4 17.8L5.4 15.7L4.7 14.0L1.8 14.0L1.8 10.0L4.7 10.0L5.4 8.3L3.4 6.2L6.2 3.4L8.3 5.4ZM12 8.4a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2Z"/></svg></button></div></header>
-<main id="blocks"></main>
+<div id="sc"><main id="blocks"></main></div>
 <dialog id="set" aria-labelledby="st"><h2 id="st">Settings</h2><div id="sbody">
 <div class="blk" id="sblk"><h3><button class="head" id="sbt" aria-controls="sbf">Blocks<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg></button></h3><div class="fold" id="sbf"><div><div id="items"></div></div></div></div>
 <div class="blk"><h3>Language</h3><div class="srow"><span>App</span><div class="seg" id="lang" role="group" aria-label="App"><button data-v="en">English</button><button data-v="nl">Nederlands</button></div></div><div class="srow"><span>Numbers</span><div class="seg" id="num" role="group" aria-label="Numbers"><button data-v="eu">1.234,56</button><button data-v="us">1,234.56</button></div></div></div>
@@ -141,7 +143,7 @@ dialog h3{line-height:1.2}.srow{display:flex;align-items:center;justify-content:
 <dialog id="fwin" aria-label="Search"><div id="fbar"><input id="fq" type="text" placeholder="Search, for example 1/3 cup" aria-label="Search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button class="btn" id="fx">Cancel</button></div><div id="flist"></div></dialog>
 <div id="pad" role="group" aria-label="Keypad"><div id="pu" hidden></div><div id="pk"></div></div>
 <script>
-const VERSION='0.28 beta',KEY='pocketkit-settings',$=id=>document.getElementById(id);
+const VERSION='0.29 beta',KEY='pocketkit-settings',$=id=>document.getElementById(id);
 // One entry per block. "body" is what shows when the block is unfolded.
 const BLOCKS={
  currency:{name:'Currency',icon:'<path d="M18.5 6.2A7.5 7.5 0 1 0 18.5 17.8M3 10h10M3 14h10"/>',body:''},
@@ -309,7 +311,7 @@ function reveal(){const e=document.querySelector('.act');if(!e)return;const g=e.
  let d=Math.max(0,Math.min(y(l).bottom-top,y(c).top-bar-(g?56:8)));const m=c.querySelector('.res .m');if(m)d=Math.max(d,Math.min(y(m).bottom+4-top,r.top-head)); // the main result of a block with fields
  const sf=c.querySelector('.shf');if(sf)d=Math.min(y(sf).bottom+2-top,y(c.querySelector('.shd')).top-bar-56); // Shapes: the drawing stays in view
  if(r.bottom-d>top)d=r.bottom-top;if(r.top-d<head)d=r.top-head;
- if(Math.abs(d)>1)scrollBy({top:d,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+ if(Math.abs(d)>1)$('sc').scrollBy({top:d,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 addEventListener('keydown',e=>{if(!isTyping()||!T||e.metaKey||e.ctrlKey||document.querySelector('dialog[open]'))return;
  const k={Enter:'go','=':'go',Backspace:'del',Delete:'C','*':'×',x:'×','/':'÷','-':'−','+':'+',',':'.','.':'.'}[e.key]||(/^\d$/.test(e.key)?e.key:'');
  if(e.key==='Escape')typing(false);else if(k){e.preventDefault();T.key(k)}});
@@ -438,7 +440,7 @@ function groups(){UB.innerHTML=U.groups.map(k=>`<div class="ug" data-g="${k}"><d
    const t=()=>{b.setAttribute('aria-checked',U.im.resample);b.innerHTML=`<span>Resample<small>${tr(U.im.resample?'Pixels change':'Pixels stay the same')}</small></span><span class="sw"></span>`};t();
    b.onclick=()=>{imCommit();U.im.resample=!U.im.resample;keepU();t();L.show()}}
   L.rows();const f=()=>{const on=U.open.includes(k);e.classList.toggle('open',on);e.querySelector('.ugb').setAttribute('aria-expanded',on)};f();L.open=()=>{if(!U.open.includes(k)){U.open=flip(U.open,k,true);keepU()}f()};
-  e.querySelector('.ugb').onclick=()=>{const on=!U.open.includes(k);U.open=flip(U.open,k,on);keepU();f();if(on)setTimeout(()=>{const r=e.getBoundingClientRect(),h=document.querySelector('header').offsetHeight+66,d=Math.min(r.bottom-innerHeight+14,r.top-h);if(d>0)scrollBy({top:d,behavior:'smooth'})},200)};
+  e.querySelector('.ugb').onclick=()=>{const on=!U.open.includes(k);U.open=flip(U.open,k,on);keepU();f();if(on)setTimeout(()=>{const r=e.getBoundingClientRect(),h=document.querySelector('header').offsetHeight+66,d=Math.min(r.bottom-innerHeight+14,r.top-h);if(d>0)$('sc').scrollBy({top:d,behavior:'smooth'})},200)};
   e.querySelector('.btn').onclick=()=>choose({title:G[k].n,icon:GI[k],list:S.list,all:Object.keys(u).map(c=>({id:c,html:who(c,u[c].n),f:c+' '+u[c].n+' '+u[c].e})),ok:l=>{if(!l.includes(S.on))L.select(l[0]);S.list=l;keepU();L.rows()}})}}
 sortable(UB,()=>{U.groups=[...UB.children].map(e=>e.dataset.g);keepU()});
 els.units.querySelector('#gadd').onclick=()=>choose({title:'Groups',icon:BLOCKS.units.icon,list:U.groups,hint:'Search by group or unit',all:Object.keys(G).map(k=>({id:k,html:svg(GI[k],'gi')+who(G[k].n,Object.keys(G[k].u).join(', ')),f:[G[k].n,G[k].e,DUTCH[k],...Object.keys(G[k].u).flatMap(c=>[c,G[k].u[c].n,G[k].u[c].e,DUTCH[c]||''])].join(' ')})),ok:l=>{U.groups=l;keepU();T=null;groups()}});
@@ -651,7 +653,7 @@ function go(i){$('fq').blur();$('fwin').close();document.activeElement.blur();co
  if(S.hidden.includes(k)){S.hidden=flip(S.hidden,k,false);draw()}S.open=flip(S.open,k,true);save();fold(k);let L=null;
  if(i.g){if(!U.groups.includes(i.g)){U.groups.push(i.g);keepU();T=null;groups()}L=LU[i.g];L.open()}else if(i.k==='cur')L=LC;
  if(i.sym){if(!L.S.list.includes(i.id)){L.S.list.push(i.id);L.keep();L.rows()}if(T&&T!==L)T.settle();T=L;L.select(i.id);if(FN){L.S.x=FN;L.keep()}typing(true);L.show();setTimeout(reveal,520)}
- else setTimeout(()=>{const e=i.g?UB.querySelector(`[data-g="${i.g}"]`):els[k],h=document.querySelector('header').offsetHeight+(i.g?56:10);scrollBy({top:e.getBoundingClientRect().top-h,behavior:'smooth'})},240)}
+ else setTimeout(()=>{const e=i.g?UB.querySelector(`[data-g="${i.g}"]`):els[k],h=document.querySelector('header').offsetHeight+(i.g?56:10);$('sc').scrollBy({top:e.getBoundingClientRect().top-h,behavior:'smooth'})},240)}
 $('find').onclick=()=>{typing(false);FA=findAll();$('fq').value='';find();$('fwin').showModal();$('fq').focus()};
 $('fq').oninput=find;$('fq').onkeydown=e=>{if(e.key==='Enter'&&FR[0]&&$('fq').value.trim()){e.preventDefault();e.stopPropagation();go(FR[0])}};
 $('flist').onclick=e=>{const b=e.target.closest('.p');if(b)go(FR[+b.dataset.n])};
@@ -660,7 +662,7 @@ $('fwin').addEventListener('click',e=>{if(e.target===$('fwin')){const r=$('fwin'
 
 // A fresh start, or 10 minutes without a touch: all blocks folded. Not after the reload for a new version.
 const IDLE=6e5;let used=Date.now();
-function foldAll(){if(!S.open.length)return;typing(false);S.open=[];save();for(const k in els)fold(k);scrollTo(0,0)}
+function foldAll(){if(!S.open.length)return;typing(false);S.open=[];save();for(const k in els)fold(k);$('sc').scrollTop=0}
 const idle=()=>{if(!document.hidden&&Date.now()-used>=IDLE){foldAll();used=Date.now()}};
 for(const t of['pointerdown','keydown','wheel'])addEventListener(t,()=>{idle();used=Date.now()},{capture:true,passive:true});
 document.addEventListener('visibilitychange',idle);addEventListener('pageshow',idle);setInterval(idle,15e3);
