@@ -50,6 +50,9 @@ dialog h2{margin:2px 8px 12px;font-size:18px}dialog .blk{padding:10px 9px 9px;ma
 #tint::-webkit-slider-runnable-track{height:12px;border-radius:6px;border:1px solid var(--edge);background:linear-gradient(90deg,#000,#f0f0f0)}#tint::-moz-range-track{height:10px;border-radius:6px;border:1px solid var(--edge);background:linear-gradient(90deg,#000,#f0f0f0)}
 #tint::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-9px;border-radius:50%;border:3px solid #fff;background:rgb(var(--g) var(--g) var(--g));box-shadow:0 0 0 1px #0006,0 1px 4px #0008}#tint::-moz-range-thumb{width:22px;height:22px;border-radius:50%;border:3px solid #fff;background:rgb(var(--g) var(--g) var(--g));box-shadow:0 0 0 1px #0006}
 #tval{width:30px;text-align:right;font-variant-numeric:tabular-nums;color:var(--dim)}
+dialog h3{line-height:1.2}.srow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 6px 2px;font-weight:600}.srow small{display:block;font-size:12.5px;font-weight:400;color:var(--dim)}
+#dec{flex:none;display:grid;grid-template-columns:repeat(5,40px);background:var(--tk);border:1px solid var(--fline);border-radius:8px;overflow:hidden}#dec button{height:40px;font-weight:600}#dec button[aria-pressed=true]{background:var(--blue);color:#fff}
+@media(hover:hover){#dec button:not([aria-pressed=true]):hover{background:var(--hov)}}
 #ver{margin:2px 8px 14px;font-size:14px;color:var(--dim)}
 .e{display:flex;justify-content:flex-end;gap:10px;padding:0 2px 2px}
 .pill{min-width:92px;height:44px;border:2px solid var(--edge);border-radius:22px;padding:0 20px;font-weight:600}@media(hover:hover){.pill:hover{background:var(--hov)}}.cta{background:var(--blue);border-color:var(--blue);color:#fff}@media(hover:hover){.cta:hover{background:#2a86f5;border-color:#2a86f5}}
@@ -109,13 +112,14 @@ dialog h2{margin:2px 8px 12px;font-size:18px}dialog .blk{padding:10px 9px 9px;ma
 <main id="blocks"></main>
 <dialog id="set" aria-labelledby="st"><h2 id="st">Settings</h2>
 <div class="blk"><h3>Blocks</h3><div id="items"></div></div>
+<div class="blk"><h3>Units</h3><div class="srow"><span>Decimals<small id="dex"></small></span><div id="dec" role="group" aria-label="Decimals"><button data-d="0">0</button><button data-d="1">1</button><button data-d="2">2</button><button data-d="3">3</button><button data-d="4">4</button></div></div></div>
 <div class="blk"><h3>Color Theme</h3><div id="theme"><button class="btn" id="auto" title="Follow light and dark of the iPhone">Auto</button><input type="range" id="tint" min="0" max="240" step="1" aria-label="Tint"><span id="tval"></span></div></div>
 <p id="ver"></p><div class="e"><button class="pill" id="cancel">Cancel</button><button class="pill cta" id="ok">OK</button></div></dialog>
 <dialog id="pick" aria-labelledby="pt"><h2 id="pt"></h2><input id="q" type="text" aria-label="Search" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><div id="plist"></div><div class="e"><button class="pill" id="pcancel">Cancel</button><button class="pill cta" id="pok">OK</button></div></dialog>
 <dialog id="fwin" aria-label="Search"><div id="fbar"><input id="fq" type="text" placeholder="Search, for example 1/3 cup" aria-label="Search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button class="btn" id="fx">Cancel</button></div><div id="flist"></div></dialog>
 <div id="pad" role="group" aria-label="Keypad"><div id="pu" hidden></div><div id="pk"></div></div>
 <script>
-const VERSION='0.13 beta',KEY='pocketkit-settings',$=id=>document.getElementById(id);
+const VERSION='0.14 beta',KEY='pocketkit-settings',$=id=>document.getElementById(id);
 // One entry per block. "body" is what shows when the block is unfolded.
 const BLOCKS={
  currency:{name:'Currency',icon:'<path d="M18.5 6.2A7.5 7.5 0 1 0 18.5 17.8M3 10h10M3 14h10"/>',body:''},
@@ -124,7 +128,7 @@ const BLOCKS={
  percent:{name:'Percent',icon:'<path d="M18.500 5.500l-13 13"/><circle cx="7" cy="7" r="2.700"/><circle cx="17" cy="17" r="2.700"/>',body:'<p class="hint">Percent calculation will go here.</p>'}
 };
 const svg=(d,c)=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
-let S={order:[],hidden:[],open:[],g:16,dk:16,auto:false};
+let S={order:[],hidden:[],open:[],g:16,dk:16,auto:false,dec:2};
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o)for(const k in S)if(typeof o[k]===typeof S[k]&&Array.isArray(o[k])===Array.isArray(S[k]))S[k]=o[k];
  if(o&&o.theme&&o.g===undefined){if(o.theme==='auto')S.auto=true;else if(+o.theme>50)S.g=+o.theme}}catch{}
 S.order=[...new Set([...S.order.filter(k=>BLOCKS[k]),...Object.keys(BLOCKS)])]; // new blocks join at the end
@@ -168,8 +172,10 @@ sortable($('items'),()=>{if($('set').open)order()});
 $('tint').oninput=e=>{S.auto=false;S.g=+e.target.value;if(S.g<=LIGHT)S.dk=S.g;look()};
 $('auto').onclick=()=>{if(S.auto)S.g=tint();S.auto=!S.auto;look()};
 let before; // Cancel and Esc: back to how it was when Settings opened
-const undo=()=>{S=JSON.parse(before);look();draw()};
-$('gear').onclick=()=>{typing(false);before=JSON.stringify(S);items();$('set').showModal();$('set').scrollTop=0;document.activeElement.blur()};
+const undo=()=>{S=JSON.parse(before);look();draw();decimals()};
+function decimals(){for(const b of $('dec').children)b.setAttribute('aria-pressed',+b.dataset.d===S.dec);$('dex').innerHTML=[1234.56789,.00123456].map(fmtU).join('<br>');for(const k in LU)LU[k].show()}
+$('dec').onclick=e=>{const b=e.target.closest('button');if(b){S.dec=+b.dataset.d;decimals()}};
+$('gear').onclick=()=>{typing(false);before=JSON.stringify(S);items();decimals();$('set').showModal();$('set').scrollTop=0;document.activeElement.blur()};
 $('ok').onclick=()=>{save();$('set').close()};
 $('cancel').onclick=()=>{undo();$('set').close()};
 $('set').addEventListener('cancel',undo);
@@ -200,11 +206,11 @@ const padState=L=>{const g=$('pad').querySelector('.go'),eq=!L.fresh&&OPS.test(L
 const isTyping=()=>document.body.classList.contains('typing');
 let T=null; // the list the keypad is typing in
 // S: {list,on,x} = the rows, the row that was changed last, and its amount (or sum) as typed
-function converter({S,box,name,row,conv,fmt,round,keep,neg,after,commit}){
+function converter({S,box,name,row,conv,fmt,round,keep,neg,after,commit,own}){
  const L=typer({S,box,neg,keep},S,keep,v=>round(S.on,v)),amount=id=>id===S.on?calc(S.x):conv(calc(S.x),S.on,id); // fresh: the next digit replaces the amount
  L.rows=()=>{box.innerHTML=S.list.map(id=>`<div class="crow" data-c="${id}"><button class="grip" aria-label="Move ${name(id)}" title="Drag to change the order"></button><button class="val">${row(id)}<span class="num"><b></b><small></small></span></button></div>`).join('');L.show()};
  L.show=()=>{const pad=isTyping()&&T===L;
-  for(const e of box.children){const c=e.dataset.c,on=c===S.on,v=amount(c),b=e.querySelector('.num b'),ex=on&&!L.fresh,t=ex?typed(S.x):fmt(c,v);
+  for(const e of box.children){const c=e.dataset.c,on=c===S.on,v=amount(c),b=e.querySelector('.num b'),ex=on&&!L.fresh,t=ex?typed(S.x):on&&own&&own(c,S.x)||fmt(c,v);
    b.innerHTML=`<span>${t}</span>`;b.className=t.length>17?'xs':t.length>12?'s':'';e.querySelector('.num small').textContent=ex&&OPS.test(S.x)?'= '+fmt(c,v):'';
    e.classList.toggle('act',on&&pad);e.classList.toggle('new',on&&pad&&L.fresh)}
   if(pad)padState(L);
@@ -313,8 +319,11 @@ const DUTCH={length:'lengte afstand',image:'afbeelding beeld foto resolutie ppi'
  'in':'duim inches','ft':'voet feet',mi:'mijl miles',nmi:'zeemijl',yd:'yards',lb:'pond pounds',oz:'ons ounces',t:'ton',ct:'karaat',tsp:'theelepel tl teaspoons',tbsp:'eetlepel el tablespoons',cup:'kop kopje cups','fl oz':'vloeibare ounce',mph:'mijl per uur','km/h':'kilometer per uur kmh','m/s':'meter per seconde',kn:'knoop knopen','m²':'vierkante meter','cm²':'vierkante centimeter','dm²':'vierkante decimeter','mm²':'vierkante millimeter','km²':'vierkante kilometer','ft²':'vierkante voet','m³':'kubieke meter kuub',s:'seconde seconden',min:'minuut minuten',h:'uur uren',d:'dag dagen',wk:'weken',yr:'jaar',kcal:'kilocalorie',hp:'paardenkracht pk','°C':'graden',dpi:'ppi resolutie','L/100km':'liter per 100','km/L':'1 op'};
 const G={};for(const k in GROUPS){const[n,on,x,u]=GROUPS[k],sp=t=>t.replace(/_/g,' ');G[k]={n,x,on:on.split(' ').map(sp),u:{}};for(const d of u.split(' ')){const[a,b,f,o]=d.split('|');G[k].u[sp(a)]={n:sp(b),inv:f[0]==='/',f:+f.replace('/',''),o:+(o||0)}}}
 const convert=(g,v,a,b)=>{const p=G[g].u[a],q=G[g].u[b],z=p.inv?p.f/v:v*p.f+p.o;return q.inv?q.f/z:(z-q.o)/q.f};
-const fmtU=v=>{if(!isFinite(v))return'–';const a=Math.abs(v);if(a&&(a<1e-6||a>=1e13)){const[m,e]=v.toExponential(3).split('e');return(+m).toLocaleString()+' × 10'+[...String(+e)].map(c=>c==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('')}
- return(a<1e-9?0:v).toLocaleString(undefined,a>=1e6?{maximumFractionDigits:0}:{maximumSignificantDigits:6})};
+// Settings > Decimals: that many digits after the point. Below 0.1 that many digits after the zeros: 0.0000012
+const rndU=v=>{const a=Math.abs(v);return !a||!isFinite(v)?v:a<(S.dec?.1:1)?+v.toPrecision(S.dec||1):a>=1e13?v:+v.toFixed(S.dec)};
+const fmtU=v=>{if(!isFinite(v))return'–';const a=Math.abs(v);if(a&&(a<1e-10||a>=1e13)){const[m,e]=v.toExponential(Math.max(1,S.dec)).split('e');return(+m).toLocaleString()+' × 10'+[...String(+e)].map(c=>c==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('')}
+ return rndU(v).toLocaleString(undefined,{maximumFractionDigits:16})};
+const exact=x=>/^-?\d+(\.\d{1,5})?$/.test(x)?typed(x):null; // an amount typed by hand stays as it was typed
 const UKEY='pocketkit-units',U=Object.assign({groups:['length','image','temp','weight','volume','speed','area'],open:['length'],g:{},im:{px:3000,m:1.5,dpi:50.8,last:'m',resample:false},v:1},read(UKEY)),keepU=()=>write(UKEY,U),LU={};
 const UV=(read(UKEY)||{v:3}).v||1;if(UV<2&&!U.groups.includes('image'))U.groups.splice(U.groups.indexOf('length')+1,0,'image');U.v=3; // new group in 0.8
 U.groups=U.groups.filter(k=>G[k]);
@@ -326,7 +335,7 @@ const im=(v,on)=>{const o=U.im;let{px,m,dpi}=o;
 const imCommit=()=>{const S=U.g.image,o=U.im,n=im(calc(S.x),S.on),ok=x=>isFinite(x)&&x>0;if(!ok(n.px)||!ok(n.m)||!ok(n.dpi))return;
  if(S.on!=='px'){const k=S.on==='dpi'?'dpi':'m';if(Math.abs(n[k]/o[k]-1)>1e-9)o.last=k}Object.assign(o,n)};
 const IMG={neg:false,commit:imCommit,conv:(v,a,b)=>{const n=im(v,a);return b==='px'?n.px:b==='dpi'?n.dpi:n.m/G.image.u[b].f},
- round:(c,v)=>c==='px'?Math.round(v):+v.toFixed(c==='dpi'?1:3),fmt:(c,v)=>isFinite(v)?v.toLocaleString(undefined,{maximumFractionDigits:c==='px'?0:c==='dpi'?1:v<10?3:2}):'–'};
+ round:(c,v)=>c==='px'?Math.round(v):rndU(v),own:(c,x)=>c==='px'?null:exact(x),fmt:(c,v)=>c==='px'&&isFinite(v)?Math.round(v).toLocaleString():fmtU(v)};
 for(const k in G){const o=U.g[k]||{},l=(o.list||[]).filter(u=>G[k].u[u]),S=U.g[k]={list:l.length?l:[...G[k].on],on:o.on,x:String(o.x)};if(!S.list.includes(S.on)){S.on=S.list[0];S.x=G[k].x}S.x=plain(calc(S.x))}
 if(UV<3&&!U.g.area.list.includes('dm²'))U.g.area.list.splice(U.g.area.list.indexOf('cm²')+1,0,'dm²'); // new in 0.11
 els.units.querySelector('.task').outerHTML='<div id="uni"><div id="ugroups"></div><div class="cft"><button class="btn" id="gadd">+ Group</button></div></div>';
@@ -334,7 +343,7 @@ const UB=els.units.querySelector('#ugroups');
 function groups(){UB.innerHTML=U.groups.map(k=>`<div class="ug" data-g="${k}"><div class="ugh"><button class="grip" aria-label="Move ${G[k].n}" title="Drag to change the order"></button><button class="ugb">${svg(GI[k],'gi')}<b>${G[k].n}</b><small></small>${svg('<path d="M8 4l8 8-8 8"/>','chev')}</button></div><div class="fold"><div><div class="rows"></div><div class="ugf"><button class="btn">+ ${G[k].n} Unit</button></div></div></div></div>`).join('');
  for(const e of UB.children){const k=e.dataset.g,S=U.g[k],u=G[k].u,sm=e.querySelector('small');
   const L=LU[k]=converter({S,box:e.querySelector('.rows'),name:c=>u[c].n,row:c=>who(c,u[c].n),keep:keepU,neg:k==='temp',after:()=>{sm.textContent=S.list.join(', ')},
-   conv:(v,a,b)=>convert(k,v,a,b),round:(c,v)=>+v.toPrecision(6),fmt:(c,v)=>k==='temp'?(Math.round(v*100)/100||0).toLocaleString(undefined,{maximumFractionDigits:2}):fmtU(v),...(k==='image'?IMG:{})});
+   conv:(v,a,b)=>convert(k,v,a,b),round:(c,v)=>rndU(v),own:(c,x)=>exact(x),fmt:(c,v)=>fmtU(k==='temp'?Math.round(v*1e6)/1e6||0:v),...(k==='image'?IMG:{})});
   if(k==='image'){const b=document.createElement('button');b.className='rs';b.setAttribute('role','switch');e.querySelector('.ugf').append(b);
    const t=()=>{b.setAttribute('aria-checked',U.im.resample);b.innerHTML=`<span>Resample<small>${U.im.resample?'Pixels change':'Pixels stay the same'}</small></span><span class="sw"></span>`};t();
    b.onclick=()=>{imCommit();U.im.resample=!U.im.resample;keepU();t();L.show()}}
@@ -360,7 +369,7 @@ function products(){$('upr').classList.toggle('many',Q.length>2);
  [...$u('urows').querySelectorAll('.ux')].forEach((b,i)=>b.onclick=()=>{typing(false);Q.splice(i,1);keepQ();T=null;products()});prices()}
 function edit(L){if(T&&T!==L){const o=T;o.settle();T=L;o.show()}T=L;L.settle();if(isTyping()){L.show();setTimeout(reveal,60)}else typing(true)}
 function prices(){const on=isTyping();
- for(const L of F){const a=on&&T===L,x=L.S.x,v=calc(x),t=L.fresh?(L.k==='p'?money(v):fmtU(v)):typed(x);L.el.innerHTML=`<span>${isFinite(v)?t:'–'}</span>${L.k==='a'?`<small>${L.q.u}</small>`:''}`;
+ for(const L of F){const a=on&&T===L,x=L.S.x,v=calc(x),t=L.fresh?(L.k==='p'?money(v):(+v.toPrecision(6)).toLocaleString(undefined,{maximumFractionDigits:6})):typed(x);L.el.innerHTML=`<span>${isFinite(v)?t:'–'}</span>${L.k==='a'?`<small>${L.q.u}</small>`:''}`;
   L.el.className='uf'+(a?' act':'')+(a&&L.fresh?' new':'')+(t.length>(L.k==='p'?7:6)?' s':'')+(v?'':' z')}
  const res=Q.map(q=>{const p=calc(q.p),a=calc(q.a)*PU[q.u][1];return p>0&&a>0&&isFinite(p/a)?p/a:null});
  Q.forEach((q,i)=>{const per=PU[q.u][0],peers=res.filter((v,j)=>v!==null&&PU[Q[j].u][0]===per),v=res[i],min=Math.min(...peers),cmp=v!==null&&peers.length>1,best=cmp&&v<=min*(1+1e-9),e=$u('urows').children[i],pc=Math.round((v/min-1)*100);
