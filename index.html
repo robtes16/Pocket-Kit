@@ -94,6 +94,7 @@ dialog h2{margin:2px 8px 12px;font-size:18px}dialog .blk{padding:10px 9px 9px;ma
 #pad button{border-radius:9px;background:var(--tk);box-shadow:inset 0 1px 0 var(--hi),0 1px 2px var(--shade);font-size:23px;font-weight:500}@media(hover:hover){#pad button:hover{background:color-mix(in srgb,var(--ink) 15%,transparent)}}#pad button:active{background:color-mix(in srgb,var(--ink) 30%,transparent)}
 #pad .op{color:var(--orange)}#pad .go{grid-area:4/4/6/5;background:var(--blue);color:#fff;font-size:18px;font-weight:600}#pad .go.eq{font-size:26px}@media(hover:hover){#pad .go:hover{background:#2a86f5}}#pad .z{grid-column:span 2}#pad .pm{display:none}#pad.neg .pm{display:block}#pad.neg .z{grid-column:auto}#pad svg{width:27px;margin:auto}
 #pick{height:min(640px,calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));overflow:hidden}#pick[open]{display:flex;flex-direction:column}
+#pt{display:flex;align-items:center;gap:10px}#pt .gi{flex:none;width:25px;stroke-width:1.7}
 #q{flex:none;width:100%;height:44px;font:inherit;color:inherit;border:1px solid var(--fline);border-radius:7px;background:color-mix(in srgb,var(--bg) 76%,#000);padding:0 12px;user-select:text;-webkit-user-select:text}.lt #q{background:#fff}
 #plist{flex:1;overflow-y:auto;overscroll-behavior:contain;margin:10px 0;border-radius:8px;background:rgba(0,0,0,.14);padding:4px}.lt #plist{background:rgba(0,0,0,.05)}
 .p{display:flex;align-items:center;gap:11px;width:100%;height:50px;padding:0 12px;border-radius:6px;text-align:left}@media(hover:hover){.p:hover{background:var(--hov)}}.p .who{flex:1}
@@ -110,7 +111,7 @@ dialog h2{margin:2px 8px 12px;font-size:18px}dialog .blk{padding:10px 9px 9px;ma
 <dialog id="pick" aria-labelledby="pt"><h2 id="pt"></h2><input id="q" type="text" aria-label="Search" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><div id="plist"></div><div class="e"><button class="pill" id="pcancel">Cancel</button><button class="pill cta" id="pok">OK</button></div></dialog>
 <div id="pad" role="group" aria-label="Keypad"><div id="pu" hidden></div><div id="pk"></div></div>
 <script>
-const VERSION='0.9 beta',KEY='pocketkit-settings',$=id=>document.getElementById(id);
+const VERSION='0.10 beta',KEY='pocketkit-settings',$=id=>document.getElementById(id);
 // One entry per block. "body" is what shows when the block is unfolded.
 const BLOCKS={
  currency:{name:'Currency',icon:'<path d="M18.5 6.2A7.5 7.5 0 1 0 18.5 17.8M3 10h10M3 14h10"/>',body:''},
@@ -231,7 +232,7 @@ document.addEventListener('click',e=>{if(isTyping()&&!e.composedPath().some(n=>n
 // The window to switch items on and off. all: [{id,html,f}], f is the text to search in
 let P=[],W=null;
 const bare=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-function choose(w){typing(false);W=w;P=[...w.list];$('pt').textContent=w.title;$('q').value='';$('q').hidden=w.all.length<13;$('q').placeholder=w.hint||'Search';picks();$('pick').showModal();document.activeElement.blur()}
+function choose(w){typing(false);W=w;P=[...w.list];$('pt').innerHTML=svg(w.icon,'gi')+w.title;$('q').value='';$('q').hidden=w.all.length<13;$('q').placeholder=w.hint||'Search';picks();$('pick').showModal();document.activeElement.blur()}
 function picks(){const q=bare($('q').value.trim()),by=id=>W.all.find(a=>a.id===id),l=q?W.all.filter(a=>bare(a.f).includes(q)):[...W.list.map(by).filter(Boolean),...W.all.filter(a=>!W.list.includes(a.id))];
  $('plist').innerHTML=l.map(a=>`<button class="p" role="checkbox" aria-checked="${P.includes(a.id)}" data-c="${a.id}">${a.html}<span class="ck"></span></button>`).join('')||'<p class="hint" style="padding:12px">Nothing found.</p>';$('plist').scrollTop=0;$('pok').disabled=!P.length}
 $('q').oninput=picks;$('q').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
@@ -257,7 +258,7 @@ function status(){$c('chint').hidden=C.used;const p=$c('crate');if(!R){p.innerHT
 const LC=converter({S:C,box:$c('crows'),name:EN.cur,row:c=>flag(c)+who(c,EN.cur(c)),keep:keepC,after:status,
  conv:(v,a,b)=>R&&R.r[a]&&R.r[b]?v*R.r[b]/R.r[a]:NaN,round:(c,v)=>+v.toFixed(digits(c,v)),
  fmt:(c,v)=>{if(!isFinite(v))return'–';const n=digits(c,v);return v.toLocaleString(undefined,{minimumFractionDigits:n,maximumFractionDigits:n})}});
-$c('cadd').onclick=()=>choose({title:'Currencies',hint:'Search by country or currency',list:C.list,
+$c('cadd').onclick=()=>choose({title:'Currencies',icon:BLOCKS.currency.icon,hint:'Search by country or currency',list:C.list,
  all:[...new Set([...C.list,...Object.keys(R?R.r:{})])].filter(EN.cur).map(c=>({id:c,n:EN.cur(c),html:flag(c)+who(c,EN.cur(c)),f:[c,EN.cur(c),NL.cur(c),NOFLAG.test(c)?'':EN.reg(REG[c]||c)+' '+NL.reg(REG[c]||c)].join(' ')})).sort((a,b)=>a.n.localeCompare(b.n)),
  ok:l=>{if(!l.includes(C.on))LC.select(l[0]);C.list=l;keepC();LC.rows()}});
 
@@ -328,9 +329,9 @@ function groups(){UB.innerHTML=U.groups.map(k=>`<div class="ug" data-g="${k}"><d
    b.onclick=()=>{imCommit();U.im.resample=!U.im.resample;keepU();t();L.show()}}
   L.rows();const f=()=>{const on=U.open.includes(k);e.classList.toggle('open',on);e.querySelector('.ugb').setAttribute('aria-expanded',on)};f();
   e.querySelector('.ugb').onclick=()=>{const on=!U.open.includes(k);U.open=flip(U.open,k,on);keepU();f();if(on)setTimeout(()=>{const r=e.getBoundingClientRect(),h=document.querySelector('header').offsetHeight+66,d=Math.min(r.bottom-innerHeight+14,r.top-h);if(d>0)scrollBy({top:d,behavior:'smooth'})},200)};
-  e.querySelector('.btn').onclick=()=>choose({title:G[k].n,list:S.list,all:Object.keys(u).map(c=>({id:c,html:who(c,u[c].n),f:c+' '+u[c].n})),ok:l=>{if(!l.includes(S.on))L.select(l[0]);S.list=l;keepU();L.rows()}})}}
+  e.querySelector('.btn').onclick=()=>choose({title:G[k].n,icon:GI[k],list:S.list,all:Object.keys(u).map(c=>({id:c,html:who(c,u[c].n),f:c+' '+u[c].n})),ok:l=>{if(!l.includes(S.on))L.select(l[0]);S.list=l;keepU();L.rows()}})}}
 sortable(UB,()=>{U.groups=[...UB.children].map(e=>e.dataset.g);keepU()});
-els.units.querySelector('#gadd').onclick=()=>choose({title:'Groups',list:U.groups,all:Object.keys(G).map(k=>({id:k,html:svg(GI[k],'gi')+who(G[k].n,Object.keys(G[k].u).join(', ')),f:G[k].n})),ok:l=>{U.groups=l;keepU();T=null;groups()}});
+els.units.querySelector('#gadd').onclick=()=>choose({title:'Groups',icon:BLOCKS.units.icon,list:U.groups,all:Object.keys(G).map(k=>({id:k,html:svg(GI[k],'gi')+who(G[k].n,Object.keys(G[k].u).join(', ')),f:G[k].n})),ok:l=>{U.groups=l;keepU();T=null;groups()}});
 
 /* ---------- Unit Price ---------- */
 // Each product: p = price, a = amount, u = unit. Products of the same kind (weight, volume, length, pieces) are compared.
