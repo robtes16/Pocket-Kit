@@ -118,11 +118,12 @@ dialog h3{line-height:1.2}.srow{display:flex;align-items:center;justify-content:
 .ck{flex:none;width:21px;height:21px;border-radius:5px;border:1px solid var(--edge)}[aria-checked=true]>.ck{border-color:#e4e4e4;background:#e4e4e4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 11'%3E%3Cpath d='M2 5.6l2.4 2.5L9 2.8' fill='none' stroke='%23333' stroke-width='1.7'/%3E%3C/svg%3E") center/17px no-repeat}.lt [aria-checked=true]>.ck{border-color:#777}
 .pill:disabled{opacity:.4}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#sblk h3{margin:-5px -4px}#sblk .head{min-height:42px;padding:0 9px 0 10px;font-size:16px}#sblk #items{padding-top:10px}
 </style></head><body>
 <header><div class="bar"><h1>Pocket Kit</h1><button id="find" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500l5 5"/></svg></button><button id="gear" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M10.0 4.7L10.0 1.8L14.0 1.8L14.0 4.7L15.7 5.4L17.8 3.4L20.6 6.2L18.6 8.3L19.3 10.0L22.2 10.0L22.2 14.0L19.3 14.0L18.6 15.7L20.6 17.8L17.8 20.6L15.7 18.6L14.0 19.3L14.0 22.2L10.0 22.2L10.0 19.3L8.3 18.6L6.2 20.6L3.4 17.8L5.4 15.7L4.7 14.0L1.8 14.0L1.8 10.0L4.7 10.0L5.4 8.3L3.4 6.2L6.2 3.4L8.3 5.4ZM12 8.4a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2Z"/></svg></button></div></header>
 <main id="blocks"></main>
 <dialog id="set" aria-labelledby="st"><h2 id="st">Settings</h2><div id="sbody">
-<div class="blk"><h3>Blocks</h3><div id="items"></div></div>
+<div class="blk" id="sblk"><h3><button class="head" id="sbt" aria-controls="sbf">Blocks<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg></button></h3><div class="fold" id="sbf"><div><div id="items"></div></div></div></div>
 <div class="blk"><h3>Language</h3><div class="srow"><span>App</span><div class="seg" id="lang" role="group" aria-label="App"><button data-v="en">English</button><button data-v="nl">Nederlands</button></div></div><div class="srow"><span>Numbers</span><div class="seg" id="num" role="group" aria-label="Numbers"><button data-v="eu">1.234,56</button><button data-v="us">1,234.56</button></div></div></div>
 <div class="blk"><h3>Units</h3><div class="srow"><span>Decimals<small id="dex"></small></span><div id="dec" role="group" aria-label="Decimals"><button data-d="0">0</button><button data-d="1">1</button><button data-d="2">2</button><button data-d="3">3</button><button data-d="4">4</button></div></div></div>
 <div class="blk"><h3>Color Theme</h3><div id="theme"><button class="btn" id="auto" title="Follow light and dark of the iPhone">Auto</button><input type="range" id="tint" min="0" max="240" step="1" aria-label="Tint"><span id="tval"></span></div></div>
@@ -131,7 +132,7 @@ dialog h3{line-height:1.2}.srow{display:flex;align-items:center;justify-content:
 <dialog id="fwin" aria-label="Search"><div id="fbar"><input id="fq" type="text" placeholder="Search, for example 1/3 cup" aria-label="Search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button class="btn" id="fx">Cancel</button></div><div id="flist"></div></dialog>
 <div id="pad" role="group" aria-label="Keypad"><div id="pu" hidden></div><div id="pk"></div></div>
 <script>
-const VERSION='0.21 beta',KEY='pocketkit-settings',$=id=>document.getElementById(id);
+const VERSION='0.22 beta',KEY='pocketkit-settings',$=id=>document.getElementById(id);
 // One entry per block. "body" is what shows when the block is unfolded.
 const BLOCKS={
  currency:{name:'Currency',icon:'<path d="M18.5 6.2A7.5 7.5 0 1 0 18.5 17.8M3 10h10M3 14h10"/>',body:''},
@@ -152,10 +153,16 @@ const flip=(a,k,on)=>on?[...new Set([...a,k])]:a.filter(x=>x!==k);
 
 // The language. What is not in this list is the same in Dutch.
 const NLT={"Currency":"Valuta","Units":"Eenheden","Unit Price":"Prijs per eenheid","Percent":"Procent","Settings":"Instellingen","Blocks":"Blokken","Language":"Taal","Numbers":"Getallen","Decimals":"Decimalen","Color Theme":"Kleurthema","Cancel":"Annuleren","Search":"Zoeken","Search, for example 1/3 cup":"Zoek, bijv. 1/3 cup","Follow light and dark of the iPhone":"Volgt licht en donker van de iPhone","Keypad":"Toetsenbord","+ Currency":"+ Valuta","+ Group":"+ Groep","Clear":"Wissen","Price":"Prijs","Amount":"Hoeveelheid","piece":"stuk","Per unit":"Per eenheid","Done":"Gereed","Next":"Volgende","off":"uit","Move":"Verplaats","Remove":"Verwijder","Drag to change the order":"Sleep om de volgorde te wijzigen","Nothing found.":"Niets gevonden.","All blocks are off. Turn them on in Settings.":"Alle blokken staan uit. Zet ze aan bij Instellingen.","Tap an amount to type. Drag it sideways to change it.":"Tik op een bedrag om te typen. Sleep het opzij om het te wijzigen.","Connect to the internet once to get the rates.":"Maak één keer verbinding met internet om de koersen op te halen.","Getting the rates…":"Koersen ophalen…","Rates from":"Koersen van","Currencies":"Valuta","Groups":"Groepen","Search by country or currency":"Zoek op land of valuta","Search by group or unit":"Zoek op groep of eenheid","Version":"Versie","Pixels stay the same":"Pixels blijven gelijk","Pixels change":"Pixels veranderen","Divide":"Delen","Multiply":"Keer","Delete":"Wissen","Minus":"Min","Plus or minus":"Plus of min","Decimal":"Komma","Length":"Lengte","Image Size":"Beeldgrootte","Temperature":"Temperatuur","Weight":"Gewicht","Volume":"Inhoud","Speed":"Snelheid","Area":"Oppervlakte","Time":"Tijd","Energy":"Energie","Power":"Vermogen","Pressure":"Druk","Fuel":"Verbruik","+ Length Unit":"+ Lengte-eenheid","+ Image Size Unit":"+ Beeldeenheid","+ Temperature Unit":"+ Temperatuureenheid","+ Weight Unit":"+ Gewichtseenheid","+ Volume Unit":"+ Inhoudseenheid","+ Speed Unit":"+ Snelheidseenheid","+ Area Unit":"+ Oppervlakte-eenheid","+ Time Unit":"+ Tijdseenheid","+ Data Unit":"+ Data-eenheid","+ Energy Unit":"+ Energie-eenheid","+ Power Unit":"+ Vermogenseenheid","+ Pressure Unit":"+ Drukeenheid","+ Fuel Unit":"+ Verbruikseenheid","Foot":"Voet","Mile":"Mijl","Point":"Punt","Nautical mile":"Zeemijl","Centimeters":"Centimeter","Millimeters":"Millimeter","Meters":"Meter","Feet":"Voet","Pounds":"Pond","Pound":"Pond (Engels)","Metric ton":"Ton (1000 kg)","US ton":"Amerikaanse ton","Carat":"Karaat","Dutch ons (100 g)":"Ons (100 g)","Kilowatt-hour":"Kilowattuur","Watt-hour":"Wattuur","Cubic meter":"Kubieke meter","US teaspoon":"Theelepel (VS)","US tablespoon":"Eetlepel (VS)","US cup":"Cup (VS)","US fluid ounce":"Fluid ounce (VS)","US pint":"Pint (VS)","US quart":"Quart (VS)","US gallon":"Gallon (VS)","UK fluid ounce":"Fluid ounce (VK)","UK pint":"Pint (VK)","UK gallon":"Gallon (VK)","Cubic inch":"Kubieke inch","Cubic foot":"Kubieke voet","Kilometers per hour":"Kilometer per uur","Miles per hour":"Mijl per uur","Meters per second":"Meter per seconde","Knot":"Knoop","Feet per second":"Voet per seconde","Square millimeter":"Vierkante millimeter","Square centimeter":"Vierkante centimeter","Square decimeter":"Vierkante decimeter","Square meter":"Vierkante meter","Square kilometer":"Vierkante kilometer","Square inch":"Vierkante inch","Square foot":"Vierkante voet","Square yard":"Vierkante yard","Square mile":"Vierkante mijl","Millisecond":"Milliseconde","Second":"Seconde","Minute":"Minuut","Hour":"Uur","Day":"Dag","Year of 365 days":"Jaar van 365 dagen","Metric horsepower (pk)":"Paardenkracht (pk)","US horsepower":"Paardenkracht (VS)","Pounds per square inch":"Pond per vierkante inch","Atmosphere":"Atmosfeer","Millimeter of mercury":"Millimeter kwik","Liters per 100 km":"Liter per 100 km","Kilometers per liter":"Kilometer per liter","US miles per gallon":"Mijl per gallon (VS)","UK miles per gallon":"Mijl per gallon (VK)","Tip":"Fooi","Trip":"Reis","Energy Cost":"Energiekosten","Shoe Size":"Schoenmaat","Circle":"Cirkel","Data Transfer":"Gegevensoverdracht","+ Shoe Size Unit":"+ Maat","+ Circle Unit":"+ Cirkelwaarde","+ Data Transfer Unit":"+ Overdrachtseenheid","+ Shoe Size":"+ Maat","European size":"Europese maat","British size":"Britse maat","US men":"Amerikaanse maat heren","US women":"Amerikaanse maat dames","Foot length":"Voetlengte","Sizes differ per brand":"Maten verschillen per merk","Radius":"Straal","Circumference":"Omtrek","Area (squared)":"Oppervlakte (in het kwadraat)","Megabit per second":"Megabit per seconde","Megabyte per second":"Megabyte per seconde","Gigabit per second":"Gigabit per seconde","Seconds":"Seconden","Minutes":"Minuten","Hours":"Uren","Percentage of an amount":"Percentage van een bedrag","What percentage is it":"Hoeveel procent is het","Increase or decrease":"Stijging of daling","Add or take off":"Erbij of eraf","VAT":"Btw","of":"van","Part":"Deel","Whole":"Geheel","From":"Van","To":"Naar","Bill":"Rekening","People":"Personen","Per person":"Per persoon","Total":"Totaal","Fuel car":"Brandstof","Electric":"Elektrisch","Distance":"Afstand","Round trip":"Heen en terug","Average speed":"Gemiddelde snelheid","Consumption":"Verbruik","Cost":"Kosten","Fuel needed":"Brandstof nodig","Electricity":"Stroom","Travel time":"Reistijd","Cost per km":"Kosten per km","Cost per mile":"Kosten per mijl","miles":"mijl","Use per day":"Gebruik per dag","hours":"uur","minutes":"minuten","Per year":"Per jaar","Per month":"Per maand","Per day":"Per dag","Electricity per year":"Stroom per jaar"};
-const LANG=S.lang==='nl'?'nl':'en',tr=t=>LANG==='nl'&&NLT[t]||t;document.documentElement.lang=LANG;
-if(LANG==='nl'){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);while(w.nextNode()){const n=w.currentNode,t=n.data.trim();if(t&&!/SCRIPT|STYLE/.test(n.parentNode.tagName))n.data=n.data.replace(t,tr(t))}
- for(const e of document.querySelectorAll('[aria-label],[title],[placeholder]'))for(const a of['aria-label','title','placeholder'])if(e.hasAttribute(a))e.setAttribute(a,tr(e.getAttribute(a)))}
-for(const k in BLOCKS)BLOCKS[k].name=tr(BLOCKS[k].name);
+let LANG='en';const tr=t=>LANG==='nl'&&NLT[t]||t;
+// The page is built in English. learn() remembers every fixed text in it, language() writes them all in the chosen language, at any moment.
+const TX=[];
+function learn(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),has=t=>Object.hasOwn(NLT,t);while(w.nextNode()){const n=w.currentNode,t=n.data.trim(),x=n.data;if(has(t)&&!/SCRIPT|STYLE/.test(n.parentNode.tagName))TX.push(()=>{n.data=x.replace(t,tr(t))})}
+ for(const e of root.querySelectorAll('[aria-label],[title],[placeholder]'))for(const a of['aria-label','title','placeholder']){const t=e.getAttribute(a);if(t&&has(t))TX.push(()=>e.setAttribute(a,tr(t)))}}
+function language(){LANG=S.lang==='nl'?'nl':'en';document.documentElement.lang=LANG;for(const f of TX)f();
+ for(const k in BLOCKS)BLOCKS[k].name=tr(BLOCKS[k].en);for(const k in G){G[k].n=tr(G[k].e);for(const u in G[k].u)G[k].u[u].n=tr(G[k].u[u].e)}
+ $('ver').textContent='Pocket Kit by Rob Tesselaar • '+tr('Version')+' '+VERSION;
+ T=null;items();draw();LC.rows();groups();products();for(const k in FORMS)FORMS[k].all()}
+for(const k in BLOCKS)BLOCKS[k].en=BLOCKS[k].name;
 
 // Color Theme: any gray from black to nearly white. Text turns dark where the gray gets light. Auto follows the iPhone.
 const dark=matchMedia('(prefers-color-scheme:dark)'),LIGHT=110;
@@ -196,15 +203,18 @@ $('auto').onclick=()=>{if(S.auto)S.g=tint();S.auto=!S.auto;look()};
 let before; // Cancel and Esc: back to how it was when Settings opened
 const undo=()=>{S=JSON.parse(before);look();draw();decimals()};
 const FORMS={}; // the redraw functions of the blocks with fields
-function decimals(){for(const b of $('dec').children)b.setAttribute('aria-pressed',+b.dataset.d===S.dec);$('dex').innerHTML=[1234.56789,.00123456].map(fmtU).join('<br>');for(const k in LU)LU[k].show();LC.show();prices();for(const k in FORMS)FORMS[k]();$('pk').querySelector('[data-k="."]').textContent=DEC();
+function decimals(){if((S.lang==='nl'?'nl':'en')!==LANG)language();for(const b of $('dec').children)b.setAttribute('aria-pressed',+b.dataset.d===S.dec);$('dex').innerHTML=[1234.56789,.00123456].map(fmtU).join('<br>');for(const k in LU)LU[k].show();LC.show();prices();for(const k in FORMS)FORMS[k]();$('pk').querySelector('[data-k="."]').textContent=DEC();
  for(const id of['lang','num'])for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v===S[id])}
 for(const id of['lang','num'])$(id).onclick=e=>{const b=e.target.closest('button');if(b){S[id]=b.dataset.v;decimals()}};
 $('dec').onclick=e=>{const b=e.target.closest('button');if(b){S.dec=+b.dataset.d;decimals()}};
 $('gear').onclick=()=>{typing(false);before=JSON.stringify(S);items();decimals();$('set').showModal();$('sbody').scrollTop=0;document.activeElement.blur()};
-$('ok').onclick=()=>{save();$('set').close();if(S.lang!==LANG)location.reload()};
+$('ok').onclick=()=>{save();$('set').close()};
 $('cancel').onclick=()=>{undo();$('set').close()};
 $('set').addEventListener('cancel',undo);
-$('ver').textContent='Pocket Kit by Rob Tesselaar • '+tr('Version')+' '+VERSION;
+// The list of blocks in Settings folds; the iPhone remembers how it was left
+const SFK='pocketkit-settings-blocks',sfold=on=>{$('sblk').classList.toggle('open',on);$('sbt').setAttribute('aria-expanded',on)};
+sfold((()=>{try{return localStorage.getItem(SFK)==='open'}catch{return false}})());
+$('sbt').onclick=()=>{const on=!$('sblk').classList.contains('open');sfold(on);try{localStorage.setItem(SFK,on?'open':'')}catch{}};
 
 /* ---------- Lists of amounts that convert into each other: used by Currency and Units ---------- */
 const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
@@ -439,7 +449,7 @@ function form(k,def,html,spec,calcs){const D=Object.assign({},def,read('pocketki
    if(p.o){L.opts=()=>p.u(D);L.unit=()=>D[p.o];L.setUnit=v=>{D[p.o]=v;keep();draw()}}
    const next=()=>{const g=e.closest('.pc'),n=Fs[Fs.indexOf(L)+1];return n&&n.el.closest('.pc')===g?n:null};L.go=()=>next()?'Next':'Done';L.next=()=>{const n=next();n?edit(n):typing(false)};e.onclick=()=>edit(L);return L});draw()};
  box.addEventListener('click',e=>{const o=e.target.closest('[data-o]'),t=e.target.closest('[data-t]');if(!o&&!t)return;typing(false);if(Fs.includes(T))T=null;if(o)D[o.dataset.o]=o.dataset.v;else D[t.dataset.t]=!D[t.dataset.t];keep();layout()});
- FORMS[k]=draw;layout()}
+ FORMS[k]=draw;draw.all=layout;layout()}
 const uf=(id,l,p)=>`<button class="uf" data-f="${id}"${p?' data-p="1"':''} aria-label="${tr(l)}"></button>`,fr=(id,l)=>`<div class="fr"><span>${tr(l)}</span>${uf(id,l)}</div>`,rr=(id,l,m)=>`<div${m?' class="m"':''}><span>${tr(l)}</span><b data-r="${id}"></b></div>`;
 const fm=v=>isFinite(v)?money(v):'–',num=(v,n=2)=>isFinite(v)?(+(v*(1+1e-12)).toFixed(n)||0).toLocaleString(LOC(),{maximumFractionDigits:n}):'–';
 
@@ -494,7 +504,7 @@ $('flist').onclick=e=>{const b=e.target.closest('.p');if(b)go(FR[+b.dataset.n])}
 $('fx').onclick=()=>$('fwin').close();
 $('fwin').addEventListener('click',e=>{if(e.target===$('fwin')){const r=$('fwin').getBoundingClientRect();if(e.clientY>r.bottom||e.clientY<r.top||e.clientX<r.left||e.clientX>r.right)$('fwin').close()}});
 
-look();draw();LC.rows();groups();products();rates();
+look();learn(document.body);for(const k in els)learn(els[k]);language();rates();
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 // New version: look for it every time the app comes to the front, and switch over by itself when nothing is being typed or set
 let looked=0;
