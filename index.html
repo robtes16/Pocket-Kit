@@ -147,7 +147,7 @@ dialog h3{line-height:1.2}.srow{display:flex;align-items:center;justify-content:
 <dialog id="pick" aria-labelledby="pt"><h2 id="pt"></h2><input id="q" type="text" aria-label="Search" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><div id="plist"></div><div class="e"><button class="pill" id="pcancel">Cancel</button><button class="pill cta" id="pok">OK</button></div></dialog>
 <dialog id="fwin" aria-label="Search"><div id="fbar"><input id="fq" type="text" placeholder="Search, for example 1/3 cup" aria-label="Search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button class="btn" id="fx">Cancel</button></div><div id="flist"></div></dialog>
 <script>
-const VERSION='0.34 beta',KEY='pocketkit-settings',$=id=>document.getElementById(id);
+const VERSION='0.35 beta',KEY='pocketkit-settings',$=id=>document.getElementById(id);
 // One entry per block. "body" is what shows when the block is unfolded.
 const BLOCKS={
  currency:{name:'Currency',icon:'<path d="M18.5 6.2A7.5 7.5 0 1 0 18.5 17.8M3 10h10M3 14h10"/>',body:''},
@@ -189,11 +189,15 @@ function look(){const r=document.documentElement,g=tint(),lt=g>LIGHT,v=(n,x)=>r.
  r.classList.toggle('lt',lt);r.classList.toggle('mid',lt&&g<205);$('tint').value=g;$('tval').textContent=g;$('auto').setAttribute('aria-pressed',S.auto)}
 dark.addEventListener('change',look);
 
+// Only the part below the bar scrolls. If the browser moves the page itself anyway, put it back (not while a window with a text field is open).
+const still=()=>{if(document.querySelector('dialog[open]'))return;for(const e of[document.scrollingElement,document.body,$('app')])if(e&&e.scrollTop)e.scrollTop=0};
+addEventListener('scroll',e=>{if(e.target!==$('sc'))still()},{capture:true,passive:true});for(const d of document.querySelectorAll('dialog'))d.addEventListener('close',()=>setTimeout(still,50));addEventListener('pageshow',still);
+
 const els={};
 for(const k in BLOCKS){const b=BLOCKS[k],e=els[k]=document.createElement('section');e.className='block blk';
  e.innerHTML=`<h2><button class="head" aria-controls="f-${k}">${svg(b.icon,'sym')}${b.name}${svg('<path d="M8 4l8 8-8 8"/>','chev')}</button></h2><div class="fold" id="f-${k}"><div><div class="task"><p class="hint">${tr(b.body)}</p></div></div></div>`;
  e.querySelector('.head').onclick=()=>{const on=!S.open.includes(k);S.open=flip(S.open,k,on);save();fold(k);if(!on)typing(false);
-  if(on)setTimeout(()=>e.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}),200)}}
+  if(on)setTimeout(()=>{const s=$('sc').getBoundingClientRect(),r=e.getBoundingClientRect(),d=Math.min(r.bottom-s.bottom+30,r.top-s.top-10);if(d>1)$('sc').scrollBy({top:d,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})},200)}}
 function fold(k){const on=S.open.includes(k);els[k].classList.toggle('open',on);els[k].querySelector('.head').setAttribute('aria-expanded',on)}
 function draw(){const v=S.order.filter(k=>!S.hidden.includes(k));$('blocks').replaceChildren(...v.map(k=>(fold(k),els[k])));
  if(!v.length)$('blocks').innerHTML='<p id="none">'+tr('All blocks are off. Turn them on in Settings.')+'</p>'}
@@ -444,7 +448,7 @@ function groups(){UB.innerHTML=U.groups.map(k=>`<div class="ug" data-g="${k}"><d
    const t=()=>{b.setAttribute('aria-checked',U.im.resample);b.innerHTML=`<span>Resample<small>${tr(U.im.resample?'Pixels change':'Pixels stay the same')}</small></span><span class="sw"></span>`};t();
    b.onclick=()=>{imCommit();U.im.resample=!U.im.resample;keepU();t();L.show()}}
   L.rows();const f=()=>{const on=U.open.includes(k);e.classList.toggle('open',on);e.querySelector('.ugb').setAttribute('aria-expanded',on)};f();L.open=()=>{if(!U.open.includes(k)){U.open=flip(U.open,k,true);keepU()}f()};
-  e.querySelector('.ugb').onclick=()=>{const on=!U.open.includes(k);U.open=flip(U.open,k,on);keepU();f();if(on)setTimeout(()=>{const r=e.getBoundingClientRect(),h=document.querySelector('header').offsetHeight+66,d=Math.min(r.bottom-innerHeight+14,r.top-h);if(d>0)$('sc').scrollBy({top:d,behavior:'smooth'})},200)};
+  e.querySelector('.ugb').onclick=()=>{const on=!U.open.includes(k);U.open=flip(U.open,k,on);keepU();f();if(on)setTimeout(()=>{const r=e.getBoundingClientRect(),h=document.querySelector('header').offsetHeight+66,d=Math.min(r.bottom-$('sc').getBoundingClientRect().bottom+30,r.top-h);if(d>0)$('sc').scrollBy({top:d,behavior:'smooth'})},200)};
   e.querySelector('.btn').onclick=()=>choose({title:G[k].n,icon:GI[k],list:S.list,all:Object.keys(u).map(c=>({id:c,html:who(c,u[c].n),f:c+' '+u[c].n+' '+u[c].e})),ok:l=>{if(!l.includes(S.on))L.select(l[0]);S.list=l;keepU();L.rows()}})}}
 sortable(UB,()=>{U.groups=[...UB.children].map(e=>e.dataset.g);keepU()});
 els.units.querySelector('#gadd').onclick=()=>choose({title:'Groups',icon:BLOCKS.units.icon,list:U.groups,hint:'Search by group or unit',all:Object.keys(G).map(k=>({id:k,html:svg(GI[k],'gi')+who(G[k].n,Object.keys(G[k].u).join(', ')),f:[G[k].n,G[k].e,DUTCH[k],...Object.keys(G[k].u).flatMap(c=>[c,G[k].u[c].n,G[k].u[c].e,DUTCH[c]||''])].join(' ')})),ok:l=>{U.groups=l;keepU();T=null;groups()}});

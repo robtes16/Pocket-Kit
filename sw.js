@@ -1,5 +1,5 @@
 // Keeps the app working offline: newest version when online, saved copy otherwise.
-const NAME='pocketkit-34',FILES=['./','index.html','manifest.json','icon-180.png','icon-192.png','icon-512.png'];
+const NAME='pocketkit-35',FILES=['./','index.html','manifest.json','icon-180.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(NAME).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('pocketkit-')&&x!==NAME).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 // no-cache: always ask GitHub whether there is something newer, instead of trusting the phone's own copy for ten minutes
