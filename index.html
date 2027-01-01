@@ -10,9 +10,9 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <style>
 /* the look of File Kit: gray panel, lighter blocks with a thin light line on top, blue for what is on */
-:root{color-scheme:dark;--orange:#f5b55c;--red:#ff9a94;--g:38;--bg:rgb(var(--g) var(--g) var(--g));--gb:color-mix(in srgb,#fff var(--lift,4%),var(--bg));--tk:rgba(255,255,255,.05);--hi:rgba(255,255,255,.07);--top:rgba(255,255,255,.025);--shade:rgba(0,0,0,.22);--ink:#e6e6e6;--dim:#adadad;--hov:rgba(255,255,255,.08);--fline:color-mix(in srgb,var(--bg) 80%,#fff);--edge:color-mix(in srgb,var(--bg) 55%,#fff);--sw:color-mix(in srgb,var(--bg) 78%,#fff);--blue:#1473e6}
-:root.lt{color-scheme:light;--orange:#8f5200;--red:#b3261e;--gb:color-mix(in srgb,var(--bg) 95%,#000);--tk:rgba(255,255,255,.25);--hi:rgba(255,255,255,.9);--top:rgba(255,255,255,.35);--shade:rgba(0,0,0,.14);--ink:#222;--dim:#5c5c5c;--hov:rgba(0,0,0,.06);--fline:color-mix(in srgb,var(--bg) 65%,#000);--edge:color-mix(in srgb,var(--bg) 60%,#000);--sw:color-mix(in srgb,var(--bg) 68%,#000)}
-:root.mid{--orange:#5e3600;--red:#8c0f0a}
+:root{color-scheme:dark;--orange:#f5b55c;--green:#74d592;--red:#ff9a94;--g:38;--bg:rgb(var(--g) var(--g) var(--g));--gb:color-mix(in srgb,#fff var(--lift,4%),var(--bg));--tk:rgba(255,255,255,.05);--hi:rgba(255,255,255,.07);--top:rgba(255,255,255,.025);--shade:rgba(0,0,0,.22);--ink:#e6e6e6;--dim:#adadad;--hov:rgba(255,255,255,.08);--fline:color-mix(in srgb,var(--bg) 80%,#fff);--edge:color-mix(in srgb,var(--bg) 55%,#fff);--sw:color-mix(in srgb,var(--bg) 78%,#fff);--blue:#1473e6}
+:root.lt{color-scheme:light;--orange:#8f5200;--green:#17753a;--red:#b3261e;--gb:color-mix(in srgb,var(--bg) 95%,#000);--tk:rgba(255,255,255,.25);--hi:rgba(255,255,255,.9);--top:rgba(255,255,255,.35);--shade:rgba(0,0,0,.14);--ink:#222;--dim:#5c5c5c;--hov:rgba(0,0,0,.06);--fline:color-mix(in srgb,var(--bg) 65%,#000);--edge:color-mix(in srgb,var(--bg) 60%,#000);--sw:color-mix(in srgb,var(--bg) 68%,#000)}
+:root.mid{--orange:#5e3600;--green:#0b4520;--red:#8c0f0a}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
 body{margin:0;color:var(--ink);font:16px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%;user-select:none;-webkit-user-select:none}
@@ -69,15 +69,28 @@ dialog h2{margin:2px 8px 12px;font-size:18px}dialog .blk{padding:10px 9px 9px;ma
 /* Units */
 .ug{background:var(--tk);border-radius:8px}.ug.drag{outline:2px solid var(--blue);outline-offset:-2px}
 .ugh{display:flex;align-items:center;position:sticky;top:calc(108px + env(safe-area-inset-top));z-index:1;background:var(--gb)}.ugh::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--tk);border-radius:8px}.open>.ugh::before{border-radius:8px 8px 0 0}.ugh .grip{width:40px}
-.ugb{flex:1;display:flex;align-items:center;gap:12px;height:48px;padding:0 15px 0 2px;border-radius:8px;text-align:left}.ugb b{flex:none}.ugb small{flex:1;font-size:13px;color:var(--dim);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ugb .chev{margin:0}.ugb[aria-expanded=true] small{visibility:hidden}
+.ugb{flex:1;display:flex;align-items:center;gap:12px;height:48px;padding:0 15px 0 2px;border-radius:8px;text-align:left}.ugb b{flex:none}.ugb .gi,.p .gi{flex:none;width:22px;stroke-width:1.7}.ugb small{flex:1;font-size:13px;color:var(--dim);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ugb .chev{margin:0}.ugb[aria-expanded=true] small{visibility:hidden}
 @media(hover:hover){.ugb:hover{background:var(--hov)}}
 .ug .rows{margin:0 6px 6px}.ug .crow .val,.ug .crow .grip{height:50px}.ug .crow .grip{width:36px;background-position:50% 21px,50% 27px}.ug .num b{font-size:20px}.ug .num b.s{font-size:17px}.ug .num b.xs{font-size:13px}
 .ug .btn{min-height:40px}.ugf{display:flex;align-items:center;justify-content:space-between;padding:2px 6px 8px}
 .rs{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 9px 0 12px;border-radius:8px;text-align:right;font-weight:600}.rs small{display:block;font-size:12.5px;font-weight:400;color:var(--dim)}
 @media(hover:hover){.rs:hover{background:var(--hov)}}
+/* Unit Price */
+#upr{margin:1px 9px 10px;display:grid;gap:6px}
+.ur,.uh{display:grid;grid-template-columns:16px 74px 96px 1fr;align-items:center;gap:8px;padding:0 12px 0 10px}#upr.many .ur,#upr.many .uh{grid-template-columns:16px 70px 92px 1fr 30px;padding-right:4px}
+.uh{font-size:13px;color:var(--dim);padding-bottom:1px}.uh span{text-align:right}.uh span:last-child{grid-column:4}
+.ur{height:60px;background:var(--tk);border-radius:8px}.ur>b{font-size:15px;color:var(--dim)}
+.uf{height:42px;padding:0 8px;border:1px solid var(--fline);border-radius:7px;background:color-mix(in srgb,var(--bg) 76%,#000);display:flex;align-items:center;justify-content:flex-end;gap:4px;overflow:hidden;white-space:nowrap;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}.lt .uf{background:color-mix(in srgb,var(--bg) 50%,#fff)}.uf small{font-size:14px;font-weight:400;color:var(--dim)}.uf.s{font-size:14px}.uf.z span{color:var(--dim)}
+@media(hover:hover){.uf:hover{border-color:var(--edge)}.ux:hover{background:var(--hov)}}
+.uf.act{outline:2px solid #378ef0;outline-offset:-1px}.uf.act.new span{background:var(--blue);color:#fff;border-radius:4px;padding:0 4px;margin:0 -2px}
+.ue{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden}.ue b{display:block;font-size:20px;font-weight:600;line-height:1.2}.ue small{font-size:13px;color:var(--dim)}
+.ur.best{box-shadow:inset 0 0 0 1.5px var(--green)}.best .ue b,.best .ue small,.best>b{color:var(--green)}
+.ux{width:30px;height:44px;border-radius:7px;color:var(--dim)}.ux svg{width:16px;margin:auto;stroke-width:2.2}
+.uft{display:flex;justify-content:space-between;padding-top:4px}
 #pad{position:fixed;z-index:5;left:0;right:0;bottom:0;background:var(--gb);border-top:1px solid var(--fline);box-shadow:0 -4px 18px #0005;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));transform:translateY(105%);visibility:hidden;transition:transform .2s,visibility .2s}
-.typing #pad{transform:none;visibility:visible}.typing main{padding-bottom:calc(330px + env(safe-area-inset-bottom))}
-#pad>div{max-width:480px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:52px;gap:7px}
+.typing #pad{transform:none;visibility:visible}.typing main{padding-bottom:calc(385px + env(safe-area-inset-bottom))}
+#pu:not([hidden]){max-width:480px;margin:0 auto 8px;display:grid;grid-template-columns:repeat(8,1fr);gap:5px}#pad #pu button{height:42px;padding:0;font-size:16px;font-weight:600}#pad #pu button[aria-pressed=true]{background:var(--blue);color:#fff}
+#pk{max-width:480px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:52px;gap:7px}
 #pad button{border-radius:9px;background:var(--tk);box-shadow:inset 0 1px 0 var(--hi),0 1px 2px var(--shade);font-size:23px;font-weight:500}@media(hover:hover){#pad button:hover{background:color-mix(in srgb,var(--ink) 15%,transparent)}}#pad button:active{background:color-mix(in srgb,var(--ink) 30%,transparent)}
 #pad .op{color:var(--orange)}#pad .go{grid-area:4/4/6/5;background:var(--blue);color:#fff;font-size:18px;font-weight:600}#pad .go.eq{font-size:26px}@media(hover:hover){#pad .go:hover{background:#2a86f5}}#pad .z{grid-column:span 2}#pad .pm{display:none}#pad.neg .pm{display:block}#pad.neg .z{grid-column:auto}#pad svg{width:27px;margin:auto}
 #pick{height:min(640px,calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));overflow:hidden}#pick[open]{display:flex;flex-direction:column}
@@ -95,14 +108,14 @@ dialog h2{margin:2px 8px 12px;font-size:18px}dialog .blk{padding:10px 9px 9px;ma
 <div class="blk"><h3>Color Theme</h3><div id="theme"><button class="btn" id="auto" title="Follow light and dark of the iPhone">Auto</button><input type="range" id="tint" min="0" max="240" step="1" aria-label="Tint"><span id="tval"></span></div></div>
 <p id="ver"></p><div class="e"><button class="pill" id="cancel">Cancel</button><button class="pill cta" id="ok">OK</button></div></dialog>
 <dialog id="pick" aria-labelledby="pt"><h2 id="pt"></h2><input id="q" type="text" aria-label="Search" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><div id="plist"></div><div class="e"><button class="pill" id="pcancel">Cancel</button><button class="pill cta" id="pok">OK</button></div></dialog>
-<div id="pad" role="group" aria-label="Keypad"><div></div></div>
+<div id="pad" role="group" aria-label="Keypad"><div id="pu" hidden></div><div id="pk"></div></div>
 <script>
-const VERSION='0.8 beta',KEY='pocketkit-settings',$=id=>document.getElementById(id);
+const VERSION='0.9 beta',KEY='pocketkit-settings',$=id=>document.getElementById(id);
 // One entry per block. "body" is what shows when the block is unfolded.
 const BLOCKS={
  currency:{name:'Currency',icon:'<path d="M18.5 6.2A7.5 7.5 0 1 0 18.5 17.8M3 10h10M3 14h10"/>',body:''},
  units:{name:'Units',icon:'<path d="M2.5 8h19v8.5h-19ZM6.5 8v3.5M10.2 8v5M13.9 8v3.5M17.6 8v5"/>',body:''},
- price:{name:'Unit Price',icon:'<path d="M3 11.5V4.5A1.5 1.5 0 0 1 4.500 3h7L21 12.500l-8.500 8.500Z"/><circle cx="7.800" cy="7.800" r="1.300"/>',body:'<p class="hint">Price comparison per kilo, liter or piece will go here.</p>'},
+ price:{name:'Unit Price',icon:'<path d="M3 11.5V4.5A1.5 1.5 0 0 1 4.500 3h7L21 12.500l-8.500 8.500Z"/><circle cx="7.800" cy="7.800" r="1.300"/>',body:''},
  percent:{name:'Percent',icon:'<path d="M18.500 5.500l-13 13"/><circle cx="7" cy="7" r="2.700"/><circle cx="17" cy="17" r="2.700"/>',body:'<p class="hint">Percent calculation will go here.</p>'}
 };
 const svg=(d,c)=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
@@ -163,29 +176,33 @@ const typed=x=>x.replace(/\d+(\.\d*)?/g,n=>{const[a,b]=n.split('.');return BigIn
 function calc(x){const t=x.replace(/[+−×÷.]+$/,'').match(/-?\d+\.?\d*(?:e-?\d+)?|[+−×÷]/g)||['0'],a=[+t[0]];
  for(let i=1;i<t.length;i+=2){const n=+t[i+1];if(t[i]==='×')a.push(a.pop()*n);else if(t[i]==='÷')a.push(a.pop()/n);else a.push(t[i]==='−'?-n:n)}return a.reduce((p,q)=>p+q,0)}
 const plain=v=>{if(!isFinite(v)||!v)return'0';const a=Math.abs(v);return a>=1e15||a<1e-5?String(+v.toPrecision(12)).replace('e+','e'):v.toFixed(10).replace(/\.?0+$/,'')};
+// what the keys do to an amount; S.x is the amount as typed, fresh: the next digit replaces it
+function typer(L,S,keep,round){L.fresh=true;
+ L.settle=()=>{if(!L.fresh){S.x=plain(calc(S.x));L.fresh=true;keep()}};
+ L.key=k=>{let x=S.x;const last=x.split(OPS).pop();
+  if(k==='go'){if(L.fresh||!OPS.test(x))return L.next?L.next():typing(false);S.x=plain(calc(x));L.fresh=true}
+  else if(k==='C'){S.x='0';L.fresh=true}
+  else if(k==='del'){S.x=L.fresh?'0':x.slice(0,-1).replace(/-$/,'')||'0';L.fresh=S.x==='0'}
+  else if(k==='±'){if(L.fresh)S.x=plain(-calc(x));else if(last)S.x=x.slice(0,x.length-last.length)+(last[0]==='-'?last.slice(1):'-'+last)}
+  else if(OPS.test(k)){if(L.fresh)x=plain(round(calc(x)));S.x=x.replace(/[+−×÷.]$/,'')+k;L.fresh=false}
+  else if(k==='.'){if(L.fresh)S.x='0.';else if(!last.includes('.'))S.x=x+(last?'.':'0.');L.fresh=false}
+  else{if(L.fresh)S.x=k;else if(last.replace(/[.-]/g,'').length>=12)return;else S.x=/^-?0$/.test(last)?x.slice(0,-1)+k:x+k;L.fresh=false}
+  keep();L.show()};
+ return L}
+const padState=L=>{const g=$('pad').querySelector('.go'),eq=!L.fresh&&OPS.test(L.S.x);g.textContent=eq?'=':L.go?L.go():'Done';g.classList.toggle('eq',eq);$('pad').classList.toggle('neg',!!L.neg);$('pu').hidden=!L.unit;if(L.unit)for(const b of $('pu').children)b.setAttribute('aria-pressed',b.dataset.u===L.unit())};
 const isTyping=()=>document.body.classList.contains('typing');
 let T=null; // the list the keypad is typing in
 // S: {list,on,x} = the rows, the row that was changed last, and its amount (or sum) as typed
 function converter({S,box,name,row,conv,fmt,round,keep,neg,after,commit}){
- const L={S,box,neg,fresh:true},amount=id=>id===S.on?calc(S.x):conv(calc(S.x),S.on,id); // fresh: the next digit replaces the amount
+ const L=typer({S,box,neg},S,keep,v=>round(S.on,v)),amount=id=>id===S.on?calc(S.x):conv(calc(S.x),S.on,id); // fresh: the next digit replaces the amount
  L.rows=()=>{box.innerHTML=S.list.map(id=>`<div class="crow" data-c="${id}"><button class="grip" aria-label="Move ${name(id)}" title="Drag to change the order"></button><button class="val">${row(id)}<span class="num"><b></b><small></small></span></button></div>`).join('');L.show()};
  L.show=()=>{const pad=isTyping()&&T===L;
   for(const e of box.children){const c=e.dataset.c,on=c===S.on,v=amount(c),b=e.querySelector('.num b'),ex=on&&!L.fresh,t=ex?typed(S.x):fmt(c,v);
    b.innerHTML=`<span>${t}</span>`;b.className=t.length>17?'xs':t.length>12?'s':'';e.querySelector('.num small').textContent=ex&&OPS.test(S.x)?'= '+fmt(c,v):'';
    e.classList.toggle('act',on&&pad);e.classList.toggle('new',on&&pad&&L.fresh)}
-  if(pad){const g=$('pad').querySelector('.go'),eq=!L.fresh&&OPS.test(S.x);g.textContent=eq?'=':'Done';g.classList.toggle('eq',eq);$('pad').classList.toggle('neg',!!neg)}
+  if(pad)padState(L);
   if(after)after()};
- L.settle=()=>{if(!L.fresh){S.x=plain(calc(S.x));L.fresh=true;keep()}};
  L.select=c=>{if(c!==S.on){const v=amount(c);if(commit)commit();S.on=c;S.x=isFinite(v)?plain(v):'1'}else L.settle();L.fresh=true;keep()};
- L.key=k=>{let x=S.x;const last=x.split(OPS).pop();
-  if(k==='go'){if(L.fresh||!OPS.test(x))return typing(false);S.x=plain(calc(x));L.fresh=true}
-  else if(k==='C'){S.x='0';L.fresh=true}
-  else if(k==='del'){S.x=L.fresh?'0':x.slice(0,-1).replace(/-$/,'')||'0';L.fresh=S.x==='0'}
-  else if(k==='±'){if(L.fresh)S.x=plain(-calc(x));else if(last)S.x=x.slice(0,x.length-last.length)+(last[0]==='-'?last.slice(1):'-'+last)}
-  else if(OPS.test(k)){if(L.fresh)x=plain(round(S.on,calc(x)));S.x=x.replace(/[+−×÷.]$/,'')+k;L.fresh=false}
-  else if(k==='.'){if(L.fresh)S.x='0.';else if(!last.includes('.'))S.x=x+(last?'.':'0.');L.fresh=false}
-  else{if(L.fresh)S.x=k;else if(last.replace(/[.-]/g,'').length>=12)return;else S.x=/^-?0$/.test(last)?x.slice(0,-1)+k:x+k;L.fresh=false}
-  keep();L.show()};
  // tap to type, or drag sideways like the values in Photoshop
  let moved=false;
  box.addEventListener('pointerdown',e=>{const v=e.target.closest('.val');moved=false;if(!v||e.button)return;const el=v.parentNode,c=el.dataset.c,id=e.pointerId,x0=e.clientX,y0=e.clientY;let from,step;
@@ -200,14 +217,16 @@ function converter({S,box,name,row,conv,fmt,round,keep,neg,after,commit}){
 
 // The keypad, with + − × ÷
 const DEL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 5.500H20.500v13H8.500L2.800 12ZM11.500 9.300l5.400 5.400M16.900 9.300l-5.400 5.400"/></svg>';
-$('pad').firstChild.innerHTML=[['C','C','op','Clear'],['÷','÷','op','Divide'],['×','×','op','Multiply'],['del',DEL,'op','Delete'],'7','8','9',['−','−','op','Minus'],'4','5','6',['+','+','op','Plus'],'1','2','3',['go','Done','go'],['±','±','pm','Plus or minus'],['0','0','z'],['.',DEC,'','Decimal']].map(k=>Array.isArray(k)?`<button data-k="${k[0]}" class="${k[2]}" ${k[3]?`aria-label="${k[3]}"`:''}>${k[1]}</button>`:`<button data-k="${k}">${k}</button>`).join('');
-$('pad').onclick=e=>{const b=e.target.closest('button');if(b&&T)T.key(b.dataset.k)};
+$('pk').innerHTML=[['C','C','op','Clear'],['÷','÷','op','Divide'],['×','×','op','Multiply'],['del',DEL,'op','Delete'],'7','8','9',['−','−','op','Minus'],'4','5','6',['+','+','op','Plus'],'1','2','3',['go','Done','go'],['±','±','pm','Plus or minus'],['0','0','z'],['.',DEC,'','Decimal']].map(k=>Array.isArray(k)?`<button data-k="${k[0]}" class="${k[2]}" ${k[3]?`aria-label="${k[3]}"`:''}>${k[1]}</button>`:`<button data-k="${k}">${k}</button>`).join('');
+$('pad').onclick=e=>{const b=e.target.closest('button');if(!b||!T)return;if(b.dataset.u)T.setUnit(b.dataset.u);else T.key(b.dataset.k)};
 function typing(on){if(isTyping()===on)return;document.body.classList.toggle('typing',on);if(!T)return;if(!on)T.settle();T.show();
- if(on)setTimeout(()=>{const e=document.querySelector('.act');if(!e)return;const r=e.getBoundingClientRect(),top=$('pad').getBoundingClientRect().top-10,head=document.querySelector('header').offsetHeight+(e.closest('.ug')?114:66),d=r.bottom>top?r.bottom-top:r.top<head?r.top-head:0;if(d)scrollBy({top:d,behavior:'smooth'})},230)}
+ if(on)setTimeout(reveal,230)}
+// keep the amount that is being typed in view above the keypad
+function reveal(){const e=document.querySelector('.act');if(!e)return;const r=e.getBoundingClientRect(),top=$('pad').getBoundingClientRect().top-12,head=document.querySelector('header').offsetHeight+(e.closest('.ug')?114:66),d=r.bottom>top?r.bottom-top:r.top<head?r.top-head:0;if(d)scrollBy({top:d,behavior:'smooth'})}
 addEventListener('keydown',e=>{if(!isTyping()||!T||e.metaKey||e.ctrlKey||document.querySelector('dialog[open]'))return;
  const k={Enter:'go','=':'go',Backspace:'del',Delete:'C','*':'×',x:'×','/':'÷','-':'−','+':'+',',':'.','.':'.'}[e.key]||(/^\d$/.test(e.key)?e.key:'');
  if(e.key==='Escape')typing(false);else if(k){e.preventDefault();T.key(k)}});
-document.addEventListener('click',e=>{if(isTyping()&&!e.composedPath().some(n=>n.matches&&n.matches('#pad,.crow,dialog')))typing(false)});
+document.addEventListener('click',e=>{if(isTyping()&&!e.composedPath().some(n=>n.matches&&n.matches('#pad,.crow,.uf,#uadd,dialog')))typing(false)});
 
 // The window to switch items on and off. all: [{id,html,f}], f is the text to search in
 let P=[],W=null;
@@ -267,6 +286,20 @@ const IN=.0254,LB=.45359237,GAL=3.785411784,UKG=4.54609,GROUPS={
  power:['Power','W kW hp','1','W|Watt|1 kW|Kilowatt|1e3 MW|Megawatt|1e6 hp|Metric_horsepower_(pk)|735.49875 hp_US|US_horsepower|745.69987158'],
  pressure:['Pressure','bar psi hPa','1','bar|Bar|1e5 psi|Pounds_per_square_inch|6894.757293168 hPa|Hectopascal|100 Pa|Pascal|1 kPa|Kilopascal|1e3 atm|Atmosphere|101325 mmHg|Millimeter_of_mercury|133.322387415'],
  fuel:['Fuel','L/100km km/L mpg','5',`L/100km|Liters_per_100_km|1 km/L|Kilometers_per_liter|/100 mpg|US_miles_per_gallon|/${GAL*100/1.609344} UK_mpg|UK_miles_per_gallon|/${UKG*100/1.609344}`]};
+const GI={
+ length:'<path d="M3 6v12M21 6v12M6.500 12h11M9 9l-3 3 3 3M15 9l3 3-3 3"/>',
+ image:'<rect x="3" y="4.500" width="18" height="15" rx="2"/><circle cx="8.300" cy="9.500" r="1.500"/><path d="M3.500 17.500l5-4.500 3.500 3 4-4.500 4.800 5"/>',
+ temp:'<path d="M9.500 13.700V5a2.500 2.500 0 0 1 5 0v8.700a4.300 4.300 0 1 1-5 0ZM12 9v8"/>',
+ weight:'<path d="M7.500 8.500h9l3 11.500H4.500Z"/><circle cx="12" cy="5.800" r="2.700"/>',
+ volume:'<path d="M5 4h12.500v14a2.500 2.500 0 0 1-2.500 2.500H7.500A2.500 2.500 0 0 1 5 18ZM17.500 7.500H19a2 2 0 0 1 2 2V13a2 2 0 0 1-2 2h-1.500M5 9h3.500M5 13h3.500"/>',
+ speed:'<path d="M4.800 18.500a9 9 0 1 1 14.400 0M12 14l4-5"/><circle cx="12" cy="14" r="1.300"/>',
+ area:'<path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><path d="M9 9h6v6H9Z"/>',
+ time:'<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.300 2"/>',
+ data:'<ellipse cx="12" cy="5.800" rx="7.500" ry="2.800"/><path d="M4.500 5.800v12.400c0 1.500 3.400 2.800 7.500 2.800s7.500-1.300 7.500-2.800V5.800M4.500 12c0 1.500 3.400 2.800 7.500 2.800s7.500-1.300 7.500-2.800"/>',
+ energy:'<path d="M13 2.500L5 13.500h6l-1 8 8-11h-6Z"/>',
+ power:'<path d="M9 2.500V8M15 2.500V8M6.500 8h11v3.500a5.500 5.500 0 0 1-11 0ZM12 17v4.500"/>',
+ pressure:'<path d="M12 2.500v6M9.500 6l2.500 2.500L14.500 6M12 21.500v-6M9.500 18l2.500-2.500 2.500 2.500M4 12h16"/>',
+ fuel:'<path d="M4.500 20.500V5a1.500 1.500 0 0 1 1.500-1.500h6.500A1.500 1.500 0 0 1 14 5v15.500M3 20.500h12.500M7 7h4.500v3.500H7ZM14 12.500h1.500a1.500 1.500 0 0 1 1.500 1.500v3a1.700 1.700 0 0 0 3.400 0V9L17.500 6"/>'};
 const G={};for(const k in GROUPS){const[n,on,x,u]=GROUPS[k],sp=t=>t.replace(/_/g,' ');G[k]={n,x,on:on.split(' ').map(sp),u:{}};for(const d of u.split(' ')){const[a,b,f,o]=d.split('|');G[k].u[sp(a)]={n:sp(b),inv:f[0]==='/',f:+f.replace('/',''),o:+(o||0)}}}
 const convert=(g,v,a,b)=>{const p=G[g].u[a],q=G[g].u[b],z=p.inv?p.f/v:v*p.f+p.o;return q.inv?q.f/z:(z-q.o)/q.f};
 const fmtU=v=>{if(!isFinite(v))return'–';const a=Math.abs(v);if(a&&(a<1e-6||a>=1e13)){const[m,e]=v.toExponential(3).split('e');return(+m).toLocaleString()+' × 10'+[...String(+e)].map(c=>c==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('')}
@@ -286,7 +319,7 @@ const IMG={neg:false,commit:imCommit,conv:(v,a,b)=>{const n=im(v,a);return b==='
 for(const k in G){const o=U.g[k]||{},l=(o.list||[]).filter(u=>G[k].u[u]),S=U.g[k]={list:l.length?l:[...G[k].on],on:o.on,x:String(o.x)};if(!S.list.includes(S.on)){S.on=S.list[0];S.x=G[k].x}S.x=plain(calc(S.x))}
 els.units.querySelector('.task').outerHTML='<div id="uni"><div id="ugroups"></div><div class="cft"><button class="btn" id="gadd">+ Group</button></div></div>';
 const UB=els.units.querySelector('#ugroups');
-function groups(){UB.innerHTML=U.groups.map(k=>`<div class="ug" data-g="${k}"><div class="ugh"><button class="grip" aria-label="Move ${G[k].n}" title="Drag to change the order"></button><button class="ugb"><b>${G[k].n}</b><small></small>${svg('<path d="M8 4l8 8-8 8"/>','chev')}</button></div><div class="fold"><div><div class="rows"></div><div class="ugf"><button class="btn">+ Unit</button></div></div></div></div>`).join('');
+function groups(){UB.innerHTML=U.groups.map(k=>`<div class="ug" data-g="${k}"><div class="ugh"><button class="grip" aria-label="Move ${G[k].n}" title="Drag to change the order"></button><button class="ugb">${svg(GI[k],'gi')}<b>${G[k].n}</b><small></small>${svg('<path d="M8 4l8 8-8 8"/>','chev')}</button></div><div class="fold"><div><div class="rows"></div><div class="ugf"><button class="btn">+ ${G[k].n} Unit</button></div></div></div></div>`).join('');
  for(const e of UB.children){const k=e.dataset.g,S=U.g[k],u=G[k].u,sm=e.querySelector('small');
   const L=LU[k]=converter({S,box:e.querySelector('.rows'),name:c=>u[c].n,row:c=>who(c,u[c].n),keep:keepU,neg:k==='temp',after:()=>{sm.textContent=S.list.join(', ')},
    conv:(v,a,b)=>convert(k,v,a,b),round:(c,v)=>+v.toPrecision(6),fmt:(c,v)=>k==='temp'?(Math.round(v*100)/100||0).toLocaleString(undefined,{maximumFractionDigits:2}):fmtU(v),...(k==='image'?IMG:{})});
@@ -297,8 +330,33 @@ function groups(){UB.innerHTML=U.groups.map(k=>`<div class="ug" data-g="${k}"><d
   e.querySelector('.ugb').onclick=()=>{const on=!U.open.includes(k);U.open=flip(U.open,k,on);keepU();f();if(on)setTimeout(()=>{const r=e.getBoundingClientRect(),h=document.querySelector('header').offsetHeight+66,d=Math.min(r.bottom-innerHeight+14,r.top-h);if(d>0)scrollBy({top:d,behavior:'smooth'})},200)};
   e.querySelector('.btn').onclick=()=>choose({title:G[k].n,list:S.list,all:Object.keys(u).map(c=>({id:c,html:who(c,u[c].n),f:c+' '+u[c].n})),ok:l=>{if(!l.includes(S.on))L.select(l[0]);S.list=l;keepU();L.rows()}})}}
 sortable(UB,()=>{U.groups=[...UB.children].map(e=>e.dataset.g);keepU()});
-els.units.querySelector('#gadd').onclick=()=>choose({title:'Groups',list:U.groups,all:Object.keys(G).map(k=>({id:k,html:who(G[k].n,Object.keys(G[k].u).join(', ')),f:G[k].n})),ok:l=>{U.groups=l;keepU();T=null;groups()}});
+els.units.querySelector('#gadd').onclick=()=>choose({title:'Groups',list:U.groups,all:Object.keys(G).map(k=>({id:k,html:svg(GI[k],'gi')+who(G[k].n,Object.keys(G[k].u).join(', ')),f:G[k].n})),ok:l=>{U.groups=l;keepU();T=null;groups()}});
 
-look();draw();LC.rows();groups();rates();
+/* ---------- Unit Price ---------- */
+// Each product: p = price, a = amount, u = unit. Products of the same kind (weight, volume, length, pieces) are compared.
+const PKEY='pocketkit-price',PU={g:['kg',1e-3],kg:['kg',1],ml:['L',1e-3],L:['L',1],pcs:['piece',1],m:['m',1],oz:['kg',LB/16],lb:['kg',LB]};
+let Q=read(PKEY);Q=Array.isArray(Q)&&Q.length>1?Q.map(q=>({p:plain(calc(String(q.p))),a:plain(calc(String(q.a))),u:PU[q.u]?q.u:'g'})):[{p:'0',a:'0',u:'g'},{p:'0',a:'0',u:'g'}];
+els.price.querySelector('.task').outerHTML='<div id="upr"><div class="uh"><i></i><span>Price</span><span>Amount</span><span>Unit Price</span></div><div id="urows" class="rows"></div><div class="uft"><button class="btn" id="uadd">+ Product</button><button class="btn" id="uclr">Clear</button></div></div>';
+const keepQ=()=>write(PKEY,Q),$u=id=>els.price.querySelector('#'+id);let F=[]; // F: the fields in typing order: price, amount, price, amount…
+$('pu').innerHTML=Object.keys(PU).map(u=>`<button data-u="${u}">${u}</button>`).join('');
+const money=v=>v.toLocaleString(undefined,v&&Math.abs(v)<.1?{maximumSignificantDigits:2}:{minimumFractionDigits:2,maximumFractionDigits:2});
+function products(){$('upr').classList.toggle('many',Q.length>2);
+ $u('urows').innerHTML=Q.map((q,i)=>{const n=String.fromCharCode(65+i%26);return`<div class="ur"><b>${n}</b><button class="uf" aria-label="Price ${n}"></button><button class="uf" aria-label="Amount ${n}"></button><div class="ue"><b></b><small></small></div>${Q.length>2?`<button class="ux" aria-label="Remove ${n}" title="Remove">${svg('<path d="M5 5l14 14M19 5L5 19"/>','')}</button>`:''}</div>`}).join('');
+ F=Q.flatMap((q,i)=>['p','a'].map(k=>{const S={get x(){return q[k]},set x(v){q[k]=v}},L=typer({S},S,keepQ,v=>k==='p'?+v.toFixed(2):+v.toPrecision(6));L.q=q;L.k=k;L.show=prices;L.el=$u('urows').children[i].querySelectorAll('.uf')[k==='p'?0:1];
+  if(k==='a'){L.unit=()=>q.u;L.setUnit=u=>{q.u=u;keepQ();prices()}}
+  const next=()=>F[F.indexOf(L)+1];L.go=()=>next()?'Next':'Done';L.next=()=>{const n=next();n?edit(n):typing(false)};L.el.onclick=()=>edit(L);return L}));
+ [...$u('urows').querySelectorAll('.ux')].forEach((b,i)=>b.onclick=()=>{typing(false);Q.splice(i,1);keepQ();T=null;products()});prices()}
+function edit(L){if(T&&T!==L){const o=T;o.settle();T=L;o.show()}T=L;L.settle();if(isTyping()){L.show();setTimeout(reveal,60)}else typing(true)}
+function prices(){const on=isTyping();
+ for(const L of F){const a=on&&T===L,x=L.S.x,v=calc(x),t=L.fresh?(L.k==='p'?money(v):fmtU(v)):typed(x);L.el.innerHTML=`<span>${isFinite(v)?t:'–'}</span>${L.k==='a'?`<small>${L.q.u}</small>`:''}`;
+  L.el.className='uf'+(a?' act':'')+(a&&L.fresh?' new':'')+(t.length>(L.k==='p'?7:6)?' s':'')+(v?'':' z')}
+ const res=Q.map(q=>{const p=calc(q.p),a=calc(q.a)*PU[q.u][1];return p>0&&a>0&&isFinite(p/a)?p/a:null});
+ Q.forEach((q,i)=>{const per=PU[q.u][0],peers=res.filter((v,j)=>v!==null&&PU[Q[j].u][0]===per),v=res[i],min=Math.min(...peers),cmp=v!==null&&peers.length>1,best=cmp&&v<=min*(1+1e-9),e=$u('urows').children[i],pc=Math.round((v/min-1)*100);
+  e.classList.toggle('best',best);e.querySelector('.ue b').textContent=v===null?'–':money(v);e.querySelector('.ue small').textContent=v===null?'':'per '+per+(cmp&&!best?' · +'+(pc?pc.toLocaleString():'<1')+'%':'')});
+ if(on&&F.includes(T))padState(T)}
+$u('uadd').onclick=()=>{if(T)T.settle();Q.push({p:'0',a:'0',u:Q[Q.length-1].u});keepQ();T=null;products();edit(F[F.length-2])};
+$u('uclr').onclick=()=>{typing(false);Q=[0,1].map(()=>({p:'0',a:'0',u:Q[0].u}));keepQ();T=null;products()};
+
+look();draw();LC.rows();groups();products();rates();
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
