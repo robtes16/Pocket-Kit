@@ -112,10 +112,10 @@ dialog h2{margin:2px 8px 12px;font-size:18px}dialog .blk{padding:10px 9px 9px;ma
 <div class="blk"><h3>Color Theme</h3><div id="theme"><button class="btn" id="auto" title="Follow light and dark of the iPhone">Auto</button><input type="range" id="tint" min="0" max="240" step="1" aria-label="Tint"><span id="tval"></span></div></div>
 <p id="ver"></p><div class="e"><button class="pill" id="cancel">Cancel</button><button class="pill cta" id="ok">OK</button></div></dialog>
 <dialog id="pick" aria-labelledby="pt"><h2 id="pt"></h2><input id="q" type="text" aria-label="Search" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><div id="plist"></div><div class="e"><button class="pill" id="pcancel">Cancel</button><button class="pill cta" id="pok">OK</button></div></dialog>
-<dialog id="fwin" aria-label="Search"><div id="fbar"><input id="fq" type="text" placeholder="Search, for example 25 cm" aria-label="Search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button class="btn" id="fx">Cancel</button></div><div id="flist"></div></dialog>
+<dialog id="fwin" aria-label="Search"><div id="fbar"><input id="fq" type="text" placeholder="Search, for example 1/3 cup" aria-label="Search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button class="btn" id="fx">Cancel</button></div><div id="flist"></div></dialog>
 <div id="pad" role="group" aria-label="Keypad"><div id="pu" hidden></div><div id="pk"></div></div>
 <script>
-const VERSION='0.12 beta',KEY='pocketkit-settings',$=id=>document.getElementById(id);
+const VERSION='0.13 beta',KEY='pocketkit-settings',$=id=>document.getElementById(id);
 // One entry per block. "body" is what shows when the block is unfolded.
 const BLOCKS={
  currency:{name:'Currency',icon:'<path d="M18.5 6.2A7.5 7.5 0 1 0 18.5 17.8M3 10h10M3 14h10"/>',body:''},
@@ -310,7 +310,7 @@ const GI={
  fuel:'<path d="M4.500 20.500V5a1.500 1.500 0 0 1 1.500-1.500h6.500A1.500 1.500 0 0 1 14 5v15.500M3 20.500h12.500M7 7h4.500v3.500H7ZM14 12.500h1.500a1.500 1.500 0 0 1 1.500 1.500v3a1.700 1.700 0 0 0 3.400 0V9L17.500 6"/>'};
 // Dutch names, only to search with
 const DUTCH={length:'lengte afstand',image:'afbeelding beeld foto resolutie ppi',temp:'temperatuur graden',weight:'gewicht massa',volume:'inhoud',speed:'snelheid',area:'oppervlakte vierkante',time:'tijd duur',data:'opslag bestandsgrootte',energy:'energie',power:'vermogen',pressure:'druk bandenspanning',fuel:'brandstof verbruik benzine',
- 'in':'duim inches','ft':'voet feet',mi:'mijl miles',nmi:'zeemijl',yd:'yards',lb:'pond pounds',oz:'ons ounces',t:'ton',ct:'karaat',tsp:'theelepel',tbsp:'eetlepel',cup:'kop kopje cups','fl oz':'vloeibare ounce',mph:'mijl per uur','km/h':'kilometer per uur kmh','m/s':'meter per seconde',kn:'knoop knopen','m²':'vierkante meter','cm²':'vierkante centimeter','dm²':'vierkante decimeter','mm²':'vierkante millimeter','km²':'vierkante kilometer','ft²':'vierkante voet','m³':'kubieke meter kuub',s:'seconde seconden',min:'minuut minuten',h:'uur uren',d:'dag dagen',wk:'weken',yr:'jaar',kcal:'kilocalorie',hp:'paardenkracht pk','°C':'graden',dpi:'ppi resolutie','L/100km':'liter per 100','km/L':'1 op'};
+ 'in':'duim inches','ft':'voet feet',mi:'mijl miles',nmi:'zeemijl',yd:'yards',lb:'pond pounds',oz:'ons ounces',t:'ton',ct:'karaat',tsp:'theelepel tl teaspoons',tbsp:'eetlepel el tablespoons',cup:'kop kopje cups','fl oz':'vloeibare ounce',mph:'mijl per uur','km/h':'kilometer per uur kmh','m/s':'meter per seconde',kn:'knoop knopen','m²':'vierkante meter','cm²':'vierkante centimeter','dm²':'vierkante decimeter','mm²':'vierkante millimeter','km²':'vierkante kilometer','ft²':'vierkante voet','m³':'kubieke meter kuub',s:'seconde seconden',min:'minuut minuten',h:'uur uren',d:'dag dagen',wk:'weken',yr:'jaar',kcal:'kilocalorie',hp:'paardenkracht pk','°C':'graden',dpi:'ppi resolutie','L/100km':'liter per 100','km/L':'1 op'};
 const G={};for(const k in GROUPS){const[n,on,x,u]=GROUPS[k],sp=t=>t.replace(/_/g,' ');G[k]={n,x,on:on.split(' ').map(sp),u:{}};for(const d of u.split(' ')){const[a,b,f,o]=d.split('|');G[k].u[sp(a)]={n:sp(b),inv:f[0]==='/',f:+f.replace('/',''),o:+(o||0)}}}
 const convert=(g,v,a,b)=>{const p=G[g].u[a],q=G[g].u[b],z=p.inv?p.f/v:v*p.f+p.o;return q.inv?q.f/z:(z-q.o)/q.f};
 const fmtU=v=>{if(!isFinite(v))return'–';const a=Math.abs(v);if(a&&(a<1e-6||a>=1e13)){const[m,e]=v.toExponential(3).split('e');return(+m).toLocaleString()+' × 10'+[...String(+e)].map(c=>c==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('')}
@@ -378,16 +378,22 @@ function findAll(){const on=S.order.filter(k=>!S.hidden.includes(k)),L=[];
  for(const g of gs){const l=U.g[g].list;for(const id of [...l,...Object.keys(G[g].u).filter(c=>!l.includes(c))])L.push({k:'unit',g,id,a:id,b:G[g].u[id].n+' · '+G[g].n,icon:GI[g],sym:id,off:!U.groups.includes(g)||!l.includes(id),w:G[g].u[id].n+' '+(DUTCH[id]||'')})}
  for(const id of new Set([...C.list,...Object.keys(R?R.r:{}).filter(EN.cur)]))L.push({k:'cur',id,a:id,b:EN.cur(id),sym:id,off:!C.list.includes(id),w:[EN.cur(id),NL.cur(id),NOFLAG.test(id)?'':EN.reg(REG[id]||id)+' '+NL.reg(REG[id]||id),{EUR:'€',USD:'$',GBP:'£',JPY:'¥'}[id]||''].join(' ')});
  return L}
-let FA=[],FR=[],FN=null;
-function find(){const t=$('fq').value.trim(),m=t.match(/^(\d+(?:[.,]\d+)?)\s*(?!\d)(.*)$/);FN=m?m[1].replace(',','.'):null;const raw=m?m[2].trim():t,q=bare(raw);
- if(!q)FR=FA.filter(i=>FN?i.k==='unit'&&!i.off||i.k==='cur'&&!i.off:i.k==='block'||i.k==='group'&&!i.off);
- else{const score=i=>{const w=bare(i.w),y=i.sym?bare(i.sym):'';return(i.sym===raw?0:y===q?1:w===q?1.5:y&&y.startsWith(q)?2:w.split(/[\s(]+/).some(x=>x.startsWith(q))||w.startsWith(q)?3:q.length>1&&(w.includes(q)||y.includes(q))?4:9)+(i.off?.4:0)};
-  FR=FA.filter(i=>!FN||i.sym).map(i=>[score(i),i]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).slice(0,40)}
- $('flist').innerHTML=FR.map((i,n)=>`<button class="p" data-n="${n}">${i.k==='cur'?flag(i.id):`<span class="gi">${svg(i.icon,'')}</span>`}<span class="who"><b>${FN&&i.sym?typed(FN)+' ':''}${i.a}</b>${i.b||i.off?`<small>${i.b}${i.off?(i.b?' · ':'')+'off':''}</small>`:''}</span></button>`).join('')||'<p class="hint" style="padding:12px">Nothing found.</p>';$('flist').scrollTop=0}
-function go(i){$('fq').blur();$('fwin').close();const k=i.k==='block'?i.id:i.k==='cur'?'currency':'units';
+let FA=[],FR=[],FN=null,FT=''; // FN: the amount, FT: how it was typed
+// the amount in front: 25, 2.5, 2,5, -5, 1/3, 1 1/2, 1½, 6 x 330
+function amountIn(t){t=t.replace(/[¼-¾⅐-⅞]/g,c=>' '+c.normalize('NFKD').replace('⁄','/')).trim();
+ const n='\\d+(?:[.,]\\d+)?',m=t.match(new RegExp(`^(-?)((?:\\d+\\s+(?=\\d+\\s*/))?${n}(?:\\s*[/÷x×*+]\\s*${n})*)(?![\\d.,])\\s*(.*)$`,'i'));if(!m)return[null,'',t];
+ const v=calc(m[2].replace(/,/g,'.').replace(/(\d)\s+(\d+\s*\/)/,'$1+$2').replace(/\s/g,'').replace(/[/]/g,'÷').replace(/[x*]/gi,'×'))*(m[1]?-1:1);
+ return isFinite(v)?[plain(v),(m[1]+m[2]).replace(/\s*([x×*+])\s*/gi,(a,o)=>' '+(o==='+'?o:'×')+' '),m[3]]:[null,'',t]}
+function find(){const a=amountIn($('fq').value);FN=a[0];FT=/[/ ×+]/.test(a[1])?a[1]:FN&&(FN[0]==='-'?'-':'')+typed(FN.replace('-',''));const raw=a[2].trim(),q0=bare(raw);
+ if(!q0)FR=FA.filter(i=>FN?i.k==='unit'&&!i.off||i.k==='cur'&&!i.off:i.k==='block'||i.k==='group'&&!i.off);
+ else{const score=(i,q)=>{const w=bare(i.w),y=i.sym?bare(i.sym):'';return(i.sym===raw?0:y===q?1:w===q?1.5:y&&y.startsWith(q)?2:w.split(/[\s(]+/).some(x=>x.startsWith(q))||w.startsWith(q)?3:q.length>1&&(w.includes(q)||y.includes(q))?4:9)+(i.off?.4:0)};
+  const qs=[q0,...(q0.length>3?[/s$/,/en$/,/es$/].filter(e=>e.test(q0)).map(e=>q0.replace(e,'')):[])]; // plurals: cups, liters, mijlen
+  FR=FA.filter(i=>!FN||i.sym).map(i=>[Math.min(...qs.map((q,n)=>score(i,q)+(n?.1:0))),i]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).slice(0,40)}
+ $('flist').innerHTML=FR.map((i,n)=>`<button class="p" data-n="${n}">${i.k==='cur'?flag(i.id):`<span class="gi">${svg(i.icon,'')}</span>`}<span class="who"><b>${FN&&i.sym?FT+' ':''}${i.a}</b>${i.b||i.off?`<small>${i.b}${i.off?(i.b?' · ':'')+'off':''}</small>`:''}</span></button>`).join('')||'<p class="hint" style="padding:12px">Nothing found.</p>';$('flist').scrollTop=0}
+function go(i){$('fq').blur();$('fwin').close();document.activeElement.blur();const k=i.k==='block'?i.id:i.k==='cur'?'currency':'units';
  if(S.hidden.includes(k)){S.hidden=flip(S.hidden,k,false);draw()}S.open=flip(S.open,k,true);save();fold(k);let L=null;
  if(i.g){if(!U.groups.includes(i.g)){U.groups.push(i.g);keepU();T=null;groups()}L=LU[i.g];L.open()}else if(i.k==='cur')L=LC;
- if(i.sym){if(!L.S.list.includes(i.id)){L.S.list.push(i.id);L.keep();L.rows()}if(T&&T!==L)T.settle();T=L;L.select(i.id);if(FN){L.S.x=plain(+FN);L.keep()}typing(true);L.show();setTimeout(reveal,520)}
+ if(i.sym){if(!L.S.list.includes(i.id)){L.S.list.push(i.id);L.keep();L.rows()}if(T&&T!==L)T.settle();T=L;L.select(i.id);if(FN){L.S.x=FN;L.keep()}typing(true);L.show();setTimeout(reveal,520)}
  else setTimeout(()=>{const e=i.g?UB.querySelector(`[data-g="${i.g}"]`):els[k],h=document.querySelector('header').offsetHeight+(i.g?56:10);scrollBy({top:e.getBoundingClientRect().top-h,behavior:'smooth'})},240)}
 $('find').onclick=()=>{typing(false);FA=findAll();$('fq').value='';find();$('fwin').showModal();$('fq').focus()};
 $('fq').oninput=find;$('fq').onkeydown=e=>{if(e.key==='Enter'&&FR[0]&&$('fq').value.trim()){e.preventDefault();e.stopPropagation();go(FR[0])}};
