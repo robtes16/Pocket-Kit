@@ -10,9 +10,9 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <style>
 /* the look of File Kit: gray panel, lighter blocks with a thin light line on top, blue for what is on */
-:root{color-scheme:dark;--orange:#f5b55c;--red:#ff9a94;--g:38;--bg:rgb(var(--g) var(--g) var(--g));--gb:color-mix(in srgb,var(--bg) 96%,#fff);--tk:rgba(255,255,255,.05);--hi:rgba(255,255,255,.07);--top:rgba(255,255,255,.025);--shade:rgba(0,0,0,.22);--ink:#e6e6e6;--dim:#adadad;--hov:rgba(255,255,255,.08);--fline:color-mix(in srgb,var(--bg) 80%,#fff);--edge:#888;--sw:color-mix(in srgb,var(--bg) 78%,#fff);--blue:#1473e6}
-:root.lt{color-scheme:light;--orange:#8f5200;--red:#b3261e;--gb:color-mix(in srgb,var(--bg) 95%,#000);--tk:rgba(255,255,255,.25);--hi:rgba(255,255,255,.9);--top:rgba(255,255,255,.35);--shade:rgba(0,0,0,.14);--ink:#222;--dim:#5c5c5c;--hov:rgba(0,0,0,.06);--fline:#9a9a9a;--edge:#8e8e8e;--sw:#a0a0a0}
-:root.mid{--orange:#5e3600;--red:#8c0f0a;--dim:#3f3f3f;--edge:#6e6e6e;--fline:#7c7c7c;--sw:#868686}
+:root{color-scheme:dark;--orange:#f5b55c;--red:#ff9a94;--g:38;--bg:rgb(var(--g) var(--g) var(--g));--gb:color-mix(in srgb,#fff var(--lift,4%),var(--bg));--tk:rgba(255,255,255,.05);--hi:rgba(255,255,255,.07);--top:rgba(255,255,255,.025);--shade:rgba(0,0,0,.22);--ink:#e6e6e6;--dim:#adadad;--hov:rgba(255,255,255,.08);--fline:color-mix(in srgb,var(--bg) 80%,#fff);--edge:color-mix(in srgb,var(--bg) 55%,#fff);--sw:color-mix(in srgb,var(--bg) 78%,#fff);--blue:#1473e6}
+:root.lt{color-scheme:light;--orange:#8f5200;--red:#b3261e;--gb:color-mix(in srgb,var(--bg) 95%,#000);--tk:rgba(255,255,255,.25);--hi:rgba(255,255,255,.9);--top:rgba(255,255,255,.35);--shade:rgba(0,0,0,.14);--ink:#222;--dim:#5c5c5c;--hov:rgba(0,0,0,.06);--fline:color-mix(in srgb,var(--bg) 65%,#000);--edge:color-mix(in srgb,var(--bg) 60%,#000);--sw:color-mix(in srgb,var(--bg) 68%,#000)}
+:root.mid{--orange:#5e3600;--red:#8c0f0a}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
 body{margin:0;color:var(--ink);font:16px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%;user-select:none;-webkit-user-select:none}
@@ -45,7 +45,11 @@ dialog h2{margin:2px 8px 12px;font-size:18px}dialog .blk{padding:10px 9px 9px;ma
 .grip{flex:none;width:44px;height:46px;border-radius:8px;touch-action:none;cursor:ns-resize;color:var(--dim);background:linear-gradient(currentColor,currentColor) 50% 19px/18px 1.5px no-repeat,linear-gradient(currentColor,currentColor) 50% 25px/18px 1.5px no-repeat}@media(hover:hover){.grip:hover{color:var(--ink)}}
 .on{flex:1;display:flex;align-items:center;justify-content:space-between;height:46px;padding:0 12px 0 2px;border-radius:8px;text-align:left;font-weight:inherit}@media(hover:hover){.on:hover{background:var(--hov)}}
 .sw{flex:none;width:42px;height:23px;border-radius:12px;background:var(--sw);position:relative}.sw::after{content:"";position:absolute;left:3px;top:3px;width:17px;height:17px;border-radius:50%;background:#e2e2e2;transition:left .12s}[aria-checked=true]>.sw{background:var(--blue)}[aria-checked=true]>.sw::after{left:22px;background:#fff}
-#themes{display:grid;grid-template-columns:1.3fr repeat(4,1fr);gap:9px;padding:0 6px 4px}#themes button{height:40px;padding:0;border:1px solid var(--edge);border-radius:7px;color:var(--ink)}@media(hover:hover){#themes button:hover{filter:brightness(1.12)}}#themes button[aria-pressed=true]{outline:2px solid #378ef0;outline-offset:2px;font-weight:600}
+#theme{display:flex;align-items:center;gap:12px;padding:0 6px 2px}#theme .btn{padding:0 13px}#auto[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+#tint{flex:1;height:44px;margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer}
+#tint::-webkit-slider-runnable-track{height:12px;border-radius:6px;border:1px solid var(--edge);background:linear-gradient(90deg,#000,#f0f0f0)}#tint::-moz-range-track{height:10px;border-radius:6px;border:1px solid var(--edge);background:linear-gradient(90deg,#000,#f0f0f0)}
+#tint::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-9px;border-radius:50%;border:3px solid #fff;background:rgb(var(--g) var(--g) var(--g));box-shadow:0 0 0 1px #0006,0 1px 4px #0008}#tint::-moz-range-thumb{width:22px;height:22px;border-radius:50%;border:3px solid #fff;background:rgb(var(--g) var(--g) var(--g));box-shadow:0 0 0 1px #0006}
+#tval{width:30px;text-align:right;font-variant-numeric:tabular-nums;color:var(--dim)}
 #ver{margin:2px 8px 14px;font-size:14px;color:var(--dim)}
 .e{display:flex;justify-content:flex-end;gap:10px;padding:0 2px 2px}
 .pill{min-width:92px;height:44px;border:2px solid var(--edge);border-radius:22px;padding:0 20px;font-weight:600}@media(hover:hover){.pill:hover{background:var(--hov)}}.cta{background:var(--blue);border-color:var(--blue);color:#fff}@media(hover:hover){.cta:hover{background:#2a86f5;border-color:#2a86f5}}
@@ -60,7 +64,7 @@ dialog h2{margin:2px 8px 12px;font-size:18px}dialog .blk{padding:10px 9px 9px;ma
 .who{flex:0 1 auto;overflow:hidden}.who b{display:block;font-size:16px;line-height:1.25}.who small{display:block;font-size:12.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .num{flex:1 0 auto;max-width:68%;margin-left:auto;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;cursor:ew-resize}.num b{display:block;font-size:22px;font-weight:600;line-height:1.2}.num b.s{font-size:18px}.num b.xs{font-size:14px}.num small{display:block;font-size:13px;color:var(--dim)}
 .crow.act{box-shadow:inset 0 0 0 2px #378ef0}.crow.new .num b span{background:var(--blue);color:#fff;border-radius:4px;padding:0 5px;margin-right:-5px}.crow.scrub .num b{color:#5aa5ff}.lt .crow.scrub .num b{color:#0b5cc0}
-.cft{display:flex;align-items:center;gap:12px;padding-top:4px}.cft p{flex:1;margin:0;text-align:right;font-size:13px;color:var(--dim)}.cft a{color:inherit;padding:6px 0}.cft .o{color:var(--orange)}.cft .r{color:var(--red)}
+.cft{display:flex;align-items:center;gap:12px;padding-top:4px}.cft p{flex:1;margin:0;text-align:right;font-size:13px;color:var(--dim)}.cft a{color:inherit;padding:6px 0}.cft a{opacity:.5}.cft .o{color:var(--orange)}.cft .r{color:var(--red)}
 #chint{margin:2px 4px 0;font-size:13.5px;color:var(--dim)}
 #pad{position:fixed;z-index:5;left:0;right:0;bottom:0;background:var(--gb);border-top:1px solid var(--fline);box-shadow:0 -4px 18px #0005;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));transform:translateY(105%);visibility:hidden;transition:transform .2s,visibility .2s}
 .typing #pad{transform:none;visibility:visible}.typing main{padding-bottom:calc(330px + env(safe-area-inset-bottom))}
@@ -79,12 +83,12 @@ dialog h2{margin:2px 8px 12px;font-size:18px}dialog .blk{padding:10px 9px 9px;ma
 <main id="blocks"></main>
 <dialog id="set" aria-labelledby="st"><h2 id="st">Settings</h2>
 <div class="blk"><h3>Blocks</h3><div id="items"></div></div>
-<div class="blk"><h3>Color Theme</h3><div id="themes"><button data-t="auto">Auto</button><button data-t="38" aria-label="Darkest" style="background:#262626"></button><button data-t="83" aria-label="Dark" style="background:#535353"></button><button data-t="184" aria-label="Light" style="background:#b8b8b8"></button><button data-t="240" aria-label="Lightest" style="background:#f0f0f0"></button></div></div>
+<div class="blk"><h3>Color Theme</h3><div id="theme"><button class="btn" id="auto" title="Follow light and dark of the iPhone">Auto</button><input type="range" id="tint" min="0" max="240" step="1" aria-label="Tint"><span id="tval"></span></div></div>
 <p id="ver"></p><div class="e"><button class="pill" id="cancel">Cancel</button><button class="pill cta" id="ok">OK</button></div></dialog>
 <dialog id="pick" aria-labelledby="pt"><h2 id="pt">Currencies</h2><input id="q" type="text" placeholder="Search by country or currency" aria-label="Search" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><div id="plist"></div><div class="e"><button class="pill" id="pcancel">Cancel</button><button class="pill cta" id="pok">OK</button></div></dialog>
 <div id="pad" role="group" aria-label="Keypad"><div></div></div>
 <script>
-const VERSION='0.5 beta',KEY='pocketkit-settings',$=id=>document.getElementById(id);
+const VERSION='0.6 beta',KEY='pocketkit-settings',$=id=>document.getElementById(id);
 // One entry per block. "body" is what shows when the block is unfolded.
 const BLOCKS={
  currency:{name:'Currency',icon:'<path d="M18.5 6.2A7.5 7.5 0 1 0 18.5 17.8M3 10h10M3 14h10"/>',body:''},
@@ -93,17 +97,20 @@ const BLOCKS={
  percent:{name:'Percent',icon:'<path d="M18.500 5.500l-13 13"/><circle cx="7" cy="7" r="2.700"/><circle cx="17" cy="17" r="2.700"/>',body:'<p class="hint">Percent calculation will go here.</p>'}
 };
 const svg=(d,c)=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
-let S={order:[],hidden:[],open:[],theme:'38'};
-try{const o=JSON.parse(localStorage.getItem(KEY));if(o)for(const k in S)if(typeof o[k]===typeof S[k]&&Array.isArray(o[k])===Array.isArray(S[k]))S[k]=o[k]}catch{}
-if(S.theme==='50')S.theme='38';
+let S={order:[],hidden:[],open:[],g:16,dk:16,auto:false};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o)for(const k in S)if(typeof o[k]===typeof S[k]&&Array.isArray(o[k])===Array.isArray(S[k]))S[k]=o[k];
+ if(o&&o.theme&&o.g===undefined){if(o.theme==='auto')S.auto=true;else if(+o.theme>50)S.g=+o.theme}}catch{}
 S.order=[...new Set([...S.order.filter(k=>BLOCKS[k]),...Object.keys(BLOCKS)])]; // new blocks join at the end
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const flip=(a,k,on)=>on?[...new Set([...a,k])]:a.filter(x=>x!==k);
 
-// Color Theme: the four grays of Photoshop; Auto follows the iPhone
-const dark=matchMedia('(prefers-color-scheme:dark)');
-function look(){const r=document.documentElement,g=S.theme==='auto'?(dark.matches?38:240):+S.theme;r.style.setProperty('--g',g);r.classList.toggle('lt',g>140);r.classList.toggle('mid',g===184);
- for(const b of $('themes').children)b.setAttribute('aria-pressed',b.dataset.t===S.theme)}
+// Color Theme: any gray from black to nearly white. Text turns dark where the gray gets light. Auto follows the iPhone.
+const dark=matchMedia('(prefers-color-scheme:dark)'),LIGHT=110;
+const tint=()=>S.auto?(dark.matches?S.dk:240):S.g;
+function look(){const r=document.documentElement,g=tint(),lt=g>LIGHT,v=(n,x)=>r.style.setProperty(n,x),gray=x=>{x=Math.round(x);return`rgb(${x},${x},${x})`};
+ const m=lt?(240-g)/(240-LIGHT):Math.max(0,(g-60)/(LIGHT-60)); // 0: far from the middle, 1: middle gray, where text needs all the contrast it can get
+ v('--g',g);v('--ink',gray(lt?34*(1-m):230+25*m));v('--dim',gray(lt?92-68*m:173+62*m));v('--lift',4+3*Math.max(0,1-g/38)+'%');
+ r.classList.toggle('lt',lt);r.classList.toggle('mid',lt&&g<205);$('tint').value=g;$('tval').textContent=g;$('auto').setAttribute('aria-pressed',S.auto)}
 dark.addEventListener('change',look);
 
 const els={};
@@ -128,7 +135,8 @@ function sortable(box,done){
   addEventListener('pointermove',move);addEventListener('pointerup',end);addEventListener('pointercancel',end)});
  box.addEventListener('keydown',e=>{const g=e.target.closest('.grip'),up=e.key==='ArrowUp';if(!g||!up&&e.key!=='ArrowDown')return;e.preventDefault();const it=g.parentNode,o=up?it.previousElementSibling:it.nextElementSibling;if(o){up?it.after(o):it.before(o);done()}})}
 sortable($('items'),()=>{if($('set').open)order()});
-$('themes').onclick=e=>{const t=e.target.dataset.t;if(t){S.theme=t;look()}};
+$('tint').oninput=e=>{S.auto=false;S.g=+e.target.value;if(S.g<=LIGHT)S.dk=S.g;look()};
+$('auto').onclick=()=>{if(S.auto)S.g=tint();S.auto=!S.auto;look()};
 let before; // Cancel and Esc: back to how it was when Settings opened
 const undo=()=>{S=JSON.parse(before);look();draw()};
 $('gear').onclick=()=>{typing(false);before=JSON.stringify(S);items();$('set').showModal();$('set').scrollTop=0;document.activeElement.blur()};
@@ -198,7 +206,7 @@ $('pad').onclick=e=>{const b=e.target.closest('button');if(b)key(b.dataset.k)};
 addEventListener('keydown',e=>{if(!document.body.classList.contains('typing')||e.metaKey||e.ctrlKey||document.querySelector('dialog[open]'))return;
  const k={Enter:'go','=':'go',Backspace:'del',Delete:'C','*':'×',x:'×','/':'÷','-':'−','+':'+',',':'.','.':'.'}[e.key]||(/^\d$/.test(e.key)?e.key:'');
  if(e.key==='Escape')typing(false);else if(k){e.preventDefault();key(k)}});
-document.addEventListener('click',e=>{if(e.isTrusted!==false&&document.body.classList.contains('typing')&&!e.target.closest('#pad,.crow,dialog'))typing(false)});
+document.addEventListener('click',e=>{if(e.isTrusted!==false&&document.body.classList.contains('typing')&&!e.composedPath().some(n=>n.matches&&n.matches('#pad,.crow,dialog')))typing(false)});
 
 // Choosing currencies
 let P=[];
