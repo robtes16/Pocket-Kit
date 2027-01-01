@@ -132,7 +132,7 @@ dialog h3{line-height:1.2}.srow{display:flex;align-items:center;justify-content:
 <dialog id="fwin" aria-label="Search"><div id="fbar"><input id="fq" type="text" placeholder="Search, for example 1/3 cup" aria-label="Search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button class="btn" id="fx">Cancel</button></div><div id="flist"></div></dialog>
 <div id="pad" role="group" aria-label="Keypad"><div id="pu" hidden></div><div id="pk"></div></div>
 <script>
-const VERSION='0.22 beta',KEY='pocketkit-settings',$=id=>document.getElementById(id);
+const VERSION='0.23 beta',KEY='pocketkit-settings',$=id=>document.getElementById(id);
 // One entry per block. "body" is what shows when the block is unfolded.
 const BLOCKS={
  currency:{name:'Currency',icon:'<path d="M18.5 6.2A7.5 7.5 0 1 0 18.5 17.8M3 10h10M3 14h10"/>',body:''},
@@ -201,7 +201,7 @@ sortable($('items'),()=>{if($('set').open)order()});
 $('tint').oninput=e=>{S.auto=false;S.g=+e.target.value;if(S.g<=LIGHT)S.dk=S.g;look()};
 $('auto').onclick=()=>{if(S.auto)S.g=tint();S.auto=!S.auto;look()};
 let before; // Cancel and Esc: back to how it was when Settings opened
-const undo=()=>{S=JSON.parse(before);look();draw();decimals()};
+const undo=()=>{S={...JSON.parse(before),open:S.open};look();draw();decimals()};
 const FORMS={}; // the redraw functions of the blocks with fields
 function decimals(){if((S.lang==='nl'?'nl':'en')!==LANG)language();for(const b of $('dec').children)b.setAttribute('aria-pressed',+b.dataset.d===S.dec);$('dex').innerHTML=[1234.56789,.00123456].map(fmtU).join('<br>');for(const k in LU)LU[k].show();LC.show();prices();for(const k in FORMS)FORMS[k]();$('pk').querySelector('[data-k="."]').textContent=DEC();
  for(const id of['lang','num'])for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v===S[id])}
@@ -504,6 +504,14 @@ $('flist').onclick=e=>{const b=e.target.closest('.p');if(b)go(FR[+b.dataset.n])}
 $('fx').onclick=()=>$('fwin').close();
 $('fwin').addEventListener('click',e=>{if(e.target===$('fwin')){const r=$('fwin').getBoundingClientRect();if(e.clientY>r.bottom||e.clientY<r.top||e.clientX<r.left||e.clientX>r.right)$('fwin').close()}});
 
+// A fresh start, or 10 minutes without a touch: all blocks folded. Not after the reload for a new version.
+const IDLE=6e5;let used=Date.now();
+function foldAll(){if(!S.open.length)return;typing(false);S.open=[];save();for(const k in els)fold(k);scrollTo(0,0)}
+const idle=()=>{if(!document.hidden&&Date.now()-used>=IDLE){foldAll();used=Date.now()}};
+for(const t of['pointerdown','keydown','wheel'])addEventListener(t,()=>{idle();used=Date.now()},{capture:true,passive:true});
+document.addEventListener('visibilitychange',idle);addEventListener('pageshow',idle);setInterval(idle,15e3);
+try{if(sessionStorage.getItem('pocketkit-keep'))sessionStorage.removeItem('pocketkit-keep');else{S.open=[];save()}}catch{S.open=[]}
+
 look();learn(document.body);for(const k in els)learn(els[k]);language();rates();
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 // New version: look for it every time the app comes to the front, and switch over by itself when nothing is being typed or set
@@ -511,6 +519,6 @@ let looked=0;
 async function update(){if(document.hidden||Date.now()-looked<15e3)return;looked=Date.now();
  try{const t=await(await fetch('index.html?check='+Date.now(),{cache:'no-store'})).text(),v=(t.match(/VERSION='([^']+)'/)||[])[1];if(!v||v===VERSION)return;
   if(sessionStorage.getItem('pocketkit-tried')===v)return; // tried already: don't keep reloading
-  const go=()=>{if(isTyping()||document.querySelector('dialog[open]'))return setTimeout(go,2000);try{sessionStorage.setItem('pocketkit-tried',v)}catch{return}location.reload()};go()}catch{}}
+  const go=()=>{if(isTyping()||document.querySelector('dialog[open]'))return setTimeout(go,2000);try{sessionStorage.setItem('pocketkit-tried',v);sessionStorage.setItem('pocketkit-keep','1')}catch{return}location.reload()};go()}catch{}}
 document.addEventListener('visibilitychange',update);addEventListener('pageshow',update);addEventListener('online',update);update();
 </script></body></html>
