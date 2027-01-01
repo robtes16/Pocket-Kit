@@ -97,7 +97,8 @@ dialog h2{margin:2px 8px 12px;font-size:18px}dialog .blk{padding:10px 9px 9px;ma
 #pt{display:flex;align-items:center;gap:10px}#pt .gi{flex:none;width:25px;stroke-width:1.7}
 #q{flex:none;width:100%;height:44px;font:inherit;color:inherit;border:1px solid var(--fline);border-radius:7px;background:color-mix(in srgb,var(--bg) 76%,#000);padding:0 12px;user-select:text;-webkit-user-select:text}.lt #q{background:#fff}
 #plist{flex:1;overflow-y:auto;overscroll-behavior:contain;margin:10px 0;border-radius:8px;background:rgba(0,0,0,.14);padding:4px}.lt #plist{background:rgba(0,0,0,.05)}
-.p{display:flex;align-items:center;gap:11px;width:100%;height:50px;padding:0 12px;border-radius:6px;text-align:left}@media(hover:hover){.p:hover{background:var(--hov)}}.p .who{flex:1}
+.pi{display:flex;align-items:center;border-radius:6px}.pi.drag{background:var(--tk);outline:2px solid var(--blue);outline-offset:-2px}.pi .grip{width:38px;height:50px;background-position:50% 21px,50% 27px}.pi .grip+.p{padding-left:4px}
+.p{display:flex;align-items:center;gap:11px;flex:1;height:50px;padding:0 12px;border-radius:6px;text-align:left}@media(hover:hover){.p:hover{background:var(--hov)}}.p .who{flex:1}
 .ck{flex:none;width:21px;height:21px;border-radius:5px;border:1px solid var(--edge)}[aria-checked=true]>.ck{border-color:#e4e4e4;background:#e4e4e4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 11'%3E%3Cpath d='M2 5.6l2.4 2.5L9 2.8' fill='none' stroke='%23333' stroke-width='1.7'/%3E%3C/svg%3E") center/17px no-repeat}.lt [aria-checked=true]>.ck{border-color:#777}
 .pill:disabled{opacity:.4}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -111,7 +112,7 @@ dialog h2{margin:2px 8px 12px;font-size:18px}dialog .blk{padding:10px 9px 9px;ma
 <dialog id="pick" aria-labelledby="pt"><h2 id="pt"></h2><input id="q" type="text" aria-label="Search" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><div id="plist"></div><div class="e"><button class="pill" id="pcancel">Cancel</button><button class="pill cta" id="pok">OK</button></div></dialog>
 <div id="pad" role="group" aria-label="Keypad"><div id="pu" hidden></div><div id="pk"></div></div>
 <script>
-const VERSION='0.10 beta',KEY='pocketkit-settings',$=id=>document.getElementById(id);
+const VERSION='0.11 beta',KEY='pocketkit-settings',$=id=>document.getElementById(id);
 // One entry per block. "body" is what shows when the block is unfolded.
 const BLOCKS={
  currency:{name:'Currency',icon:'<path d="M18.5 6.2A7.5 7.5 0 1 0 18.5 17.8M3 10h10M3 14h10"/>',body:''},
@@ -153,9 +154,11 @@ $('items').onclick=e=>{const b=e.target.closest('.on');if(!b)return;const on=b.g
 const child=(box,e)=>{while(e.parentNode!==box)e=e.parentNode;return e};
 function sortable(box,done){
  box.addEventListener('pointerdown',e=>{const g=e.target.closest('.grip');if(!g||e.button||e.sorted)return;e.sorted=true;const it=child(box,g),id=e.pointerId;it.classList.add('drag');
-  const move=m=>{if(m.pointerId!==id)return;const p=it.previousElementSibling,n=it.nextElementSibling,mid=x=>{const r=x.getBoundingClientRect();return r.top+r.height/2};
-   if(p&&m.clientY<mid(p))it.after(p);else if(n&&m.clientY>mid(n))it.before(n)};
-  const end=m=>{if(m.pointerId!==id)return;it.classList.remove('drag');removeEventListener('pointermove',move);removeEventListener('pointerup',end);removeEventListener('pointercancel',end);done()};
+  let y=e.clientY,run=true;const mid=x=>{const r=x.getBoundingClientRect();return r.top+r.height/2};
+  const place=()=>{const p=it.previousElementSibling,n=it.nextElementSibling;if(p&&y<mid(p))it.after(p);else if(n&&y>mid(n))it.before(n)};
+  const move=m=>{if(m.pointerId===id){y=m.clientY;place()}};
+  const edge=()=>{if(!run)return;const b=box.getBoundingClientRect(),d=y<b.top+36?y-b.top-36:y>b.bottom-36?y-b.bottom+36:0;if(d){const t=box.scrollTop;box.scrollTop+=Math.sign(d)*Math.min(14,3+Math.abs(d)/4);if(box.scrollTop!==t)place()}requestAnimationFrame(edge)};if(box.scrollHeight>box.clientHeight+1&&getComputedStyle(box).overflowY==='auto')requestAnimationFrame(edge);
+  const end=m=>{if(m.pointerId!==id)return;run=false;it.classList.remove('drag');removeEventListener('pointermove',move);removeEventListener('pointerup',end);removeEventListener('pointercancel',end);done()};
   addEventListener('pointermove',move);addEventListener('pointerup',end);addEventListener('pointercancel',end)});
  box.addEventListener('keydown',e=>{const g=e.target.closest('.grip'),up=e.key==='ArrowUp';if(!g||e.sorted||!up&&e.key!=='ArrowDown')return;e.sorted=true;e.preventDefault();const it=child(box,g),o=up?it.previousElementSibling:it.nextElementSibling;if(o){up?it.after(o):it.before(o);done()}})}
 sortable($('items'),()=>{if($('set').open)order()});
@@ -230,15 +233,16 @@ addEventListener('keydown',e=>{if(!isTyping()||!T||e.metaKey||e.ctrlKey||documen
 document.addEventListener('click',e=>{if(isTyping()&&!e.composedPath().some(n=>n.matches&&n.matches('#pad,.crow,.uf,#uadd,dialog')))typing(false)});
 
 // The window to switch items on and off. all: [{id,html,f}], f is the text to search in
-let P=[],W=null;
+let P=[],W=null,PO=[]; // P: what is on, PO: the order of all items
 const bare=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-function choose(w){typing(false);W=w;P=[...w.list];$('pt').innerHTML=svg(w.icon,'gi')+w.title;$('q').value='';$('q').hidden=w.all.length<13;$('q').placeholder=w.hint||'Search';picks();$('pick').showModal();document.activeElement.blur()}
-function picks(){const q=bare($('q').value.trim()),by=id=>W.all.find(a=>a.id===id),l=q?W.all.filter(a=>bare(a.f).includes(q)):[...W.list.map(by).filter(Boolean),...W.all.filter(a=>!W.list.includes(a.id))];
- $('plist').innerHTML=l.map(a=>`<button class="p" role="checkbox" aria-checked="${P.includes(a.id)}" data-c="${a.id}">${a.html}<span class="ck"></span></button>`).join('')||'<p class="hint" style="padding:12px">Nothing found.</p>';$('plist').scrollTop=0;$('pok').disabled=!P.length}
+function choose(w){typing(false);W=w;P=[...w.list];PO=[...w.list.filter(id=>w.all.some(a=>a.id===id)),...w.all.map(a=>a.id).filter(id=>!w.list.includes(id))];$('pt').innerHTML=svg(w.icon,'gi')+w.title;$('q').value='';$('q').hidden=w.all.length<13;$('q').placeholder=w.hint||'Search';picks();$('pick').showModal();document.activeElement.blur()}
+function picks(){const q=bare($('q').value.trim()),l=q?W.all.filter(a=>bare(a.f).includes(q)):PO.map(id=>W.all.find(a=>a.id===id));
+ $('plist').innerHTML=l.map(a=>`<div class="pi" data-c="${a.id}">${q?'':'<button class="grip" aria-label="Move" title="Drag to change the order"></button>'}<button class="p" role="checkbox" aria-checked="${P.includes(a.id)}" data-c="${a.id}">${a.html}<span class="ck"></span></button></div>`).join('')||'<p class="hint" style="padding:12px">Nothing found.</p>';$('plist').scrollTop=0;$('pok').disabled=!P.length}
+sortable($('plist'),()=>{PO=[...$('plist').children].map(e=>e.dataset.c)});
 $('q').oninput=picks;$('q').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
 $('plist').onclick=e=>{const b=e.target.closest('.p');if(!b)return;const on=!P.includes(b.dataset.c);P=flip(P,b.dataset.c,on);b.setAttribute('aria-checked',on);$('pok').disabled=!P.length};
 $('pcancel').onclick=()=>$('pick').close();
-$('pok').onclick=()=>{W.ok(P);$('pick').close()};
+$('pok').onclick=()=>{W.ok(PO.filter(id=>P.includes(id)));$('pick').close()};
 const who=(a,b)=>`<span class="who"><b>${a}</b><small>${b}</small></span>`;
 
 /* ---------- Currency ---------- */
@@ -280,7 +284,7 @@ const IN=.0254,LB=.45359237,GAL=3.785411784,UKG=4.54609,GROUPS={
  weight:['Weight','g kg oz lb','1000',`g|Gram|1e-3 kg|Kilogram|1 oz|Ounce|${LB/16} lb|Pound|${LB} mg|Milligram|1e-6 t|Metric_ton|1000 st|Stone|${LB*14} ton|US_ton|${LB*2000} ct|Carat|2e-4`],
  volume:['Volume','ml L tsp tbsp cup fl_oz gal','1000',`ml|Milliliter|1e-3 cl|Centiliter|.01 dl|Deciliter|.1 L|Liter|1 m³|Cubic_meter|1000 tsp|US_teaspoon|${GAL/768} tbsp|US_tablespoon|${GAL/256} cup|US_cup|${GAL/16} fl_oz|US_fluid_ounce|${GAL/128} pt|US_pint|${GAL/8} qt|US_quart|${GAL/4} gal|US_gallon|${GAL} UK_fl_oz|UK_fluid_ounce|${UKG/160} UK_pt|UK_pint|${UKG/8} UK_gal|UK_gallon|${UKG} in³|Cubic_inch|.016387064 ft³|Cubic_foot|28.316846592`],
  speed:['Speed','km/h mph m/s kn','100',`km/h|Kilometers_per_hour|${1/3.6} mph|Miles_per_hour|.44704 m/s|Meters_per_second|1 kn|Knot|${1852/3600} ft/s|Feet_per_second|.3048`],
- area:['Area','cm² m² km² ha ft² ac','10000',`mm²|Square_millimeter|1e-6 cm²|Square_centimeter|1e-4 m²|Square_meter|1 ha|Hectare|1e4 km²|Square_kilometer|1e6 in²|Square_inch|${IN*IN} ft²|Square_foot|${.3048**2} yd²|Square_yard|${.9144**2} ac|Acre|4046.8564224 mi²|Square_mile|${1609.344**2}`],
+ area:['Area','cm² dm² m² km² ha ft² ac','10000',`mm²|Square_millimeter|1e-6 cm²|Square_centimeter|1e-4 dm²|Square_decimeter|.01 m²|Square_meter|1 ha|Hectare|1e4 km²|Square_kilometer|1e6 in²|Square_inch|${IN*IN} ft²|Square_foot|${.3048**2} yd²|Square_yard|${.9144**2} ac|Acre|4046.8564224 mi²|Square_mile|${1609.344**2}`],
  time:['Time','s min h d wk','1','ms|Millisecond|1e-3 s|Second|1 min|Minute|60 h|Hour|3600 d|Day|86400 wk|Week|604800 yr|Year_of_365_days|31536000'],
  data:['Data','MB GB TB','1','B|Byte|1 KB|Kilobyte|1e3 MB|Megabyte|1e6 GB|Gigabyte|1e9 TB|Terabyte|1e12 bit|Bit|.125 Mbit|Megabit|125e3 Gbit|Gigabit|125e6 KiB|Kibibyte_(1024_bytes)|1024 MiB|Mebibyte_(1024_KiB)|1048576 GiB|Gibibyte_(1024_MiB)|1073741824 TiB|Tebibyte_(1024_GiB)|1099511627776'],
  energy:['Energy','kWh kJ kcal','1','J|Joule|1 kJ|Kilojoule|1e3 MJ|Megajoule|1e6 cal|Calorie|4.184 kcal|Kilocalorie|4184 Wh|Watt-hour|3600 kWh|Kilowatt-hour|36e5 BTU|British_thermal_unit|1055.05585262'],
@@ -306,7 +310,7 @@ const convert=(g,v,a,b)=>{const p=G[g].u[a],q=G[g].u[b],z=p.inv?p.f/v:v*p.f+p.o;
 const fmtU=v=>{if(!isFinite(v))return'–';const a=Math.abs(v);if(a&&(a<1e-6||a>=1e13)){const[m,e]=v.toExponential(3).split('e');return(+m).toLocaleString()+' × 10'+[...String(+e)].map(c=>c==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('')}
  return(a<1e-9?0:v).toLocaleString(undefined,a>=1e6?{maximumFractionDigits:0}:{maximumSignificantDigits:6})};
 const UKEY='pocketkit-units',U=Object.assign({groups:['length','image','temp','weight','volume','speed','area'],open:['length'],g:{},im:{px:3000,m:1.5,dpi:50.8,last:'m',resample:false},v:1},read(UKEY)),keepU=()=>write(UKEY,U),LU={};
-if((read(UKEY)||{v:2}).v!==2&&!U.groups.includes('image'))U.groups.splice(U.groups.indexOf('length')+1,0,'image');U.v=2; // new group in 0.8
+const UV=(read(UKEY)||{v:3}).v||1;if(UV<2&&!U.groups.includes('image'))U.groups.splice(U.groups.indexOf('length')+1,0,'image');U.v=3; // new group in 0.8
 U.groups=U.groups.filter(k=>G[k]);
 // Image Size works like the window in Photoshop. Resample off: the pixels stay, size and resolution change each other. Resample on: the pixels change.
 const im=(v,on)=>{const o=U.im;let{px,m,dpi}=o;
@@ -318,6 +322,7 @@ const imCommit=()=>{const S=U.g.image,o=U.im,n=im(calc(S.x),S.on),ok=x=>isFinite
 const IMG={neg:false,commit:imCommit,conv:(v,a,b)=>{const n=im(v,a);return b==='px'?n.px:b==='dpi'?n.dpi:n.m/G.image.u[b].f},
  round:(c,v)=>c==='px'?Math.round(v):+v.toFixed(c==='dpi'?1:3),fmt:(c,v)=>isFinite(v)?v.toLocaleString(undefined,{maximumFractionDigits:c==='px'?0:c==='dpi'?1:v<10?3:2}):'–'};
 for(const k in G){const o=U.g[k]||{},l=(o.list||[]).filter(u=>G[k].u[u]),S=U.g[k]={list:l.length?l:[...G[k].on],on:o.on,x:String(o.x)};if(!S.list.includes(S.on)){S.on=S.list[0];S.x=G[k].x}S.x=plain(calc(S.x))}
+if(UV<3&&!U.g.area.list.includes('dm²'))U.g.area.list.splice(U.g.area.list.indexOf('cm²')+1,0,'dm²'); // new in 0.11
 els.units.querySelector('.task').outerHTML='<div id="uni"><div id="ugroups"></div><div class="cft"><button class="btn" id="gadd">+ Group</button></div></div>';
 const UB=els.units.querySelector('#ugroups');
 function groups(){UB.innerHTML=U.groups.map(k=>`<div class="ug" data-g="${k}"><div class="ugh"><button class="grip" aria-label="Move ${G[k].n}" title="Drag to change the order"></button><button class="ugb">${svg(GI[k],'gi')}<b>${G[k].n}</b><small></small>${svg('<path d="M8 4l8 8-8 8"/>','chev')}</button></div><div class="fold"><div><div class="rows"></div><div class="ugf"><button class="btn">+ ${G[k].n} Unit</button></div></div></div></div>`).join('');
