@@ -105,6 +105,8 @@ dialog h3{line-height:1.2}.srow{display:flex;align-items:center;justify-content:
 #pk{max-width:480px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:52px;gap:7px}
 #pad button{border-radius:9px;background:var(--tk);box-shadow:inset 0 1px 0 var(--hi),0 1px 2px var(--shade);font-size:23px;font-weight:500}@media(hover:hover){#pad button:hover{background:color-mix(in srgb,var(--ink) 15%,transparent)}}#pad button:active{background:color-mix(in srgb,var(--ink) 30%,transparent)}
 #pad .op{color:var(--orange)}html[lang=nl] #pad .go:not(.eq){font-size:16px}#pad .go{padding:0;grid-area:4/4/6/5;background:var(--blue);color:#fff;font-size:18px;font-weight:600}#pad .go.eq{font-size:26px}@media(hover:hover){#pad .go:hover{background:#2a86f5}}#pad .z{grid-column:span 2}#pad .pm{display:none}#pad.neg .pm{display:block}#pad.neg .z{grid-column:auto}#pad svg{width:27px;margin:auto}
+#set,#pick{top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom)}
+#set{overflow:hidden;padding-bottom:0}#set[open]{display:flex;flex-direction:column}#set h2,#set .e{flex:none}#sbody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0 -10px;padding:1px 10px 0}#set .e{margin:0 -10px;padding:10px 12px 12px;border-top:1px solid var(--fline)}
 #pick{height:min(640px,calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));overflow:hidden}#pick[open]{display:flex;flex-direction:column}
 #pt{display:flex;align-items:center;gap:10px}#pt .gi{flex:none;width:25px;stroke-width:1.7}
 #fwin{margin-top:calc(8px + env(safe-area-inset-top));max-height:min(560px,calc(100dvh - 16px - env(safe-area-inset-top)));overflow:hidden}#fwin[open]{display:flex;flex-direction:column}#fbar{flex:none;display:flex;gap:8px}#fbar input{flex:1}
@@ -119,17 +121,17 @@ dialog h3{line-height:1.2}.srow{display:flex;align-items:center;justify-content:
 </style></head><body>
 <header><div class="bar"><h1>Pocket Kit</h1><button id="find" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500l5 5"/></svg></button><button id="gear" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M10.0 4.7L10.0 1.8L14.0 1.8L14.0 4.7L15.7 5.4L17.8 3.4L20.6 6.2L18.6 8.3L19.3 10.0L22.2 10.0L22.2 14.0L19.3 14.0L18.6 15.7L20.6 17.8L17.8 20.6L15.7 18.6L14.0 19.3L14.0 22.2L10.0 22.2L10.0 19.3L8.3 18.6L6.2 20.6L3.4 17.8L5.4 15.7L4.7 14.0L1.8 14.0L1.8 10.0L4.7 10.0L5.4 8.3L3.4 6.2L6.2 3.4L8.3 5.4ZM12 8.4a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2Z"/></svg></button></div></header>
 <main id="blocks"></main>
-<dialog id="set" aria-labelledby="st"><h2 id="st">Settings</h2>
+<dialog id="set" aria-labelledby="st"><h2 id="st">Settings</h2><div id="sbody">
 <div class="blk"><h3>Blocks</h3><div id="items"></div></div>
 <div class="blk"><h3>Language</h3><div class="srow"><span>App</span><div class="seg" id="lang" role="group" aria-label="App"><button data-v="en">English</button><button data-v="nl">Nederlands</button></div></div><div class="srow"><span>Numbers</span><div class="seg" id="num" role="group" aria-label="Numbers"><button data-v="eu">1.234,56</button><button data-v="us">1,234.56</button></div></div></div>
 <div class="blk"><h3>Units</h3><div class="srow"><span>Decimals<small id="dex"></small></span><div id="dec" role="group" aria-label="Decimals"><button data-d="0">0</button><button data-d="1">1</button><button data-d="2">2</button><button data-d="3">3</button><button data-d="4">4</button></div></div></div>
 <div class="blk"><h3>Color Theme</h3><div id="theme"><button class="btn" id="auto" title="Follow light and dark of the iPhone">Auto</button><input type="range" id="tint" min="0" max="240" step="1" aria-label="Tint"><span id="tval"></span></div></div>
-<p id="ver"></p><div class="e"><button class="pill" id="cancel">Cancel</button><button class="pill cta" id="ok">OK</button></div></dialog>
+<p id="ver"></p></div><div class="e"><button class="pill" id="cancel">Cancel</button><button class="pill cta" id="ok">OK</button></div></dialog>
 <dialog id="pick" aria-labelledby="pt"><h2 id="pt"></h2><input id="q" type="text" aria-label="Search" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><div id="plist"></div><div class="e"><button class="pill" id="pcancel">Cancel</button><button class="pill cta" id="pok">OK</button></div></dialog>
 <dialog id="fwin" aria-label="Search"><div id="fbar"><input id="fq" type="text" placeholder="Search, for example 1/3 cup" aria-label="Search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button class="btn" id="fx">Cancel</button></div><div id="flist"></div></dialog>
 <div id="pad" role="group" aria-label="Keypad"><div id="pu" hidden></div><div id="pk"></div></div>
 <script>
-const VERSION='0.18 beta',KEY='pocketkit-settings',$=id=>document.getElementById(id);
+const VERSION='0.19 beta',KEY='pocketkit-settings',$=id=>document.getElementById(id);
 // One entry per block. "body" is what shows when the block is unfolded.
 const BLOCKS={
  currency:{name:'Currency',icon:'<path d="M18.5 6.2A7.5 7.5 0 1 0 18.5 17.8M3 10h10M3 14h10"/>',body:''},
@@ -198,7 +200,7 @@ function decimals(){for(const b of $('dec').children)b.setAttribute('aria-presse
  for(const id of['lang','num'])for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v===S[id])}
 for(const id of['lang','num'])$(id).onclick=e=>{const b=e.target.closest('button');if(b){S[id]=b.dataset.v;decimals()}};
 $('dec').onclick=e=>{const b=e.target.closest('button');if(b){S.dec=+b.dataset.d;decimals()}};
-$('gear').onclick=()=>{typing(false);before=JSON.stringify(S);items();decimals();$('set').showModal();$('set').scrollTop=0;document.activeElement.blur()};
+$('gear').onclick=()=>{typing(false);before=JSON.stringify(S);items();decimals();$('set').showModal();$('sbody').scrollTop=0;document.activeElement.blur()};
 $('ok').onclick=()=>{save();$('set').close();if(S.lang!==LANG)location.reload()};
 $('cancel').onclick=()=>{undo();$('set').close()};
 $('set').addEventListener('cancel',undo);
