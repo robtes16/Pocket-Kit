@@ -123,21 +123,13 @@ dialog h3{line-height:1.2}.srow{display:flex;align-items:center;justify-content:
 .p{display:flex;align-items:center;gap:11px;flex:1;height:50px;padding:0 12px;border-radius:6px;text-align:left}@media(hover:hover){.p:hover{background:var(--hov)}}.p .who{flex:1}
 .ck{flex:none;width:21px;height:21px;border-radius:5px;border:1px solid var(--edge)}[aria-checked=true]>.ck{border-color:#e4e4e4;background:#e4e4e4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 11'%3E%3Cpath d='M2 5.6l2.4 2.5L9 2.8' fill='none' stroke='%23333' stroke-width='1.7'/%3E%3C/svg%3E") center/17px no-repeat}.lt [aria-checked=true]>.ck{border-color:#777}
 .pill:disabled{opacity:.4}
-/* the own list to choose one thing from: slides up from the bottom, as in Uitgaven */
-#sheet{width:min(440px,100vw - 16px);margin:auto auto calc(8px + max(env(safe-area-inset-bottom),var(--kb,0px)));padding:0;max-height:min(640px,78dvh);overflow:hidden;outline:0}#sheet[open]{display:flex;flex-direction:column}#sheet.tall{height:640px}#sheet.keys{max-height:calc(var(--vh) - 16px - env(safe-area-inset-top))}
-#sheet::backdrop{animation:dim .28s}#sheet.bye::backdrop{opacity:0;transition:opacity .2s}@keyframes dim{from{opacity:0}}
-.grab{flex:none;height:17px;display:grid;place-items:center;touch-action:none}.grab i{width:38px;height:5px;border-radius:3px;background:var(--fline)}#sheet h2{flex:none;margin:0;padding:2px 18px 11px;touch-action:none}
-#sq{flex:none;height:44px;margin:0 10px 10px;font:inherit;color:inherit;border:1px solid var(--fline);border-radius:7px;background:color-mix(in srgb,var(--bg) 76%,#000);padding:0 12px;user-select:text;-webkit-user-select:text}.lt #sq{background:#fff}
-#sl{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0 10px;border-radius:8px;background:rgba(0,0,0,.14);padding:4px}.tall #sl{flex:1}.lt #sl{background:rgba(0,0,0,.05)}#sl .p{width:100%;height:auto;min-height:48px}#sl .p>.n{flex:1}#sl .p>svg{flex:none;width:20px;stroke-width:2.6;color:#4da3ff;visibility:hidden}.lt #sl .p>svg{color:var(--blue)}#sl [aria-selected=true]{font-weight:700}#sl [aria-selected=true]>svg{visibility:visible}#sl .sep{height:1px;margin:4px 8px;background:var(--fline)}
-#sheet .e{flex:none;padding:10px 12px 12px}
-@media(min-height:900px) and (min-width:700px){#sheet{margin-bottom:auto}}
 /* a list that unfolds below its field */
 #home,#cing{transition:border-radius .12s .1s}#home[aria-expanded=true],#cing[aria-expanded=true]{background-image:linear-gradient(-45deg,var(--dim) 50%,transparent 50%),linear-gradient(45deg,var(--dim) 50%,transparent 50%);background-position:right 18px center,right 12px center}
 #cing[aria-expanded=true]{border-radius:8px 8px 0 0;transition:none}
 .dr{display:grid;grid-template-rows:0fr;transition:grid-template-rows .22s cubic-bezier(.3,.8,.3,1)}.dr.out{grid-template-rows:1fr}.dr>div{min-height:0;overflow:hidden}
-.dri{height:min(330px,44dvh);display:flex;flex-direction:column;border:1px solid var(--fline);border-radius:8px;background:color-mix(in srgb,var(--bg) 76%,#000);overflow:hidden}.lt .dri{background:#fff}#cing+.dr{margin:-7px 9px 7px}#cing+.dr .dri{border-top:0;border-radius:0 0 8px 8px}.srow+.dr{margin:0 2px}.srow+.dr .dri{margin-top:8px}
+.dri{height:min(418px,54dvh);display:flex;flex-direction:column;border:1px solid var(--fline);border-radius:8px;background:color-mix(in srgb,var(--bg) 76%,#000);overflow:hidden}.lt .dri{background:#fff}#cing+.dr{margin:-7px 9px 7px}#cing+.dr .dri{border-top:0;border-radius:0 0 8px 8px}.srow+.dr{margin:0 2px}.srow+.dr .dri{margin-top:8px}
 .dri input{flex:none;height:44px;font:inherit;color:inherit;border:0;border-bottom:1px solid var(--fline);border-radius:0;background:none;padding:0 14px;outline:0;user-select:text;-webkit-user-select:text}
-.drl{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px}.drl .p{width:100%;height:auto;min-height:44px}.drl .n{flex:1}.drl .p>svg{flex:none;width:20px;stroke-width:2.6;color:#4da3ff;visibility:hidden}.lt .drl .p>svg{color:var(--blue)}.drl [aria-selected=true]{font-weight:700}.drl [aria-selected=true]>svg{visibility:visible}.drl .sep{height:1px;margin:4px 8px;background:var(--fline)}
+.drl{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px}.drl .p{width:100%;height:36px}.drl .p:has(.who){height:40px}.drl .who b{line-height:1.2}.drl .who small{line-height:1.25}.drl .n{flex:1}.drl .p>svg{flex:none;width:20px;stroke-width:2.6;color:#4da3ff;visibility:hidden}.lt .drl .p>svg{color:var(--blue)}.drl [aria-selected=true]{font-weight:700}.drl [aria-selected=true]>svg{visibility:visible}.drl .sep{height:1px;margin:4px 8px;background:var(--fline)}
 #sbody{transition:padding-bottom .22s}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #sblk h3{margin:-5px -4px}#sblk .head{min-height:42px;padding:0 9px 0 10px;font-size:16px}#sblk #items{padding-top:10px}
@@ -171,10 +163,9 @@ dialog h3{line-height:1.2}.srow{display:flex;align-items:center;justify-content:
 </div><div id="sfoot"><p id="ver"></p><div class="e"><button class="pill" id="cancel">Cancel</button><button class="pill cta" id="ok">OK</button></div></div></dialog>
 <dialog id="ask" aria-labelledby="askt"><h2 id="askt">Restore Backup</h2><p id="askp"></p><div class="e"><button class="pill" id="askc">Cancel</button><button class="pill cta" id="asko">OK</button></div></dialog>
 <dialog id="pick" aria-labelledby="pt"><h2 id="pt"></h2><input id="q" type="text" aria-label="Search" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><div id="plist"></div><div class="e"><button class="pill" id="pcancel">Cancel</button><button class="pill cta" id="pok">OK</button></div></dialog>
-<dialog id="sheet" aria-labelledby="sh2"></dialog>
 <dialog id="fwin" aria-label="Search"><div id="fbar"><input id="fq" type="text" placeholder="Search, for example 1/3 cup" aria-label="Search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button class="btn" id="fx">Cancel</button></div><div id="flist"></div></dialog>
 <script>
-const VERSION='0.46 beta',KEY='pocketkit-settings',$=id=>document.getElementById(id);
+const VERSION='0.47 beta',KEY='pocketkit-settings',$=id=>document.getElementById(id);
 // One entry per block. "body" is what shows when the block is unfolded.
 const BLOCKS={
  currency:{name:'Currency',icon:'<path d="M18.5 6.2A7.5 7.5 0 1 0 18.5 17.8M3 10h10M3 14h10"/>',body:''},
@@ -261,7 +252,8 @@ function sortable(box,done){
 sortable($('items'),()=>{if($('set').open)order()});
 $('tint').oninput=e=>{S.auto=false;S.g=+e.target.value;if(S.g<=LIGHT)S.dk=S.g;look()};
 $('oth').oninput=e=>{S.oth=+e.target.value;look()};
-$('oth').addEventListener('pointerdown',()=>$('set').classList.add('peek'));for(const t of['pointerup','pointercancel','touchend','touchcancel'])addEventListener(t,()=>$('set').classList.remove('peek'));
+// Settings steps aside while the knob is held, not when the line beside it is touched
+$('oth').addEventListener('pointerdown',e=>{const b=$('oth').getBoundingClientRect(),k=b.left+14+(b.width-28)*$('oth').value/100;if(Math.abs(e.clientX-k)<=22)$('set').classList.add('peek')});for(const t of['pointerup','pointercancel','touchend','touchcancel'])addEventListener(t,()=>$('set').classList.remove('peek'));
 $('auto').onclick=()=>{if(S.auto)S.g=tint();S.auto=!S.auto;look()};
 let before; // Cancel and Esc: back to how it was when Settings opened
 const undo=()=>{S={...JSON.parse(before),open:S.open};look();draw();decimals();homes()};
@@ -389,28 +381,13 @@ function drop(b,at,{hint,list,on},ok){if(DR){const same=DR.b===b;DR.shut();if(sa
  const me=DR={b,d,shut:now=>{if(DR===me)DR=null;if(q)q.blur();b.setAttribute('aria-expanded',false);d.classList.remove('out');if(box)box.style.paddingBottom='';if(now)d.remove();else setTimeout(()=>d.remove(),240)}};
  rows();if(q){q.oninput=rows;q.onkeydown=e=>{if(e.key==='Enter')q.blur()}}
  l.onclick=e=>{const o=e.target.closest('.p');if(!o)return;for(const x of l.querySelectorAll('.p'))x.setAttribute('aria-selected',x===o);ok(o.dataset.c);setTimeout(()=>{if(DR===me)me.shut()},120)};
- at.after(d);b.setAttribute('aria-expanded',true);const o=l.querySelector('[aria-selected=true]');if(o)l.scrollTop=o.offsetTop-l.offsetTop-l.clientHeight/2+22;
+ at.after(d);b.setAttribute('aria-expanded',true);const o=l.querySelector('[aria-selected=true]');if(o)l.scrollTop=o.offsetTop-l.offsetTop-l.clientHeight/2+18;
  // in Settings: the field goes to the top, so that the results stay above the keyboard
  if(box){const k=at.parentNode,h=d.querySelector('.dri').offsetHeight+8,top=box.scrollTop+k.getBoundingClientRect().top-box.getBoundingClientRect().top-4,more=top-(box.scrollHeight+h-box.clientHeight);if(more>0)box.style.paddingBottom=more+'px';setTimeout(()=>{if(DR===me)box.scrollTo({top,behavior:'smooth'})},230)}
  d.offsetHeight;d.classList.add('out')}
 document.addEventListener('click',e=>{if(DR&&!e.composedPath().some(n=>n===DR.d||n===DR.b))DR.shut()});
 addEventListener('keydown',e=>{if(DR&&e.key==='Escape'){e.preventDefault();DR.shut()}},true);
 $('set').addEventListener('close',()=>{if(DR)DR.shut(true)});
-// Choose one from a list: gives the id, or nothing when it is put away. null in the list is a line
-function one({title,hint,list,on}){typing(false);return new Promise(res=>{const d=$('sheet'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,far=()=>`translateY(${d.offsetHeight+40}px)`,vv=visualViewport;let gone=false;
- const shut=v=>{if(gone)return;gone=true;const end=()=>{d.close();d.classList.remove('bye','keys');d.style.cssText='';if(vv)vv.onresize=null;res(v)};if(document.activeElement)document.activeElement.blur();if(calm)return end();
-  d.classList.add('bye');const a=d.animate([{transform:getComputedStyle(d).transform},{transform:far()}],{duration:210,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'});let done=false;const fin=()=>{if(done)return;done=true;end();a.cancel()};a.onfinish=fin;setTimeout(fin,320)};
- d.innerHTML=`<div class="grab"><i></i></div><h2 id="sh2">${tr(title)}</h2>${hint?`<input id="sq" type="text" placeholder="${tr(hint)}" aria-label="${tr('Search')}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">`:''}<div id="sl" role="listbox" aria-labelledby="sh2"></div><div class="e"><button class="pill" id="sx">${tr('Cancel')}</button></div>`;d.classList.toggle('tall',!!hint);
- const sl=$('sl'),rows=()=>{const q=hint?bare($('sq').value.trim()):'',l=q?list.filter(a=>a&&bare(a.f).includes(q)):list;sl.innerHTML=l.map(a=>a?`<button class="p" role="option" aria-selected="${a.id===on}" data-c="${a.id}">${a.html}${svg('<path d="M5 12.500l5 5L19.500 7"/>','')}</button>`:'<div class="sep"></div>').join('')||'<p class="hint" style="padding:12px">'+tr('Nothing found.')+'</p>';sl.scrollTop=0};
- rows();if(hint){$('sq').oninput=rows;$('sq').onkeydown=e=>{if(e.key==='Enter')e.target.blur()}}
- sl.onclick=e=>{const o=e.target.closest('.p');if(!o)return;for(const x of sl.querySelectorAll('.p'))x.setAttribute('aria-selected',x===o);setTimeout(()=>shut(o.dataset.c),90)};$('sx').onclick=()=>shut();
- d.oncancel=e=>{e.preventDefault();shut()};d.onclick=e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)shut()};
- // the top edge can be dragged down to put it away
- for(const h of d.querySelectorAll('.grab,h2'))h.onpointerdown=e=>{const y=e.clientY;h.setPointerCapture(e.pointerId);h.onpointermove=m=>{d.style.transform=`translateY(${Math.max(0,m.clientY-y)}px)`};h.onpointerup=h.onpointercancel=m=>{h.onpointermove=h.onpointerup=h.onpointercancel=null;if(m.type==='pointerup'&&m.clientY-y>70)shut();else{d.style.transition='transform .18s';d.style.transform='';setTimeout(()=>d.style.transition='',200)}}};
- // stay above the keyboard of the iPhone
- if(vv&&hint)vv.onresize=()=>{const k=Math.max(0,innerHeight-vv.height-vv.offsetTop),up=k>120;d.classList.toggle('keys',up);d.style.setProperty('--kb',up?k+'px':'0px');d.style.setProperty('--vh',vv.height+'px')};
- d.tabIndex=-1;d.setAttribute('autofocus','');d.showModal();if(document.activeElement!==d)document.activeElement.blur();const o=sl.querySelector('[aria-selected=true]');if(o)sl.scrollTop=o.offsetTop-sl.offsetTop-sl.clientHeight/2+24;
- if(!calm)d.animate([{transform:far()},{transform:'none'}],{duration:300,easing:'cubic-bezier(.2,.85,.25,1)'})})}
 const who=(a,b)=>`<span class="who"><b>${a}</b><small>${b}</small></span>`;
 
 /* ---------- Currency ---------- */
